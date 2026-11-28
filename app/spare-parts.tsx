@@ -112,7 +112,7 @@ export default function SparePartsScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.headerRow}>
         <View>
-          <Text style={styles.title}>{t('v2.sparesTitle')}</Text>
+          <Text style={styles.title}>{t('services.sparesTitle')}</Text>
           <Text style={styles.subtitle}>Unused inventory marketplace, RFQs & factory parts manuals</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
@@ -123,9 +123,9 @@ export default function SparePartsScreen() {
       {/* Tabs */}
       <View style={styles.tabBar}>
         {[
-          { id: 'unused', label: t('v2.unusedSparesTitle'), icon: 'cart' },
-          { id: 'rfq', label: t('v2.rfqTitle'), icon: 'send' },
-          { id: 'manuals', label: t('v2.partsManualTitle'), icon: 'book' }
+          { id: 'unused', label: t('services.unusedSparesTitle'), icon: 'cart' },
+          { id: 'rfq', label: t('services.rfqTitle'), icon: 'send' },
+          { id: 'manuals', label: t('services.partsManualTitle'), icon: 'book' }
         ].map(tb => (
           <TouchableOpacity 
             key={tb.id}
@@ -144,7 +144,7 @@ export default function SparePartsScreen() {
         ))}
       </View>
 
-      {/* SECTION 1: UNUSED SPARES (Feature 9) */}
+      {/* SECTION 1: UNUSED SPARES */}
       {activeTab === 'unused' && (
         <View style={styles.sectionCol}>
           <View style={styles.actionHeader}>
@@ -154,7 +154,7 @@ export default function SparePartsScreen() {
               onPress={() => setSellModalVisible(true)}
             >
               <Ionicons name="add" size={14} color="#0F172A" />
-              <Text style={styles.addBtnText}>{t('v2.listSpare')}</Text>
+              <Text style={styles.addBtnText}>{t('services.listSpare')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -191,7 +191,7 @@ export default function SparePartsScreen() {
               onPress={() => setRfqModalVisible(true)}
             >
               <Ionicons name="send" size={13} color="#0F172A" />
-              <Text style={styles.addBtnText}>{t('v2.postRfq')}</Text>
+              <Text style={styles.addBtnText}>{t('services.postRfq')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -212,7 +212,7 @@ export default function SparePartsScreen() {
         </View>
       )}
 
-      {/* SECTION 3: PARTS MANUALS (Feature 10) */}
+      {/* SECTION 3: PARTS MANUALS */}
       {activeTab === 'manuals' && (
         <View style={styles.sectionCol}>
           <View style={styles.actionHeader}>
@@ -222,7 +222,7 @@ export default function SparePartsScreen() {
               onPress={() => setManualModalVisible(true)}
             >
               <Ionicons name="book" size={13} color="#0F172A" />
-              <Text style={styles.addBtnText}>{t('v2.requestManual')}</Text>
+              <Text style={styles.addBtnText}>{t('services.requestManual')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -258,7 +258,7 @@ export default function SparePartsScreen() {
       <Modal visible={rfqModalVisible} transparent animationType="slide">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('v2.postRfq')}</Text>
+            <Text style={styles.modalTitle}>{t('services.postRfq')}</Text>
             <Text style={styles.modalSubtitle}>Get competitive quotations from heavy machinery parts vendors</Text>
 
             <Text style={styles.fieldLabel}>Part Name / Description</Text>
@@ -306,7 +306,7 @@ export default function SparePartsScreen() {
                 <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.modalSubmitBtn} onPress={handleCreateRfq}>
-                <Text style={styles.modalSubmitText}>{t('v2.postRfq')}</Text>
+                <Text style={styles.modalSubmitText}>{t('services.postRfq')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -317,7 +317,7 @@ export default function SparePartsScreen() {
       <Modal visible={sellModalVisible} transparent animationType="slide">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('v2.listSpare')}</Text>
+            <Text style={styles.modalTitle}>{t('services.listSpare')}</Text>
             <Text style={styles.modalSubtitle}>Monetize surplus components in your yard</Text>
 
             <Text style={styles.fieldLabel}>Part Title</Text>
@@ -378,7 +378,7 @@ export default function SparePartsScreen() {
       <Modal visible={manualModalVisible} transparent animationType="slide">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('v2.requestManual')}</Text>
+            <Text style={styles.modalTitle}>{t('services.requestManual')}</Text>
             <Text style={styles.modalSubtitle}>We will retrieve the official factory parts catalog</Text>
 
             <Text style={styles.fieldLabel}>Equipment Make</Text>

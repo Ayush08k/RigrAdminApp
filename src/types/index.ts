@@ -5,6 +5,7 @@ export type KYCStatus = 'unsubmitted' | 'pending_verification' | 'verified' | 'r
 export interface UserProfile {
   id: string;
   phoneNumber: string;
+  email?: string;
   role: UserRole;
   aliasName: string; // e.g. "IronCrane42" (Public)
   realName: string; // Private
@@ -35,7 +36,7 @@ export type EquipmentStatus =
   | 'under_maintenance' 
   | 'parked';
 
-// V2: Maintenance Record
+// Maintenance Record
 export interface MaintenanceRecord {
   id: string;
   equipmentId: string;
@@ -48,7 +49,7 @@ export interface MaintenanceRecord {
   nextDueHours: number;
 }
 
-// V2: Machine Compliance & Expiry Data
+// Machine Compliance & Expiry Data
 export interface MachineCompliance {
   insuranceExpiryDate: string;
   fitnessExpiryDate: string;
@@ -100,7 +101,7 @@ export interface ServiceRequest {
   createdAt: string;
 }
 
-// V2: Quotes & Client Requirements (Features 4, 5, 6)
+// Quotes & Client Requirements
 export interface ClientRequirement {
   id: string;
   clientName: string;
@@ -144,7 +145,7 @@ export interface OrderROIAnalytics {
   roiPercentage: number;
 }
 
-// V2: Spare Parts RFQ & Marketplace (Features 8, 9, 10)
+// Spare Parts RFQ & Marketplace
 export interface SparePartRFQ {
   id: string;
   ownerId: string;
@@ -182,7 +183,7 @@ export interface PartsManualRequest {
   requestedAt: string;
 }
 
-// V2: Shared Transport (Feature 13)
+// Shared Transport Logistics
 export interface SharedTransportListing {
   id: string;
   trailerOwnerAlias: string;
@@ -196,7 +197,7 @@ export interface SharedTransportListing {
   contactMasked: string;
 }
 
-// V2: Service Centres & Maps (Features 3, 11, 16)
+// Service Centres & Maps
 export interface ServiceCentre {
   id: string;
   name: string;
@@ -221,7 +222,7 @@ export interface OperatingAlert {
   validUntil: string;
 }
 
-// V2: Equipment Lessons & Gamification (Feature 22)
+// Equipment Lessons & Gamification
 export interface EquipmentLesson {
   id: string;
   title: string;

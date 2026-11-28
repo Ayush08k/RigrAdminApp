@@ -70,6 +70,17 @@ export default function TabLayout() {
         }}
       />
 
+      {/* 5. Other / More Hub Tab */}
+      <Tabs.Screen
+        name="other"
+        options={{
+          title: t('nav.other'),
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="apps" size={20} color={color as any} />
+          ),
+        }}
+      />
+
       {/* Hidden placeholder for legacy two.tsx if needed */}
       <Tabs.Screen
         name="two"

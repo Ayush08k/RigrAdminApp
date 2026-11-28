@@ -28,7 +28,7 @@ export default function SharedTransportScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.headerRow}>
         <View>
-          <Text style={styles.title}>{t('v2.sharedTransportTitle')}</Text>
+          <Text style={styles.title}>{t('services.sharedTransportTitle')}</Text>
           <Text style={styles.subtitle}>Save up to 40% mobilization cost by sharing returning empty trailers</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
@@ -78,7 +78,7 @@ export default function SharedTransportScreen() {
             onPress={() => handleBookSpace(tr)}
           >
             <Ionicons name="checkmark-circle" size={14} color="#0F172A" />
-            <Text style={styles.bookBtnText}>{t('v2.findTrailer')}</Text>
+            <Text style={styles.bookBtnText}>{t('services.findTrailer')}</Text>
           </TouchableOpacity>
         </View>
       ))}

@@ -15,6 +15,8 @@ import { useAppStore } from '@/src/store';
 import { Equipment, EquipmentStatus, EquipmentCategory } from '@/src/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
+import { LiquidFlowAnimation } from '@/src/components/LiquidFlowAnimation';
 
 export default function EquipmentScreen() {
   const { t } = useTranslation();
@@ -57,6 +59,23 @@ export default function EquipmentScreen() {
   const [newDailyRate, setNewDailyRate] = useState('12000');
   const [newMonthlyRate, setNewMonthlyRate] = useState('280000');
 
+  // Custom Confirmation Dialog State
+  const [confirmConfig, setConfirmConfig] = useState<{
+    visible: boolean;
+    title: string;
+    message: string;
+    confirmText?: string;
+    cancelText?: string;
+    type?: 'warning' | 'info' | 'success' | 'danger';
+    showCancel?: boolean;
+    onConfirm: () => void;
+  }>({
+    visible: false,
+    title: '',
+    message: '',
+    onConfirm: () => {},
+  });
+
   const getStatusBadge = (status: EquipmentStatus) => {
     switch (status) {
       case 'available':
@@ -72,12 +91,23 @@ export default function EquipmentScreen() {
     }
   };
 
-  const handleStatusChange = (newStatus: EquipmentStatus) => {
-    if (selectedEquipment) {
-      updateEquipmentStatus(selectedEquipment.id, newStatus);
-      setStatusModalVisible(false);
-      setSelectedEquipment(null);
-    }
+  const promptStatusChange = (newStatus: EquipmentStatus) => {
+    if (!selectedEquipment) return;
+    const badge = getStatusBadge(newStatus);
+    setConfirmConfig({
+      visible: true,
+      title: `Update to '${badge.label}'?`,
+      message: `Are you sure you want to change the status of ${selectedEquipment.title} to '${badge.label}'? Platform availability will update immediately.`,
+      confirmText: 'Confirm Update',
+      type: 'warning',
+      showCancel: true,
+      onConfirm: () => {
+        updateEquipmentStatus(selectedEquipment.id, newStatus);
+        setConfirmConfig(prev => ({ ...prev, visible: false }));
+        setStatusModalVisible(false);
+        setSelectedEquipment(null);
+      }
+    });
   };
 
   const handleSubmitServiceTicket = () => {
@@ -145,6 +175,14 @@ export default function EquipmentScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      {/* Live Hydraulic Fluid Flow Telemetry */}
+      <LiquidFlowAnimation 
+        height={62} 
+        variant="amber" 
+        label="Hydraulic Fluid Circulation" 
+        pressureBar={210} 
+      />
+
       {/* Top Header & Metrics Dashboard */}
       <View style={styles.metricsRow}>
         <View style={styles.metricCard}>
@@ -222,7 +260,7 @@ export default function EquipmentScreen() {
                   </View>
                 </View>
 
-                {/* V2 Reminders & Maintenance Logbook (Features 7, 14, 15) */}
+                {/* Machine Reminders & Maintenance Logbook */}
                 <View style={styles.remindersRow}>
                   <View style={styles.reminderPill}>
                     <Ionicons name="time-outline" size={11} color="#F59E0B" />
@@ -300,7 +338,7 @@ export default function EquipmentScreen() {
                 <TouchableOpacity 
                   key={st}
                   style={[styles.statusOption, { borderColor: b.text }]}
-                  onPress={() => handleStatusChange(st)}
+                  onPress={() => promptStatusChange(st)}
                 >
                   <Ionicons name={b.icon as any} size={18} color={b.text} />
                   <Text style={[styles.statusOptionText, { color: b.text }]}>{b.label}</Text>
@@ -547,6 +585,19 @@ export default function EquipmentScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* Global Dark-Themed Confirmation & Alert Dialog */}
+      <CustomConfirmModal 
+        visible={confirmConfig.visible}
+        title={confirmConfig.title}
+        message={confirmConfig.message}
+        confirmText={confirmConfig.confirmText}
+        cancelText={confirmConfig.cancelText}
+        type={confirmConfig.type}
+        showCancel={confirmConfig.showCancel}
+        onConfirm={confirmConfig.onConfirm}
+        onCancel={() => setConfirmConfig(prev => ({ ...prev, visible: false }))}
+      />
     </ScrollView>
   );
 }

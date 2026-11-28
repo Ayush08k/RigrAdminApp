@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/src/store';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
 
 export default function AdminScreen() {
   const { t } = useTranslation();
@@ -25,18 +26,49 @@ export default function AdminScreen() {
   } = useAppStore();
 
   const [activeTab, setActiveTab] = useState<'kyc' | 'moderation' | 'requests'>('kyc');
+  const [confirmConfig, setConfirmConfig] = useState<{
+    visible: boolean;
+    title: string;
+    message: string;
+    confirmText?: string;
+    type?: 'warning' | 'info' | 'success' | 'danger';
+    onConfirm: () => void;
+  }>({
+    visible: false,
+    title: '',
+    message: '',
+    onConfirm: () => {},
+  });
 
   const handleApproveKYC = () => {
     if (user) {
-      setKycStatusByAdmin(user.id, 'verified');
-      Alert.alert('Approved', `KYC for ${user.businessName} verified successfully!`);
+      setConfirmConfig({
+        visible: true,
+        title: 'Approve Business KYC?',
+        message: `Confirm approving verified status for ${user.businessName} (PAN: ${user.panNumber})? The owner will receive immediate verified trading privileges.`,
+        confirmText: 'Approve KYC',
+        type: 'success',
+        onConfirm: () => {
+          setKycStatusByAdmin(user.id, 'verified');
+          setConfirmConfig(prev => ({ ...prev, visible: false }));
+        }
+      });
     }
   };
 
   const handleRejectKYC = () => {
     if (user) {
-      setKycStatusByAdmin(user.id, 'rejected', 'PAN card clarity low; please re-upload.');
-      Alert.alert('Action Required', `Rejection sent to owner: "PAN card clarity low"`);
+      setConfirmConfig({
+        visible: true,
+        title: 'Reject KYC Submission?',
+        message: `Reject ${user.businessName}'s KYC with reason: "PAN document clarity low; please re-upload clear scan"?`,
+        confirmText: 'Confirm Rejection',
+        type: 'danger',
+        onConfirm: () => {
+          setKycStatusByAdmin(user.id, 'rejected', 'PAN document clarity low; please re-upload.');
+          setConfirmConfig(prev => ({ ...prev, visible: false }));
+        }
+      });
     }
   };
 
@@ -169,8 +201,17 @@ export default function AdminScreen() {
               <TouchableOpacity 
                 style={styles.deletePostBtn}
                 onPress={() => {
-                  deletePostByAdmin(post.id);
-                  Alert.alert('Post Deleted', 'Flagged post removed from community.');
+                  setConfirmConfig({
+                    visible: true,
+                    title: 'Delete Flagged Post?',
+                    message: `Are you sure you want to permanently delete "${post.title}" by ${post.authorAlias}?`,
+                    confirmText: 'Delete Post',
+                    type: 'danger',
+                    onConfirm: () => {
+                      deletePostByAdmin(post.id);
+                      setConfirmConfig(prev => ({ ...prev, visible: false }));
+                    }
+                  });
                 }}
               >
                 <Ionicons name="trash-outline" size={14} color="#EF4444" />
@@ -218,6 +259,17 @@ export default function AdminScreen() {
           ))}
         </View>
       )}
+
+      {/* Operations Custom Confirm Dialog */}
+      <CustomConfirmModal 
+        visible={confirmConfig.visible}
+        title={confirmConfig.title}
+        message={confirmConfig.message}
+        confirmText={confirmConfig.confirmText}
+        type={confirmConfig.type}
+        onConfirm={confirmConfig.onConfirm}
+        onCancel={() => setConfirmConfig(prev => ({ ...prev, visible: false }))}
+      />
     </ScrollView>
   );
 }

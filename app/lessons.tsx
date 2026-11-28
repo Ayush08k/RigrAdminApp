@@ -51,7 +51,7 @@ export default function LessonsScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.headerRow}>
         <View>
-          <Text style={styles.title}>{t('v2.lessonsTitle')}</Text>
+          <Text style={styles.title}>{t('services.lessonsTitle')}</Text>
           <Text style={styles.subtitle}>Bite-sized machine care masterclasses • Win maintenance prizes</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>

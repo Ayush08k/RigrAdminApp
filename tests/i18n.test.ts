@@ -34,10 +34,10 @@ describe('Bilingual Localization (English & Hindi Screen Set)', () => {
     expect(hi.equipment.parked).toBe('यार्ड में पार्क');
   });
 
-  test('validates Version 2 feature keys exist in Hindi dictionary', () => {
-    expect(hi.v2.quotesTitle).toBe('कोट्स और निविदाएं');
-    expect(hi.v2.sparesTitle).toBe('स्पेयर पार्ट्स हब');
-    expect(hi.v2.sharedTransportTitle).toBe('साझा ट्रेलर परिवहन');
-    expect(hi.v2.lessonsTitle).toBe('उपकरण सीख और पुरस्कार');
+  test('validates fleet service feature keys exist in Hindi dictionary', () => {
+    expect(hi.services.quotesTitle).toBe('कोट्स और निविदाएं');
+    expect(hi.services.sparesTitle).toBe('स्पेयर पार्ट्स हब');
+    expect(hi.services.sharedTransportTitle).toBe('साझा ट्रेलर परिवहन');
+    expect(hi.services.lessonsTitle).toBe('उपकरण सीख और पुरस्कार');
   });
 });

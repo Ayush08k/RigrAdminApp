@@ -11,6 +11,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/src/store';
 import { Ionicons } from '@expo/vector-icons';
+import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
 
 const STAGING_YARDS = [
   {
@@ -51,6 +52,19 @@ export default function ParkingScreen() {
   const [checkInModalVisible, setCheckInModalVisible] = useState(false);
   const [selectedEqId, setSelectedEqId] = useState<string>('');
   const [selectedYard, setSelectedYard] = useState(STAGING_YARDS[0]);
+  const [confirmConfig, setConfirmConfig] = useState<{
+    visible: boolean;
+    title: string;
+    message: string;
+    confirmText?: string;
+    type?: 'warning' | 'info' | 'success' | 'danger';
+    onConfirm: () => void;
+  }>({
+    visible: false,
+    title: '',
+    message: '',
+    onConfirm: () => {},
+  });
 
   const availableMachines = equipmentList.filter(e => e.status !== 'parked');
 
@@ -68,11 +82,17 @@ export default function ParkingScreen() {
   };
 
   const handleRequestGatePass = (recordId: string, title: string) => {
-    checkOutFromParking(recordId);
-    Alert.alert(
-      'Gate Pass Issued', 
-      `Departure gate pass generated for ${title}. Yard security has been notified for transport pickup.`
-    );
+    setConfirmConfig({
+      visible: true,
+      title: 'Issue Departure Gate Pass?',
+      message: `Confirm checking out ${title} from depot? A digital departure pass will be sent to the yard security desk for trailer dispatch.`,
+      confirmText: 'Issue Gate Pass',
+      type: 'warning',
+      onConfirm: () => {
+        checkOutFromParking(recordId);
+        setConfirmConfig(prev => ({ ...prev, visible: false }));
+      }
+    });
   };
 
   return (
@@ -233,6 +253,17 @@ export default function ParkingScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* Dark-Themed Confirmation Dialog */}
+      <CustomConfirmModal 
+        visible={confirmConfig.visible}
+        title={confirmConfig.title}
+        message={confirmConfig.message}
+        confirmText={confirmConfig.confirmText}
+        type={confirmConfig.type}
+        onConfirm={confirmConfig.onConfirm}
+        onCancel={() => setConfirmConfig(prev => ({ ...prev, visible: false }))}
+      />
     </ScrollView>
   );
 }

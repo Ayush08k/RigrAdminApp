@@ -33,13 +33,16 @@ interface AppState {
   isAuthenticated: boolean;
   isGuestTeaser: boolean;
   login: (phone: string) => void;
+  loginWithEmail: (email: string, password: string) => boolean;
+  loginWithGoogle: () => void;
+  resetPasswordWithOtp: (email: string, otp: string, newPassword: string) => boolean;
   logout: () => void;
   continueAsGuest: () => void;
   updateUserAlias: (alias: string) => void;
   submitKYC: (data: Partial<UserProfile>) => void;
   setKycStatusByAdmin: (userId: string, status: UserProfile['kycStatus'], reason?: string) => void;
 
-  // Equipment & Maintenance (V1 & V2)
+  // Equipment & Maintenance Fleet
   equipmentList: Equipment[];
   addEquipment: (equipment: Omit<Equipment, 'id' | 'createdAt' | 'ownerId' | 'currentHours' | 'compliance'> & Partial<Pick<Equipment, 'currentHours' | 'compliance'>>) => void;
   updateEquipmentStatus: (id: string, status: EquipmentStatus) => void;
@@ -49,7 +52,7 @@ interface AppState {
   createServiceRequest: (req: Omit<ServiceRequest, 'id' | 'createdAt' | 'status'>) => void;
   updateServiceRequestStatus: (id: string, status: ServiceRequest['status'], techContact?: { name: string; phone: string }) => void;
 
-  // Community & Trust Engine (V1)
+  // Community & Trust Engine
   posts: CommunityPost[];
   comments: Record<string, CommunityComment[]>;
   createPost: (title: string, content: string, category: CommunityPost['category']) => CommunityPost;
@@ -57,17 +60,17 @@ interface AppState {
   togglePostLike: (postId: string) => void;
   deletePostByAdmin: (postId: string) => void;
 
-  // Orders Fulfillment & ROI (V1 & V2)
+  // Orders Fulfillment & Financial ROI
   orders: Order[];
   updateOrderMilestone: (orderId: string, milestone: OrderFulfillmentStatus) => void;
   orderRoiList: OrderROIAnalytics[];
 
-  // Quotes & Requirements (V2 Features 4, 5)
+  // Quotes & Requirements Tenders
   openRequirements: ClientRequirement[];
   quotes: EquipmentQuote[];
   submitQuote: (quote: Omit<EquipmentQuote, 'id' | 'status' | 'submittedAt'>) => void;
 
-  // Spare Parts & Manuals (V2 Features 8, 9, 10)
+  // Spare Parts Hub & Manuals
   sparePartRFQs: SparePartRFQ[];
   createSpareRFQ: (rfq: Omit<SparePartRFQ, 'id' | 'status' | 'createdAt'>) => void;
   unusedSparesList: UnusedSpareInventory[];
@@ -75,19 +78,19 @@ interface AppState {
   partsManualRequests: PartsManualRequest[];
   requestPartsManual: (make: string, model: string, year: number) => void;
 
-  // Shared Transport & Logistics (V2 Feature 13)
+  // Shared Transport Logistics
   sharedTransports: SharedTransportListing[];
 
-  // Service Centres, Maps & Alerts (V2 Features 3, 11, 16)
+  // Service Centres, Maps & Alerts
   serviceCentres: ServiceCentre[];
   operatingAlerts: OperatingAlert[];
 
-  // Equipment Lessons & Gamification (V2 Feature 22)
+  // Equipment Lessons & Gamification
   lessons: EquipmentLesson[];
   userRewardPoints: number;
   completeLessonQuiz: (lessonId: string, earnedPoints: number) => void;
 
-  // Parking (V1)
+  // Parking Staging Yards
   parkingRecords: ParkingRecord[];
   checkInToParking: (equipmentId: string, yardName: string, city: string, slotNumber: string) => void;
   checkOutFromParking: (recordId: string) => void;
@@ -96,6 +99,7 @@ interface AppState {
 const INITIAL_USER: UserProfile = {
   id: 'usr-rigr-owner-001',
   phoneNumber: '+91 98201 12345',
+  email: 'rajesh.owner@apexheavylift.com',
   role: 'owner',
   aliasName: 'IronCrane42',
   realName: 'Rajesh Sharma',
@@ -528,6 +532,7 @@ export const useAppStore = create<AppState>((set, get) => ({
         user: {
           id: `usr-${Date.now()}`,
           phoneNumber: phone,
+          email: 'owner@rigr-fleet.in',
           role: 'owner',
           aliasName: alias,
           realName: 'Fleet Owner',
@@ -540,6 +545,73 @@ export const useAppStore = create<AppState>((set, get) => ({
         }
       });
     }
+  },
+
+  loginWithEmail: (email: string, password: string) => {
+    if (!email || !password || password.length < 4) {
+      return false;
+    }
+    const existing = get().user;
+    if (existing) {
+      set({
+        isAuthenticated: true,
+        isGuestTeaser: false,
+        user: { ...existing, email }
+      });
+    } else {
+      const alias = generateAlias();
+      set({
+        isAuthenticated: true,
+        isGuestTeaser: false,
+        user: {
+          id: `usr-${Date.now()}`,
+          phoneNumber: '+91 98201 12345',
+          email,
+          role: 'owner',
+          aliasName: alias,
+          realName: 'Fleet Owner',
+          businessName: 'Apex Machinery & Heavy Rigs',
+          businessType: 'pvt_ltd',
+          panNumber: 'AAACA1234K',
+          kycStatus: 'verified',
+          preferredLanguage: get().language,
+          avatarSeed: alias
+        }
+      });
+    }
+    return true;
+  },
+
+  loginWithGoogle: () => {
+    const alias = generateAlias();
+    set({
+      isAuthenticated: true,
+      isGuestTeaser: false,
+      user: {
+        id: `usr-google-${Date.now()}`,
+        phoneNumber: '+91 98765 43210',
+        email: 'owner.google@rigr-fleet.in',
+        role: 'owner',
+        aliasName: alias,
+        realName: 'Google Verified Owner',
+        businessName: 'Apex Verified Machinery Fleet',
+        businessType: 'pvt_ltd',
+        panNumber: 'GOOGL9988P',
+        kycStatus: 'verified',
+        preferredLanguage: get().language,
+        avatarSeed: alias
+      }
+    });
+  },
+
+  resetPasswordWithOtp: (email: string, otp: string, newPassword: string) => {
+    if (!email || !otp || otp.length !== 6 || !newPassword || newPassword.length < 6) {
+      return false;
+    }
+    if (get().user) {
+      set({ user: { ...get().user!, email } });
+    }
+    return true;
   },
 
   logout: () => {
@@ -654,7 +726,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     });
   },
 
-  // Quotes & Requirements (V2 Features 4, 5)
+  // Quotes & Requirements
   openRequirements: SEED_REQUIREMENTS,
   quotes: SEED_QUOTES,
 
@@ -670,7 +742,7 @@ export const useAppStore = create<AppState>((set, get) => ({
 
   orderRoiList: SEED_ROI_ANALYTICS,
 
-  // Spare Parts Hub (V2 Features 8, 9, 10)
+  // Spare Parts Hub
   sparePartRFQs: SEED_SPARES_RFQ,
   createSpareRFQ: (rfqData) => {
     const newRfq: SparePartRFQ = {
@@ -706,14 +778,14 @@ export const useAppStore = create<AppState>((set, get) => ({
     set({ partsManualRequests: [newReq, ...get().partsManualRequests] });
   },
 
-  // Shared Transport (V2 Feature 13)
+  // Shared Transport
   sharedTransports: SEED_SHARED_TRANSPORTS,
 
-  // Service Centres, Maps & Alerts (V2 Features 3, 11, 16)
+  // Service Centres, Maps & Alerts
   serviceCentres: SEED_SERVICE_CENTRES,
   operatingAlerts: SEED_OPERATING_ALERTS,
 
-  // Lessons & Gamification (V2 Feature 22)
+  // Lessons & Gamification
   lessons: SEED_LESSONS,
   userRewardPoints: 250,
   completeLessonQuiz: (lessonId, earnedPoints) => {

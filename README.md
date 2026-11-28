@@ -75,18 +75,20 @@ d:\RIGR\
 │   │   ├── community.tsx             # Tab 2: Anonymized moderated community feed
 │   │   ├── orders.tsx                # Tab 3: Rental fulfillment milestone pipeline
 │   │   └── parking.tsx               # Tab 4: Staging yards & parking slots
-│   ├── quotes.tsx                    # V2: Quotes, tenders & order ROI analytics
-│   ├── spare-parts.tsx               # V2: Spare parts RFQ, marketplace & manuals
-│   ├── shared-transport.tsx          # V2: Shared low-bed transport trailers
-│   ├── service-centres.tsx           # V2: Regional map, service centres & alerts
-│   ├── lessons.tsx                   # V2: Equipment masterclasses & prize quiz
+│   ├── quotes.tsx                    # Quotes, tenders & order ROI analytics
+│   ├── spare-parts.tsx               # Spare parts RFQ, marketplace & manuals
+│   ├── shared-transport.tsx          # Shared low-bed transport trailers
+│   ├── service-centres.tsx           # Regional map, service centres & alerts
+│   ├── lessons.tsx                   # Equipment masterclasses & prize quiz
 │   ├── kyc.tsx                       # Business KYC verification & alias selector
 │   ├── admin.tsx                     # Operations Admin Console
 │   ├── teaser.tsx                    # Logged-out guest teaser preview
 │   └── _layout.tsx                   # Root stack layout & global providers
 ├── src/
 │   ├── components/
-│   │   └── TopHeader.tsx             # Sleek compact header with V2 quick pill bar
+│   │   ├── CustomConfirmModal.tsx    # High-contrast dark confirmation dialogs
+│   │   ├── LiquidFlowAnimation.tsx   # Reanimated 60fps hydraulic fluid simulation
+│   │   └── TopHeader.tsx             # Clean ultra-compact header with brand badge
 │   ├── services/
 │   │   ├── moderation.ts             # Phone masking & profanity filtering engine
 │   │   ├── aliasGenerator.ts         # Anonymous machinery handle generator

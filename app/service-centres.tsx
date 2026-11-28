@@ -22,7 +22,7 @@ export default function ServiceCentresScreen() {
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.headerRow}>
         <View>
-          <Text style={styles.title}>{t('v2.serviceCentresTitle')}</Text>
+          <Text style={styles.title}>{t('services.serviceCentresTitle')}</Text>
           <Text style={styles.subtitle}>Verified workshops, equipment locations on map & regulatory alerts</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
@@ -33,9 +33,9 @@ export default function ServiceCentresScreen() {
       {/* Tabs */}
       <View style={styles.tabBar}>
         {[
-          { id: 'centres', label: t('v2.serviceCentresTitle'), icon: 'construct' },
-          { id: 'map', label: t('v2.mapView'), icon: 'map' },
-          { id: 'alerts', label: t('v2.operatingAlerts'), icon: 'warning' }
+          { id: 'centres', label: t('services.serviceCentresTitle'), icon: 'construct' },
+          { id: 'map', label: t('services.mapView'), icon: 'map' },
+          { id: 'alerts', label: t('services.operatingAlerts'), icon: 'warning' }
         ].map(tb => (
           <TouchableOpacity 
             key={tb.id}

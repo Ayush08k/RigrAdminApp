@@ -71,7 +71,7 @@ export default function QuotesScreen() {
       {/* Header */}
       <View style={styles.headerRow}>
         <View>
-          <Text style={styles.title}>{t('v2.quotesTitle')}</Text>
+          <Text style={styles.title}>{t('services.quotesTitle')}</Text>
           <Text style={styles.subtitle}>Submit bids against verified client tenders & analyze order ROI</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
@@ -82,9 +82,9 @@ export default function QuotesScreen() {
       {/* Sub Tabs */}
       <View style={styles.tabBar}>
         {[
-          { id: 'requirements', label: t('v2.openRequirements'), icon: 'briefcase' },
-          { id: 'quotes', label: t('v2.quoteHistory'), icon: 'document-text' },
-          { id: 'roi', label: t('v2.orderRoi'), icon: 'trending-up' }
+          { id: 'requirements', label: t('services.openRequirements'), icon: 'briefcase' },
+          { id: 'quotes', label: t('services.quoteHistory'), icon: 'document-text' },
+          { id: 'roi', label: t('services.orderRoi'), icon: 'trending-up' }
         ].map(tb => (
           <TouchableOpacity 
             key={tb.id}
@@ -138,17 +138,17 @@ export default function QuotesScreen() {
                 activeOpacity={0.8}
               >
                 <Ionicons name="paper-plane" size={14} color="#0F172A" />
-                <Text style={styles.quoteCtaText}>{t('v2.submitQuote')}</Text>
+                <Text style={styles.quoteCtaText}>{t('services.submitQuote')}</Text>
               </TouchableOpacity>
             </View>
           ))}
         </View>
       )}
 
-      {/* SECTION 2: QUOTE HISTORY (Feature 5) */}
+      {/* SECTION 2: QUOTE HISTORY */}
       {activeTab === 'quotes' && (
         <View style={styles.sectionCol}>
-          <Text style={styles.sectionHeading}>{t('v2.quoteHistory')}</Text>
+          <Text style={styles.sectionHeading}>{t('services.quoteHistory')}</Text>
           {quotes.length === 0 ? (
             <Text style={styles.emptyText}>No quotes submitted yet.</Text>
           ) : (
@@ -213,7 +213,7 @@ export default function QuotesScreen() {
               {/* Financial Ledger Breakdown */}
               <View style={styles.ledgerBox}>
                 <View style={styles.ledgerRow}>
-                  <Text style={styles.ledgerLabel}>{t('v2.grossRevenue')}:</Text>
+                  <Text style={styles.ledgerLabel}>{t('services.grossRevenue')}:</Text>
                   <Text style={[styles.ledgerVal, { color: '#34D399' }]}>+ ₹{roi.grossRevenue.toLocaleString('en-IN')}</Text>
                 </View>
                 <View style={styles.ledgerRow}>
@@ -233,7 +233,7 @@ export default function QuotesScreen() {
                   <Text style={styles.ledgerExpense}>- ₹{roi.fuelCost.toLocaleString('en-IN')}</Text>
                 </View>
                 <View style={[styles.ledgerRow, styles.netProfitRow]}>
-                  <Text style={styles.netProfitLabel}>{t('v2.netProfit')}:</Text>
+                  <Text style={styles.netProfitLabel}>{t('services.netProfit')}:</Text>
                   <Text style={styles.netProfitVal}>₹{roi.netProfit.toLocaleString('en-IN')}</Text>
                 </View>
               </View>
@@ -246,7 +246,7 @@ export default function QuotesScreen() {
       <Modal visible={quoteModalVisible} transparent animationType="slide">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('v2.submitQuote')}</Text>
+            <Text style={styles.modalTitle}>{t('services.submitQuote')}</Text>
             <Text style={styles.modalSubtitle}>{selectedReq?.clientName} ({selectedReq?.city})</Text>
 
             {/* Equipment Selector */}

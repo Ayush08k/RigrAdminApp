@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/src/store';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { LiquidFlowAnimation } from '@/src/components/LiquidFlowAnimation';
 
 export default function TeaserScreen() {
   const { t } = useTranslation();
@@ -38,6 +39,14 @@ export default function TeaserScreen() {
         <Text style={styles.heroSubtitle}>{t('teaser.heroSubtitle')}</Text>
       </View>
 
+      {/* Hydraulic Fluid Flow Simulation */}
+      <LiquidFlowAnimation 
+        height={66} 
+        variant="emerald" 
+        label="Fleet Hydraulic Power Stream" 
+        pressureBar={250} 
+      />
+
       {/* Highlights / Stats Metrics */}
       <View style={styles.statsRow}>
         <View style={styles.statCard}>
@@ -54,9 +63,9 @@ export default function TeaserScreen() {
         </View>
       </View>
 
-      {/* 4 Pillars of RIGR Owner Platform */}
+      {/* Pillars of RIGR Owner Platform */}
       <View style={styles.pillarsContainer}>
-        <Text style={styles.sectionHeading}>What Version 1 Delivers:</Text>
+        <Text style={styles.sectionHeading}>Core Fleet & Business Capabilities:</Text>
 
         <View style={styles.pillarItem}>
           <View style={[styles.iconCircle, { backgroundColor: '#F59E0B20' }]}>

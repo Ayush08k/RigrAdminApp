@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/src/store';
 import { Order, OrderFulfillmentStatus } from '@/src/types';
 import { Ionicons } from '@expo/vector-icons';
+import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
 
 const MILESTONES: { key: OrderFulfillmentStatus; label: string; icon: string }[] = [
   { key: 'confirmed', label: 'Confirmed', icon: 'checkmark-circle' },
@@ -24,6 +25,19 @@ export default function OrdersScreen() {
   const { t } = useTranslation();
   const { orders, updateOrderMilestone } = useAppStore();
   const [filter, setFilter] = useState<'all' | 'active' | 'completed'>('all');
+  const [confirmConfig, setConfirmConfig] = useState<{
+    visible: boolean;
+    title: string;
+    message: string;
+    confirmText?: string;
+    type?: 'warning' | 'info' | 'success' | 'danger';
+    onConfirm: () => void;
+  }>({
+    visible: false,
+    title: '',
+    message: '',
+    onConfirm: () => {},
+  });
 
   const getStepIndex = (status: OrderFulfillmentStatus) => {
     return MILESTONES.findIndex(m => m.key === status);
@@ -32,12 +46,18 @@ export default function OrdersScreen() {
   const handleAdvanceMilestone = (order: Order) => {
     const currentIndex = getStepIndex(order.fulfillmentStatus);
     if (currentIndex < MILESTONES.length - 1) {
-      const nextStatus = MILESTONES[currentIndex + 1].key;
-      updateOrderMilestone(order.id, nextStatus);
-      Alert.alert(
-        'Milestone Updated', 
-        `Order ${order.orderCode} advanced to '${MILESTONES[currentIndex + 1].label}'`
-      );
+      const nextStep = MILESTONES[currentIndex + 1];
+      setConfirmConfig({
+        visible: true,
+        title: `Advance to '${nextStep.label}'?`,
+        message: `Confirm moving Order ${order.orderCode} (${order.equipmentTitle}) to '${nextStep.label}'? The client project and operations team will be notified in real time.`,
+        confirmText: `Confirm: ${nextStep.label}`,
+        type: 'info',
+        onConfirm: () => {
+          updateOrderMilestone(order.id, nextStep.key);
+          setConfirmConfig(prev => ({ ...prev, visible: false }));
+        }
+      });
     }
   };
 
@@ -176,6 +196,17 @@ export default function OrdersScreen() {
           </View>
         );
       })}
+
+      {/* Confirmation Dialog */}
+      <CustomConfirmModal 
+        visible={confirmConfig.visible}
+        title={confirmConfig.title}
+        message={confirmConfig.message}
+        confirmText={confirmConfig.confirmText}
+        type={confirmConfig.type}
+        onConfirm={confirmConfig.onConfirm}
+        onCancel={() => setConfirmConfig(prev => ({ ...prev, visible: false }))}
+      />
     </ScrollView>
   );
 }

@@ -23,7 +23,8 @@
     "equipment": "Equipment",
     "community": "Community",
     "orders": "Orders",
-    "parking": "Parking"
+    "parking": "Parking",
+    "other": "Other"
   },
   "teaser": {
     "heroTitle": "Empowering Rig & Machine Owners Across India",
@@ -157,7 +158,7 @@
     "checkout": "Request Departure / Gate Pass",
     "parkedMachines": "My Parked Machinery"
   },
-  "v2": {
+  "services": {
     "quotesTitle": "Quotes & Tenders",
     "openRequirements": "Open Requirements",
     "submitQuote": "Submit Quote",
@@ -183,5 +184,32 @@
     "maintenanceLog": "Maintenance Log",
     "serviceDueAlert": "Service Due Soon",
     "complianceAlert": "Document Renewal Due"
+  },
+  "auth": {
+    "loginTitle": "Owner Login",
+    "loginSubtitle": "Access your heavy equipment fleet, orders & operations",
+    "emailLabel": "Owner Email Address",
+    "emailPlaceholder": "name@company.com",
+    "passwordLabel": "Account Password",
+    "passwordPlaceholder": "Enter your password",
+    "loginBtn": "Sign In as Equipment Owner",
+    "googleLogin": "Sign in with Google",
+    "forgotPassword": "Forgot Password?",
+    "orContinueWith": "OR CONTINUE WITH",
+    "guestTeaserLink": "Browse Platform as Guest Teaser",
+    "resetPasswordTitle": "Reset Password",
+    "resetPasswordSubtitle": "Enter your registered email to receive a 1-time OTP verification code",
+    "sendOtp": "Send 1-Time Reset OTP",
+    "resendOtp": "Resend OTP",
+    "resendIn": "Resend OTP in",
+    "otpLabel": "Enter 6-Digit OTP",
+    "newPasswordLabel": "New Account Password",
+    "newPasswordPlaceholder": "Minimum 6 characters",
+    "confirmPasswordLabel": "Confirm New Password",
+    "confirmPasswordPlaceholder": "Re-enter new password",
+    "verifyAndReset": "Verify OTP & Update Password",
+    "backToLogin": "Back to Login",
+    "otpSentNotice": "1-Time OTP code dispatched! Check your email or SMS.",
+    "passwordResetSuccess": "Password updated successfully. You can now log in."
   }
 }
