@@ -1,0 +1,491 @@
+import React, { useState } from 'react';
+import { 
+  View, 
+  Text, 
+  StyleSheet, 
+  ScrollView, 
+  TouchableOpacity, 
+  Alert 
+} from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useAppStore } from '@/src/store';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+
+export default function ServiceCentresScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { serviceCentres, operatingAlerts, equipmentList } = useAppStore();
+  const [activeTab, setActiveTab] = useState<'centres' | 'map' | 'alerts'>('centres');
+
+  return (
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.headerRow}>
+        <View>
+          <Text style={styles.title}>{t('v2.serviceCentresTitle')}</Text>
+          <Text style={styles.subtitle}>Verified workshops, equipment locations on map & regulatory alerts</Text>
+        </View>
+        <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
+          <Ionicons name="close-circle" size={24} color="#94A3B8" />
+        </TouchableOpacity>
+      </View>
+
+      {/* Tabs */}
+      <View style={styles.tabBar}>
+        {[
+          { id: 'centres', label: t('v2.serviceCentresTitle'), icon: 'construct' },
+          { id: 'map', label: t('v2.mapView'), icon: 'map' },
+          { id: 'alerts', label: t('v2.operatingAlerts'), icon: 'warning' }
+        ].map(tb => (
+          <TouchableOpacity 
+            key={tb.id}
+            style={[styles.tabBtn, activeTab === tb.id && styles.tabBtnActive]}
+            onPress={() => setActiveTab(tb.id as any)}
+          >
+            <Ionicons 
+              name={tb.icon as any} 
+              size={13} 
+              color={activeTab === tb.id ? '#F59E0B' : '#64748B'} 
+            />
+            <Text style={[styles.tabBtnText, activeTab === tb.id && styles.tabBtnTextActive]}>
+              {tb.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* SECTION 1: SERVICE CENTRES DIRECTORY (Feature 11) */}
+      {activeTab === 'centres' && (
+        <View style={styles.sectionCol}>
+          <Text style={styles.sectionHeading}>Verified Heavy Equipment Workbays & Diagnostic Centers</Text>
+          {serviceCentres.map(sc => (
+            <View key={sc.id} style={styles.centreCard}>
+              <View style={styles.centreHeader}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.centreName}>{sc.name}</Text>
+                  <Text style={styles.centreAddress}>{sc.address}</Text>
+                </View>
+                <View style={styles.ratingBadge}>
+                  <Ionicons name="star" size={11} color="#F59E0B" />
+                  <Text style={styles.ratingText}>{sc.rating}</Text>
+                </View>
+              </View>
+
+              {/* Specializations */}
+              <View style={styles.tagRow}>
+                {sc.specialization.map(spec => (
+                  <View key={spec} style={styles.tagPill}>
+                    <Text style={styles.tagText}>{spec}</Text>
+                  </View>
+                ))}
+              </View>
+
+              <View style={styles.centreActionRow}>
+                <Text style={styles.distanceText}>📍 {sc.distanceKm} km away</Text>
+                <TouchableOpacity 
+                  style={styles.callBtn}
+                  onPress={() => Alert.alert('Service Desk', `Connecting to ${sc.name} at ${sc.phone}`)}
+                >
+                  <Ionicons name="call" size={13} color="#0F172A" />
+                  <Text style={styles.callBtnText}>Call Service Bay</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          ))}
+        </View>
+      )}
+
+      {/* SECTION 2: INTERACTIVE MAP REPRESENTATION (Feature 3) */}
+      {activeTab === 'map' && (
+        <View style={styles.sectionCol}>
+          <Text style={styles.sectionHeading}>Fleet, Sites & Service Centre Geo-Locations</Text>
+          
+          {/* Visual Map Surface */}
+          <View style={styles.mapSurface}>
+            <View style={styles.mapGridOverlay}>
+              <Text style={styles.mapTitle}>RIGR Regional Geo-Map (Western & Northern Corridors)</Text>
+
+              {/* Pinned Machines */}
+              <View style={[styles.mapPin, { top: 40, left: 60 }]}>
+                <Ionicons name="construct" size={14} color="#0F172A" />
+                <Text style={styles.pinLabel}>EX200 (Pune)</Text>
+              </View>
+
+              <View style={[styles.mapPin, { top: 110, left: 160 }]}>
+                <Ionicons name="construct" size={14} color="#0F172A" />
+                <Text style={styles.pinLabel}>Crane 80T (Panvel)</Text>
+              </View>
+
+              {/* Pinned Service Center */}
+              <View style={[styles.mapPinService, { top: 60, left: 180 }]}>
+                <Ionicons name="build" size={14} color="#0F172A" />
+                <Text style={styles.pinServiceLabel}>Chakan Service Bay</Text>
+              </View>
+
+              {/* Pinned Parking Hub */}
+              <View style={[styles.mapPinYard, { top: 130, left: 80 }]}>
+                <Ionicons name="cube" size={14} color="#0F172A" />
+                <Text style={styles.pinYardLabel}>Manesar Depot</Text>
+              </View>
+            </View>
+          </View>
+
+          {/* Map Legend */}
+          <View style={styles.legendRow}>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: '#34D399' }]} />
+              <Text style={styles.legendText}>Active Fleet ({equipmentList.length})</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: '#F59E0B' }]} />
+              <Text style={styles.legendText}>Service Bay ({serviceCentres.length})</Text>
+            </View>
+            <View style={styles.legendItem}>
+              <View style={[styles.legendDot, { backgroundColor: '#38BDF8' }]} />
+              <Text style={styles.legendText}>Staging Yards</Text>
+            </View>
+          </View>
+        </View>
+      )}
+
+      {/* SECTION 3: LOCAL OPERATING ALERTS (Feature 16) */}
+      {activeTab === 'alerts' && (
+        <View style={styles.sectionCol}>
+          <Text style={styles.sectionHeading}>Regional Restrictions & Regulatory Advisories</Text>
+          {operatingAlerts.map(alt => (
+            <View key={alt.id} style={styles.alertCard}>
+              <View style={styles.alertHeader}>
+                <View style={styles.alertLeft}>
+                  <Ionicons 
+                    name={alt.severity === 'high' ? "warning" : "information-circle"} 
+                    size={18} 
+                    color={alt.severity === 'high' ? "#EF4444" : "#F59E0B"} 
+                  />
+                  <Text style={styles.alertTitle}>{alt.title}</Text>
+                </View>
+                <View style={[
+                  styles.severityPill,
+                  alt.severity === 'high' ? styles.sevHigh : styles.sevMed
+                ]}>
+                  <Text style={[
+                    styles.severityText,
+                    { color: alt.severity === 'high' ? '#EF4444' : '#F59E0B' }
+                  ]}>
+                    {alt.severity.toUpperCase()}
+                  </Text>
+                </View>
+              </View>
+
+              <Text style={styles.alertRegion}>Region: {alt.region}</Text>
+              <Text style={styles.alertMessage}>{alt.message}</Text>
+              <Text style={styles.alertValid}>Advisory Active Until: {alt.validUntil}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0B0F19',
+  },
+  content: {
+    padding: 14,
+    paddingBottom: 40,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#F8FAFC',
+  },
+  subtitle: {
+    fontSize: 11,
+    color: '#94A3B8',
+    marginTop: 1,
+  },
+  closeBtn: {
+    padding: 4,
+  },
+  tabBar: {
+    flexDirection: 'row',
+    gap: 6,
+    marginBottom: 14,
+  },
+  tabBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    paddingVertical: 7,
+    borderRadius: 8,
+    backgroundColor: '#1E293B',
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  tabBtnActive: {
+    borderColor: '#F59E0B',
+    backgroundColor: '#F59E0B20',
+  },
+  tabBtnText: {
+    fontSize: 10,
+    fontWeight: '600',
+    color: '#94A3B8',
+  },
+  tabBtnTextActive: {
+    color: '#F59E0B',
+    fontWeight: '700',
+  },
+  sectionCol: {
+    gap: 10,
+  },
+  sectionHeading: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#CBD5E1',
+    marginBottom: 4,
+  },
+  centreCard: {
+    backgroundColor: '#1E293B',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#334155',
+    padding: 12,
+    marginBottom: 10,
+  },
+  centreHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  centreName: {
+    color: '#F8FAFC',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  centreAddress: {
+    color: '#94A3B8',
+    fontSize: 11,
+    marginTop: 2,
+  },
+  ratingBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: '#0F172A',
+    borderColor: '#334155',
+    borderWidth: 1,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 6,
+  },
+  ratingText: {
+    color: '#F59E0B',
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  tagRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginVertical: 8,
+  },
+  tagPill: {
+    backgroundColor: '#0F172A',
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: '#283548',
+  },
+  tagText: {
+    color: '#38BDF8',
+    fontSize: 10,
+    fontWeight: '600',
+  },
+  centreActionRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: '#283548',
+    paddingTop: 8,
+  },
+  distanceText: {
+    color: '#CBD5E1',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  callBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: '#F59E0B',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 6,
+  },
+  callBtnText: {
+    color: '#0F172A',
+    fontWeight: '700',
+    fontSize: 11,
+  },
+  mapSurface: {
+    height: 200,
+    backgroundColor: '#1E293B',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#334155',
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  mapGridOverlay: {
+    flex: 1,
+    backgroundColor: '#0F172A80',
+    padding: 10,
+  },
+  mapTitle: {
+    color: '#64748B',
+    fontSize: 10,
+    fontWeight: '700',
+    textTransform: 'uppercase',
+  },
+  mapPin: {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#34D399',
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 12,
+  },
+  pinLabel: {
+    color: '#0F172A',
+    fontSize: 9,
+    fontWeight: '800',
+  },
+  mapPinService: {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#F59E0B',
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 12,
+  },
+  pinServiceLabel: {
+    color: '#0F172A',
+    fontSize: 9,
+    fontWeight: '800',
+  },
+  mapPinYard: {
+    position: 'absolute',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#38BDF8',
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 12,
+  },
+  pinYardLabel: {
+    color: '#0F172A',
+    fontSize: 9,
+    fontWeight: '800',
+  },
+  legendRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    backgroundColor: '#1E293B',
+    borderRadius: 8,
+    padding: 8,
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  legendItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  legendDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  legendText: {
+    color: '#CBD5E1',
+    fontSize: 10,
+    fontWeight: '600',
+  },
+  alertCard: {
+    backgroundColor: '#1E293B',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#334155',
+    padding: 12,
+    marginBottom: 10,
+  },
+  alertHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
+  alertLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    flex: 1,
+  },
+  alertTitle: {
+    color: '#F8FAFC',
+    fontSize: 13,
+    fontWeight: '700',
+    flex: 1,
+  },
+  severityPill: {
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    borderWidth: 1,
+  },
+  sevHigh: {
+    backgroundColor: '#EF444420',
+    borderColor: '#EF4444',
+  },
+  sevMed: {
+    backgroundColor: '#F59E0B20',
+    borderColor: '#F59E0B',
+  },
+  severityText: {
+    fontSize: 9,
+    fontWeight: '800',
+  },
+  alertRegion: {
+    color: '#38BDF8',
+    fontSize: 11,
+    fontWeight: '600',
+    marginBottom: 4,
+  },
+  alertMessage: {
+    color: '#CBD5E1',
+    fontSize: 12,
+    lineHeight: 16,
+    marginBottom: 6,
+  },
+  alertValid: {
+    color: '#64748B',
+    fontSize: 10,
+  }
+});

@@ -1,0 +1,478 @@
+import React, { useState } from 'react';
+import { 
+  View, 
+  Text, 
+  StyleSheet, 
+  ScrollView, 
+  TouchableOpacity, 
+  Alert 
+} from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useAppStore } from '@/src/store';
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+
+export default function AdminScreen() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const { 
+    user, 
+    setKycStatusByAdmin, 
+    posts, 
+    deletePostByAdmin, 
+    serviceRequests, 
+    updateServiceRequestStatus 
+  } = useAppStore();
+
+  const [activeTab, setActiveTab] = useState<'kyc' | 'moderation' | 'requests'>('kyc');
+
+  const handleApproveKYC = () => {
+    if (user) {
+      setKycStatusByAdmin(user.id, 'verified');
+      Alert.alert('Approved', `KYC for ${user.businessName} verified successfully!`);
+    }
+  };
+
+  const handleRejectKYC = () => {
+    if (user) {
+      setKycStatusByAdmin(user.id, 'rejected', 'PAN card clarity low; please re-upload.');
+      Alert.alert('Action Required', `Rejection sent to owner: "PAN card clarity low"`);
+    }
+  };
+
+  const handleAssignTech = (reqId: string) => {
+    updateServiceRequestStatus(reqId, 'assigned', {
+      name: 'Ramesh Verma (Chief Heavy Tech)',
+      phone: '+91 98110 99887'
+    });
+    Alert.alert('Assigned', 'Technician dispatched to the site!');
+  };
+
+  return (
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <View style={styles.headerRow}>
+        <View>
+          <Text style={styles.title}>RIGR Operations Console</Text>
+          <Text style={styles.subtitle}>Back-Office KYC, Moderation & Dispatch Management</Text>
+        </View>
+        <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
+          <Ionicons name="close-circle" size={24} color="#94A3B8" />
+        </TouchableOpacity>
+      </View>
+
+      {/* Tab Switcher */}
+      <View style={styles.navRow}>
+        {[
+          { id: 'kyc', label: 'KYC Reviews', icon: 'shield-checkmark' },
+          { id: 'moderation', label: 'Flagged Content', icon: 'flag' },
+          { id: 'requests', label: 'Service Dispatches', icon: 'build' }
+        ].map(tb => (
+          <TouchableOpacity 
+            key={tb.id}
+            style={[styles.navBtn, activeTab === tb.id && styles.navBtnActive]}
+            onPress={() => setActiveTab(tb.id as any)}
+          >
+            <Ionicons 
+              name={tb.icon as any} 
+              size={14} 
+              color={activeTab === tb.id ? '#F59E0B' : '#64748B'} 
+            />
+            <Text style={[styles.navBtnText, activeTab === tb.id && styles.navBtnTextActive]}>
+              {tb.label}
+            </Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* TAB 1: KYC REVIEWER */}
+      {activeTab === 'kyc' && (
+        <View style={styles.tabContent}>
+          <Text style={styles.tabHeading}>Owner KYC Verification Queue</Text>
+          {user ? (
+            <View style={styles.card}>
+              <View style={styles.cardHeader}>
+                <View>
+                  <Text style={styles.cardTitle}>{user.businessName}</Text>
+                  <Text style={styles.cardSubtitle}>Phone: {user.phoneNumber} • Real Name: {user.realName}</Text>
+                </View>
+                <View style={[
+                  styles.statusBadge, 
+                  user.kycStatus === 'verified' ? styles.statusVerified : styles.statusPending
+                ]}>
+                  <Text style={[
+                    styles.statusBadgeText,
+                    { color: user.kycStatus === 'verified' ? '#34D399' : '#FBBF24' }
+                  ]}>
+                    {user.kycStatus.toUpperCase()}
+                  </Text>
+                </View>
+              </View>
+
+              <View style={styles.docRow}>
+                <View style={styles.docCol}>
+                  <Text style={styles.docLabel}>PAN NUMBER</Text>
+                  <Text style={styles.docVal}>{user.panNumber || 'AAACA1234K'}</Text>
+                </View>
+                <View style={styles.docCol}>
+                  <Text style={styles.docLabel}>GSTIN</Text>
+                  <Text style={styles.docVal}>{user.gstin || '27AAACA1234K1Z2'}</Text>
+                </View>
+                <View style={styles.docCol}>
+                  <Text style={styles.docLabel}>PUBLIC ALIAS</Text>
+                  <Text style={[styles.docVal, { color: '#F59E0B' }]}>{user.aliasName}</Text>
+                </View>
+              </View>
+
+              <View style={styles.btnRow}>
+                <TouchableOpacity 
+                  style={[styles.actionBtn, styles.approveBtn]}
+                  onPress={handleApproveKYC}
+                >
+                  <Ionicons name="checkmark" size={16} color="#0F172A" />
+                  <Text style={styles.actionBtnText}>Approve Business KYC</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity 
+                  style={[styles.actionBtn, styles.rejectBtn]}
+                  onPress={handleRejectKYC}
+                >
+                  <Ionicons name="close" size={16} color="#CBD5E1" />
+                  <Text style={[styles.actionBtnText, { color: '#CBD5E1' }]}>Reject with Reason</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          ) : (
+            <Text style={styles.emptyText}>No pending KYC submissions.</Text>
+          )}
+        </View>
+      )}
+
+      {/* TAB 2: MODERATION QUEUE */}
+      {activeTab === 'moderation' && (
+        <View style={styles.tabContent}>
+          <Text style={styles.tabHeading}>Automated Filter & Disintermediation Queue</Text>
+          {posts.filter(p => p.hasMaskedPhone || p.hasCensoredProfanity).map(post => (
+            <View key={post.id} style={styles.card}>
+              <View style={styles.cardHeader}>
+                <Text style={styles.cardTitle}>{post.title}</Text>
+                <Text style={styles.flagBadge}>PHONE DETECTED</Text>
+              </View>
+              <Text style={styles.metaText}>Author: {post.authorAlias}</Text>
+              
+              <View style={styles.diffBox}>
+                <Text style={styles.diffLabel}>RAW SUBMISSION (RESTRICTED AUDIT):</Text>
+                <Text style={styles.diffRaw}>{post.contentRaw}</Text>
+                <Text style={[styles.diffLabel, { marginTop: 6 }]}>SANITIZED OUTPUT:</Text>
+                <Text style={styles.diffSanitized}>{post.contentSanitized}</Text>
+              </View>
+
+              <TouchableOpacity 
+                style={styles.deletePostBtn}
+                onPress={() => {
+                  deletePostByAdmin(post.id);
+                  Alert.alert('Post Deleted', 'Flagged post removed from community.');
+                }}
+              >
+                <Ionicons name="trash-outline" size={14} color="#EF4444" />
+                <Text style={styles.deletePostText}>Delete Violating Post</Text>
+              </TouchableOpacity>
+            </View>
+          ))}
+        </View>
+      )}
+
+      {/* TAB 3: SERVICE DISPATCH */}
+      {activeTab === 'requests' && (
+        <View style={styles.tabContent}>
+          <Text style={styles.tabHeading}>Technician & Operator Dispatch Tickets</Text>
+          {serviceRequests.map(req => (
+            <View key={req.id} style={styles.card}>
+              <View style={styles.cardHeader}>
+                <View>
+                  <Text style={styles.cardTitle}>{req.equipmentTitle}</Text>
+                  <Text style={styles.cardSubtitle}>{req.requestType.toUpperCase()} REQUEST • {req.urgency.toUpperCase()}</Text>
+                </View>
+                <View style={styles.reqStatus}>
+                  <Text style={styles.reqStatusText}>{req.status.toUpperCase()}</Text>
+                </View>
+              </View>
+
+              <Text style={styles.descText}>{req.description}</Text>
+              <Text style={styles.metaText}>Location: {req.locationAddress}, {req.city}</Text>
+
+              {req.assignedContact ? (
+                <View style={styles.assignedBox}>
+                  <Ionicons name="checkmark-circle" size={14} color="#34D399" />
+                  <Text style={styles.assignedText}>Assigned: {req.assignedContact.name} ({req.assignedContact.phone})</Text>
+                </View>
+              ) : (
+                <TouchableOpacity 
+                  style={styles.dispatchBtn}
+                  onPress={() => handleAssignTech(req.id)}
+                >
+                  <Ionicons name="person-add" size={14} color="#0F172A" />
+                  <Text style={styles.dispatchBtnText}>Assign Partner Technician</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          ))}
+        </View>
+      )}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#0B0F19',
+  },
+  content: {
+    padding: 16,
+    paddingBottom: 40,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#F8FAFC',
+  },
+  subtitle: {
+    fontSize: 11,
+    color: '#94A3B8',
+    marginTop: 2,
+  },
+  closeBtn: {
+    padding: 4,
+  },
+  navRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginBottom: 16,
+  },
+  navBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 4,
+    paddingVertical: 8,
+    backgroundColor: '#1E293B',
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#334155',
+  },
+  navBtnActive: {
+    borderColor: '#F59E0B',
+    backgroundColor: '#F59E0B20',
+  },
+  navBtnText: {
+    fontSize: 10,
+    fontWeight: '600',
+    color: '#94A3B8',
+  },
+  navBtnTextActive: {
+    color: '#F59E0B',
+    fontWeight: '700',
+  },
+  tabContent: {
+    gap: 12,
+  },
+  tabHeading: {
+    color: '#CBD5E1',
+    fontSize: 13,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  card: {
+    backgroundColor: '#1E293B',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#334155',
+    padding: 14,
+    marginBottom: 12,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 10,
+  },
+  cardTitle: {
+    color: '#F8FAFC',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  cardSubtitle: {
+    color: '#94A3B8',
+    fontSize: 11,
+    marginTop: 1,
+  },
+  statusBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+    borderWidth: 1,
+  },
+  statusVerified: {
+    backgroundColor: '#064E3B40',
+    borderColor: '#059669',
+  },
+  statusPending: {
+    backgroundColor: '#78350F40',
+    borderColor: '#D97706',
+  },
+  statusBadgeText: {
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  docRow: {
+    flexDirection: 'row',
+    backgroundColor: '#0F172A',
+    borderRadius: 8,
+    padding: 10,
+    marginBottom: 12,
+  },
+  docCol: {
+    flex: 1,
+  },
+  docLabel: {
+    fontSize: 9,
+    color: '#64748B',
+  },
+  docVal: {
+    fontSize: 11,
+    color: '#CBD5E1',
+    fontWeight: '700',
+    marginTop: 1,
+  },
+  btnRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  actionBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    paddingVertical: 9,
+    borderRadius: 8,
+  },
+  approveBtn: {
+    backgroundColor: '#F59E0B',
+  },
+  rejectBtn: {
+    backgroundColor: '#334155',
+  },
+  actionBtnText: {
+    color: '#0F172A',
+    fontWeight: '700',
+    fontSize: 11,
+  },
+  emptyText: {
+    color: '#64748B',
+    fontSize: 12,
+  },
+  flagBadge: {
+    backgroundColor: '#EF444420',
+    borderColor: '#EF4444',
+    borderWidth: 1,
+    color: '#F87171',
+    fontSize: 9,
+    fontWeight: '800',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  metaText: {
+    color: '#94A3B8',
+    fontSize: 11,
+    marginTop: 2,
+  },
+  diffBox: {
+    backgroundColor: '#0F172A',
+    borderRadius: 8,
+    padding: 8,
+    marginVertical: 8,
+  },
+  diffLabel: {
+    color: '#64748B',
+    fontSize: 9,
+    fontWeight: '700',
+  },
+  diffRaw: {
+    color: '#F87171',
+    fontSize: 11,
+    marginTop: 2,
+  },
+  diffSanitized: {
+    color: '#34D399',
+    fontSize: 11,
+    marginTop: 2,
+  },
+  deletePostBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    alignSelf: 'flex-start',
+    marginTop: 4,
+  },
+  deletePostText: {
+    color: '#EF4444',
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  reqStatus: {
+    backgroundColor: '#0369A130',
+    borderColor: '#0284C7',
+    borderWidth: 1,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: 6,
+  },
+  reqStatusText: {
+    color: '#38BDF8',
+    fontSize: 10,
+    fontWeight: '800',
+  },
+  descText: {
+    color: '#CBD5E1',
+    fontSize: 12,
+    marginTop: 6,
+  },
+  dispatchBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: '#F59E0B',
+    paddingVertical: 8,
+    borderRadius: 8,
+    marginTop: 10,
+  },
+  dispatchBtnText: {
+    color: '#0F172A',
+    fontWeight: '700',
+    fontSize: 11,
+  },
+  assignedBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: '#064E3B20',
+    padding: 8,
+    borderRadius: 6,
+    marginTop: 10,
+  },
+  assignedText: {
+    color: '#34D399',
+    fontSize: 11,
+    fontWeight: '600',
+  }
+});
