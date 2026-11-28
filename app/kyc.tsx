@@ -9,7 +9,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { generateAliasOptions, generateAlias } from '@/src/services/aliasGenerator';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -42,7 +42,7 @@ export default function KYCScreen() {
 
   const handleSubmit = () => {
     if (!businessName.trim() || !panNumber.trim()) {
-      Alert.alert('Required Fields', 'Please enter Business Name and PAN Number.');
+      showAppAlert('Required Fields', 'Please enter Business Name and PAN Number.', 'warning');
       return;
     }
 
@@ -54,10 +54,11 @@ export default function KYCScreen() {
       aliasName: selectedAlias
     });
 
-    Alert.alert(
+    showAppAlert(
       'KYC Submitted', 
       'Your business verification documents have been submitted to RIGR Operations. Verification typically takes under 4 hours.',
-      [{ text: 'OK', onPress: () => router.back() }]
+      'success',
+      () => router.back()
     );
   };
 

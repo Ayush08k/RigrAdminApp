@@ -28,6 +28,8 @@ describe('Bilingual Localization (English & Hindi Screen Set)', () => {
 
   test('validates essential heavy machinery terms exist in Hindi dictionary', () => {
     expect(hi.nav.equipment).toBeDefined();
+    expect(hi.nav.other).toBe('अन्य');
+    expect(en.nav.other).toBe('Other');
     expect(hi.equipment.available).toBe('उपलब्ध');
     expect(hi.equipment.onSite).toBe('साइट पर कार्यरत');
     expect(hi.equipment.underMaintenance).toBe('मरम्मत में');

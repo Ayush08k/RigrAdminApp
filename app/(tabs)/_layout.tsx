@@ -1,11 +1,12 @@
 import React from 'react';
 import { Tabs } from 'expo-router';
-import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { TopHeader } from '@/src/components/TopHeader';
+import { useAppStore } from '@/src/store';
 
 export default function TabLayout() {
-  const { t } = useTranslation();
+  const { language } = useAppStore();
+  const isHindi = language === 'hi';
 
   return (
     <Tabs
@@ -30,7 +31,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: t('nav.equipment'),
+          title: isHindi ? 'उपकरण' : 'Equipment',
+          tabBarLabel: isHindi ? 'उपकरण' : 'Equipment',
           tabBarIcon: ({ color }) => (
             <Ionicons name="construct" size={20} color={color as any} />
           ),
@@ -41,7 +43,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="community"
         options={{
-          title: t('nav.community'),
+          title: isHindi ? 'समुदाय' : 'Community',
+          tabBarLabel: isHindi ? 'समुदाय' : 'Community',
           tabBarIcon: ({ color }) => (
             <Ionicons name="chatbubbles" size={20} color={color as any} />
           ),
@@ -52,7 +55,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="orders"
         options={{
-          title: t('nav.orders'),
+          title: isHindi ? 'ऑर्डर्स' : 'Orders',
+          tabBarLabel: isHindi ? 'ऑर्डर्स' : 'Orders',
           tabBarIcon: ({ color }) => (
             <Ionicons name="receipt" size={20} color={color as any} />
           ),
@@ -63,18 +67,20 @@ export default function TabLayout() {
       <Tabs.Screen
         name="parking"
         options={{
-          title: t('nav.parking'),
+          title: isHindi ? 'पार्किंग' : 'Parking',
+          tabBarLabel: isHindi ? 'पार्किंग' : 'Parking',
           tabBarIcon: ({ color }) => (
             <Ionicons name="cube" size={20} color={color as any} />
           ),
         }}
       />
 
-      {/* 5. Other / More Hub Tab */}
+      {/* 5. Other Hub Tab */}
       <Tabs.Screen
         name="other"
         options={{
-          title: t('nav.other'),
+          title: isHindi ? 'अन्य' : 'Other',
+          tabBarLabel: isHindi ? 'अन्य' : 'Other',
           tabBarIcon: ({ color }) => (
             <Ionicons name="apps" size={20} color={color as any} />
           ),

@@ -11,7 +11,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
@@ -52,7 +52,7 @@ export default function SparePartsScreen() {
 
   const handleCreateRfq = () => {
     if (!rfqPartName.trim() || !rfqMachine.trim()) {
-      Alert.alert('Required', 'Please enter part name and machine model.');
+      showAppAlert('Required', 'Please enter part name and machine model.', 'warning');
       return;
     }
 
@@ -68,12 +68,12 @@ export default function SparePartsScreen() {
     setRfqModalVisible(false);
     setRfqPartName('');
     setRfqMachine('');
-    Alert.alert(t('common.success'), 'Spare parts RFQ dispatched to verified parts distributors!');
+    showAppAlert(t('common.success'), 'Spare parts RFQ dispatched to verified parts distributors!', 'success');
   };
 
   const handleListSpare = () => {
     if (!partName.trim() || !price.trim()) {
-      Alert.alert('Required', 'Please enter Part Name and Price.');
+      showAppAlert('Required', 'Please enter Part Name and Price.', 'warning');
       return;
     }
 
@@ -92,12 +92,12 @@ export default function SparePartsScreen() {
     setPartName('');
     setPrice('');
     setSuitableFor('');
-    Alert.alert(t('common.success'), 'Spare part listed on the owner marketplace!');
+    showAppAlert(t('common.success'), 'Spare part listed on the owner marketplace!', 'success');
   };
 
   const handleRequestManual = () => {
     if (!manualMake.trim() || !manualModel.trim()) {
-      Alert.alert('Required', 'Please enter equipment make and model.');
+      showAppAlert('Required', 'Please enter equipment make and model.', 'warning');
       return;
     }
 
@@ -105,7 +105,7 @@ export default function SparePartsScreen() {
     setManualModalVisible(false);
     setManualMake('');
     setManualModel('');
-    Alert.alert('Request Received', 'RIGR technical documentation team will locate the workshop parts catalog for you.');
+    showAppAlert('Request Received', 'RIGR technical documentation team will locate the workshop parts catalog for you.', 'info');
   };
 
   return (
@@ -170,7 +170,7 @@ export default function SparePartsScreen() {
                   <Text style={styles.priceVal}>₹{item.price.toLocaleString('en-IN')}</Text>
                   <TouchableOpacity 
                     style={styles.buyBtn}
-                    onPress={() => Alert.alert('Contact Seller', 'Platform inquiry sent to seller. Reply will appear in in-app chat.')}
+                    onPress={() => showAppAlert('Contact Seller', 'Platform inquiry sent to seller. Reply will appear in in-app chat.', 'info')}
                   >
                     <Text style={styles.buyBtnText}>Inquire</Text>
                   </TouchableOpacity>
@@ -241,7 +241,7 @@ export default function SparePartsScreen() {
               {m.downloadUrl ? (
                 <TouchableOpacity 
                   style={styles.downloadBtn}
-                  onPress={() => Alert.alert('Download Ready', 'Opening PDF technical manual...')}
+                  onPress={() => showAppAlert('Download Ready', 'Opening PDF technical manual...', 'info')}
                 >
                   <Ionicons name="download" size={14} color="#0F172A" />
                   <Text style={styles.downloadText}>Download Parts Catalog (PDF)</Text>
@@ -640,7 +640,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.75)',
+    backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
     padding: 20,
   },

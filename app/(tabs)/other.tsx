@@ -15,11 +15,18 @@ import { LiquidFlowAnimation } from '@/src/components/LiquidFlowAnimation';
 export default function OtherScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { user, userRewardPoints } = useAppStore();
+  const { user, userRewardPoints, logout, language } = useAppStore();
+  const isHindi = language === 'hi';
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      {/* Screen Title */}
+      <View style={styles.actionBar}>
+        <Text style={styles.sectionTitle}>{isHindi ? 'अन्य' : 'Other'}</Text>
+      </View>
+
       {/* 1. Profile & KYC Status Card */}
+      <Text style={styles.sectionHeader}>{isHindi ? 'मालिक प्रोफ़ाइल और सत्यापन' : 'Owner Profile & Verification'}</Text>
       <View style={styles.profileCard}>
         <View style={styles.profileHeader}>
           <View style={styles.avatarCircle}>
@@ -71,7 +78,7 @@ export default function OtherScreen() {
       />
 
       {/* SECTION 1: Quotes, Tenders & Operations */}
-      <Text style={styles.sectionHeader}>Business, Quotes & Administration</Text>
+      <Text style={styles.sectionHeader}>{isHindi ? 'कोट्स, निविदाएं और प्रशासन' : 'Quotes, Tenders & Operations'}</Text>
       <View style={styles.groupCard}>
         <TouchableOpacity 
           style={styles.menuRow}
@@ -107,7 +114,7 @@ export default function OtherScreen() {
       </View>
 
       {/* SECTION 2: Spare Parts & Logistics */}
-      <Text style={styles.sectionHeader}>Spares, Transport & Workshops</Text>
+      <Text style={styles.sectionHeader}>{isHindi ? 'स्पेयर पार्ट्स, ट्रेलर और वर्कशॉप' : 'Spare Parts, Trailers & Workshops'}</Text>
       <View style={styles.groupCard}>
         <TouchableOpacity 
           style={styles.menuRow}
@@ -160,7 +167,7 @@ export default function OtherScreen() {
       </View>
 
       {/* SECTION 3: Knowledge, Rewards & Overview */}
-      <Text style={styles.sectionHeader}>Masterclasses & App Info</Text>
+      <Text style={styles.sectionHeader}>{isHindi ? 'सीख, शोकेस और गुणवत्ता मानक' : 'Masterclasses, Showcase & Standards'}</Text>
       <View style={styles.groupCard}>
         <TouchableOpacity 
           style={styles.menuRow}
@@ -210,6 +217,27 @@ export default function OtherScreen() {
           </View>
           <Ionicons name="chevron-forward" size={16} color="#64748B" />
         </TouchableOpacity>
+
+        <View style={styles.divider} />
+
+        {/* SECTION 4: Account Management */}
+        <TouchableOpacity 
+          style={styles.menuRow}
+          onPress={() => {
+            logout();
+            router.replace('/login');
+          }}
+          activeOpacity={0.7}
+        >
+          <View style={[styles.menuIconBox, { backgroundColor: '#EF444420' }]}>
+            <Ionicons name="log-out-outline" size={18} color="#EF4444" />
+          </View>
+          <View style={styles.menuInfo}>
+            <Text style={[styles.menuTitle, { color: '#F87171' }]}>{isHindi ? 'लॉग आउट / खाता बदलें' : 'Log Out / Switch Account'}</Text>
+            <Text style={styles.menuDesc}>{isHindi ? 'वर्तमान प्रोफ़ाइल से बाहर निकलें और लॉगिन पृष्ठ पर जाएं' : 'Sign out of current owner profile and return to login page'}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+        </TouchableOpacity>
       </View>
     </ScrollView>
   );
@@ -222,8 +250,17 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: 12,
-    paddingTop: 10,
+    paddingTop: 8,
     paddingBottom: 40,
+  },
+  actionBar: {
+    marginBottom: 8,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '800',
+    color: '#F8FAFC',
+    letterSpacing: 0.3,
   },
   profileCard: {
     backgroundColor: '#1E293B',

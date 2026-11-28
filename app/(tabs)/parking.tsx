@@ -9,7 +9,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { Ionicons } from '@expo/vector-icons';
 import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
 
@@ -70,7 +70,7 @@ export default function ParkingScreen() {
 
   const handleConfirmCheckIn = () => {
     if (!selectedEqId) {
-      Alert.alert('Selection Required', 'Please select an equipment to park.');
+      showAppAlert('Selection Required', 'Please select an equipment to park.', 'warning');
       return;
     }
 
@@ -78,7 +78,7 @@ export default function ParkingScreen() {
     checkInToParking(selectedEqId, selectedYard.name, selectedYard.city, slotNum);
     setCheckInModalVisible(false);
     setSelectedEqId('');
-    Alert.alert(t('common.success'), `Machine parked at ${selectedYard.name} (${slotNum})`);
+    showAppAlert(t('common.success'), `Machine parked at ${selectedYard.name} (${slotNum})`, 'success');
   };
 
   const handleRequestGatePass = (recordId: string, title: string) => {
@@ -444,7 +444,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.75)',
+    backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
     padding: 20,
   },

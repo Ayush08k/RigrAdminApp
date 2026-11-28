@@ -19,8 +19,7 @@ export default function TeaserScreen() {
   const { login, continueAsGuest, equipmentList } = useAppStore();
 
   const handleStartLogin = () => {
-    login('+91 98201 12345');
-    router.replace('/(tabs)');
+    router.push('/login');
   };
 
   const handleGuestBrowse = () => {

@@ -8,7 +8,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
@@ -84,7 +84,7 @@ export default function ServiceCentresScreen() {
                 <Text style={styles.distanceText}>📍 {sc.distanceKm} km away</Text>
                 <TouchableOpacity 
                   style={styles.callBtn}
-                  onPress={() => Alert.alert('Service Desk', `Connecting to ${sc.name} at ${sc.phone}`)}
+                  onPress={() => showAppAlert('Service Desk', `Connecting to ${sc.name} at ${sc.phone}`, 'info')}
                 >
                   <Ionicons name="call" size={13} color="#0F172A" />
                   <Text style={styles.callBtnText}>Call Service Bay</Text>

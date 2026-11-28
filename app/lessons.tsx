@@ -8,7 +8,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { EquipmentLesson } from '@/src/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -29,14 +29,16 @@ export default function LessonsScreen() {
 
     if (index === selectedLesson.quiz.correctIndex) {
       completeLessonQuiz(selectedLesson.id, selectedLesson.rewardPoints);
-      Alert.alert(
+      showAppAlert(
         'Correct! +100 Points Earned',
-        `Congratulations! ${selectedLesson.quiz.explanation}\n\nYour reward points have been added for maintenance vouchers.`
+        `Congratulations! ${selectedLesson.quiz.explanation}\n\nYour reward points have been added for maintenance vouchers.`,
+        'success'
       );
     } else {
-      Alert.alert(
+      showAppAlert(
         'Incorrect Answer',
-        `Not quite: ${selectedLesson.quiz.explanation}`
+        `Not quite: ${selectedLesson.quiz.explanation}`,
+        'warning'
       );
     }
   };

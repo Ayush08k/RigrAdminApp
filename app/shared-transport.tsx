@@ -8,7 +8,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 
@@ -18,9 +18,10 @@ export default function SharedTransportScreen() {
   const { sharedTransports } = useAppStore();
 
   const handleBookSpace = (trailer: typeof sharedTransports[0]) => {
-    Alert.alert(
+    showAppAlert(
       'Space Booking Requested',
-      `Your request to move machinery on ${trailer.sourceCity} ➔ ${trailer.destinationCity} has been forwarded to the carrier. Dispatch team will coordinate loading.`
+      `Your request to move machinery on ${trailer.sourceCity} ➔ ${trailer.destinationCity} has been forwarded to the carrier. Dispatch team will coordinate loading.`,
+      'info'
     );
   };
 

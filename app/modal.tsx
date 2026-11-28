@@ -60,7 +60,7 @@ export default function ModalScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: 'rgba(5, 8, 15, 0.82)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,

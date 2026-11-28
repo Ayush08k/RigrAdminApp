@@ -10,7 +10,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { ClientRequirement } from '@/src/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -60,9 +60,10 @@ export default function QuotesScreen() {
 
     setQuoteModalVisible(false);
     setQuoteNotes('');
-    Alert.alert(
+    showAppAlert(
       t('common.success'), 
-      `Quote submitted against '${selectedReq.clientName}'! You will receive updates as the client evaluates tenders.`
+      `Quote submitted against '${selectedReq.clientName}'! You will receive updates as the client evaluates tenders.`,
+      'success'
     );
   };
 
@@ -587,7 +588,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.75)',
+    backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
     padding: 20,
   },

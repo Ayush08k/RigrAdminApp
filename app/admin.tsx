@@ -8,7 +8,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
@@ -77,7 +77,7 @@ export default function AdminScreen() {
       name: 'Ramesh Verma (Chief Heavy Tech)',
       phone: '+91 98110 99887'
     });
-    Alert.alert('Assigned', 'Technician dispatched to the site!');
+    showAppAlert('Assigned', 'Technician dispatched to the site!', 'success');
   };
 
   return (

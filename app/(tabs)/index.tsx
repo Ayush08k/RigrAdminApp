@@ -11,7 +11,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { Equipment, EquipmentStatus, EquipmentCategory } from '@/src/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
@@ -112,7 +112,7 @@ export default function EquipmentScreen() {
 
   const handleSubmitServiceTicket = () => {
     if (!selectedEquipment || !serviceDesc.trim()) {
-      Alert.alert('Required', 'Please enter a description for the service request.');
+      showAppAlert('Required', 'Please enter a description for the service request.', 'warning');
       return;
     }
 
@@ -130,15 +130,16 @@ export default function EquipmentScreen() {
     setServiceModalVisible(false);
     setServiceDesc('');
     setSelectedEquipment(null);
-    Alert.alert(
+    showAppAlert(
       t('common.success'), 
-      serviceType === 'technician' ? t('serviceRequest.requestSubmitted') : 'Operator request registered! Dispatch team will contact you.'
+      serviceType === 'technician' ? t('serviceRequest.requestSubmitted') : 'Operator request registered! Dispatch team will contact you.',
+      'success'
     );
   };
 
   const handleAddMachine = () => {
     if (!newTitle.trim() || !newMake.trim() || !newModel.trim()) {
-      Alert.alert('Required', 'Please fill in Machine Title, Make, and Model.');
+      showAppAlert('Required', 'Please fill in Machine Title, Make, and Model.', 'warning');
       return;
     }
 
@@ -170,7 +171,7 @@ export default function EquipmentScreen() {
     setNewMake('');
     setNewModel('');
     setNewReg('');
-    Alert.alert(t('common.success'), t('equipment.addSuccess'));
+    showAppAlert(t('common.success'), t('equipment.addSuccess'), 'success');
   };
 
   return (
@@ -569,7 +570,7 @@ export default function EquipmentScreen() {
                     notes: 'Engine oil and all filter elements replaced. Hydraulic pressure tested.',
                     nextDueHours: (selectedEquipment.currentHours || 2400) + 260
                   });
-                  Alert.alert('Service Logged', 'Routine 250h maintenance record saved to machine logbook.');
+                  showAppAlert('Service Logged', 'Routine 250h maintenance record saved to machine logbook.', 'success');
                 }
               }}
             >
@@ -870,7 +871,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.75)',
+    backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
     padding: 20,
   },

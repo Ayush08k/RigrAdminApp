@@ -25,7 +25,27 @@ import { sanitizeContent } from '../services/moderation';
 import { generateAlias } from '../services/aliasGenerator';
 import i18n from '../services/i18n';
 
+export interface GlobalAlertConfig {
+  visible: boolean;
+  title: string;
+  message: string;
+  type: 'info' | 'success' | 'warning' | 'danger';
+  confirmText?: string;
+  onConfirm?: () => void;
+}
+
 interface AppState {
+  // Global Dark Modal Alert
+  globalAlert: GlobalAlertConfig;
+  showAlert: (
+    title: string, 
+    message: string, 
+    type?: 'info' | 'success' | 'warning' | 'danger', 
+    onConfirm?: () => void,
+    confirmText?: string
+  ) => void;
+  hideAlert: () => void;
+
   // Localization & Auth
   language: 'en' | 'hi';
   setLanguage: (lang: 'en' | 'hi') => void;
@@ -504,6 +524,34 @@ const SEED_LESSONS: EquipmentLesson[] = [
 ];
 
 export const useAppStore = create<AppState>((set, get) => ({
+  // Global Dark Modal Alert State
+  globalAlert: {
+    visible: false,
+    title: '',
+    message: '',
+    type: 'info',
+  },
+  showAlert: (title, message, type = 'info', onConfirm, confirmText = 'OK') => {
+    set({
+      globalAlert: {
+        visible: true,
+        title,
+        message,
+        type,
+        confirmText,
+        onConfirm,
+      }
+    });
+  },
+  hideAlert: () => {
+    set({
+      globalAlert: {
+        ...get().globalAlert,
+        visible: false,
+      }
+    });
+  },
+
   language: 'en',
   setLanguage: (lang) => {
     i18n.changeLanguage(lang);
@@ -958,3 +1006,13 @@ export const useAppStore = create<AppState>((set, get) => ({
     });
   }
 }));
+
+export const showAppAlert = (
+  title: string, 
+  message: string, 
+  type: 'info' | 'success' | 'warning' | 'danger' = 'info', 
+  onConfirm?: () => void,
+  confirmText: string = 'OK'
+) => {
+  useAppStore.getState().showAlert(title, message, type, onConfirm, confirmText);
+};

@@ -10,7 +10,7 @@ import {
   Alert 
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { useAppStore } from '@/src/store';
+import { useAppStore, showAppAlert } from '@/src/store';
 import { CommunityPost } from '@/src/types';
 import { containsPhoneNumber } from '@/src/services/moderation';
 import { Ionicons } from '@expo/vector-icons';
@@ -45,7 +45,7 @@ export default function CommunityScreen() {
 
   const handleCreatePost = () => {
     if (!postTitle.trim() || !postContent.trim()) {
-      Alert.alert('Required', 'Please enter both Title and Content for your post.');
+      showAppAlert('Required', 'Please enter both Title and Content for your post.', 'warning');
       return;
     }
 
@@ -55,12 +55,13 @@ export default function CommunityScreen() {
     setPostContent('');
 
     if (newPost.hasMaskedPhone) {
-      Alert.alert(
+      showAppAlert(
         'Phone Number Masked', 
-        'Your post was published anonymously! Contact numbers were safely masked to comply with platform rules.'
+        'Your post was published anonymously! Contact numbers were safely masked to comply with platform rules.',
+        'info'
       );
     } else {
-      Alert.alert(t('common.success'), 'Post published anonymously to the Owner Community!');
+      showAppAlert(t('common.success'), 'Post published anonymously to the Owner Community!', 'success');
     }
   };
 
@@ -69,7 +70,7 @@ export default function CommunityScreen() {
     const newCmt = addComment(postId, commentText);
     setCommentText('');
     if (newCmt.hasMaskedPhone) {
-      Alert.alert('Notice', 'Phone numbers in replies are automatically masked for privacy.');
+      showAppAlert('Notice', 'Phone numbers in replies are automatically masked for privacy.', 'info');
     }
   };
 
@@ -550,7 +551,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.75)',
+    backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
     padding: 20,
   },
