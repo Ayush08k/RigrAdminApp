@@ -57,14 +57,14 @@ export default function LessonsScreen() {
           <Text style={styles.subtitle}>Bite-sized machine care masterclasses • Win maintenance prizes</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
-          <Ionicons name="close-circle" size={24} color="#94A3B8" />
+          <Ionicons name="close-circle" size={24} color="#64748B" />
         </TouchableOpacity>
       </View>
 
       {/* Rewards Header */}
       <View style={styles.pointsBanner}>
         <View style={styles.pointsBadge}>
-          <Ionicons name="trophy" size={20} color="#F59E0B" />
+          <Ionicons name="trophy" size={20} color="#D97706" />
           <View>
             <Text style={styles.pointsVal}>{userRewardPoints} RIGR Perks Points</Text>
             <Text style={styles.pointsDesc}>Redeemable for 10% off hydraulic oils and depot parking fees</Text>
@@ -83,7 +83,7 @@ export default function LessonsScreen() {
           >
             <View style={styles.cardHeader}>
               <Text style={styles.cardCat}>{l.category.replace('_', ' ').toUpperCase()}</Text>
-              {l.completed && <Ionicons name="checkmark-circle" size={14} color="#34D399" />}
+              {l.completed && <Ionicons name="checkmark-circle" size={14} color="#059669" />}
             </View>
             <Text style={styles.cardTitle} numberOfLines={2}>{l.title}</Text>
             <Text style={styles.cardReadTime}>⏱ {l.readTimeMinutes} min read • +{l.rewardPoints} Pts</Text>
@@ -101,7 +101,7 @@ export default function LessonsScreen() {
       {/* Interactive Prize Quiz (Feature 22) */}
       <View style={styles.quizCard}>
         <View style={styles.quizHeader}>
-          <Ionicons name="help-circle" size={18} color="#F59E0B" />
+          <Ionicons name="help-circle" size={18} color="#D97706" />
           <Text style={styles.quizTitle}>Prize Quiz Question:</Text>
         </View>
         <Text style={styles.quizQuestion}>{selectedLesson.quiz.question}</Text>
@@ -112,8 +112,8 @@ export default function LessonsScreen() {
           let btnStyle = styles.optionBtn;
 
           if (hasSubmittedAnswer) {
-            if (isCorrect) btnStyle = { ...btnStyle, borderColor: '#34D399', backgroundColor: '#064E3B40' };
-            else if (isSelected) btnStyle = { ...btnStyle, borderColor: '#EF4444', backgroundColor: '#7F1D1D40' };
+            if (isCorrect) btnStyle = { ...btnStyle, borderColor: '#059669', backgroundColor: '#ECFDF5' };
+            else if (isSelected) btnStyle = { ...btnStyle, borderColor: '#DC2626', backgroundColor: '#FEF2F2' };
           }
 
           return (
@@ -126,7 +126,7 @@ export default function LessonsScreen() {
               <Text style={styles.optionLetter}>{String.fromCharCode(65 + idx)}.</Text>
               <Text style={styles.optionText}>{opt}</Text>
               {hasSubmittedAnswer && isCorrect && (
-                <Ionicons name="checkmark-circle" size={16} color="#34D399" />
+                <Ionicons name="checkmark-circle" size={16} color="#059669" />
               )}
             </TouchableOpacity>
           );
@@ -139,7 +139,7 @@ export default function LessonsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     padding: 14,
@@ -154,23 +154,28 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   subtitle: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 1,
   },
   closeBtn: {
     padding: 4,
   },
   pointsBanner: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 12,
     marginBottom: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   pointsBadge: {
     flexDirection: 'row',
@@ -178,19 +183,19 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   pointsVal: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 14,
     fontWeight: '800',
   },
   pointsDesc: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 10,
     marginTop: 1,
   },
   sectionHeading: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#CBD5E1',
+    color: '#1E293B',
     marginBottom: 8,
   },
   carouselScroll: {
@@ -199,16 +204,21 @@ const styles = StyleSheet.create({
   },
   carouselCard: {
     width: 200,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 10,
     marginRight: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   carouselCardActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B15',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   cardHeader: {
     flexDirection: 'row',
@@ -216,12 +226,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cardCat: {
-    color: '#38BDF8',
+    color: '#D97706',
     fontSize: 9,
     fontWeight: '800',
   },
   cardTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 12,
     fontWeight: '700',
     marginVertical: 4,
@@ -232,37 +242,47 @@ const styles = StyleSheet.create({
     fontSize: 10,
   },
   lessonBodyCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 14,
     marginBottom: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   lessonHeading: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 15,
     fontWeight: '800',
     marginBottom: 4,
   },
   lessonSummary: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 12,
     fontWeight: '600',
     marginBottom: 10,
     lineHeight: 16,
   },
   lessonText: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 12,
     lineHeight: 18,
   },
   quizCard: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   quizHeader: {
     flexDirection: 'row',
@@ -271,12 +291,12 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   quizTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '800',
   },
   quizQuestion: {
-    color: '#CBD5E1',
+    color: '#1E293B',
     fontSize: 13,
     fontWeight: '600',
     marginBottom: 12,
@@ -286,20 +306,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 10,
     marginBottom: 8,
   },
   optionLetter: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 12,
     fontWeight: '800',
   },
   optionText: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 12,
     flex: 1,
   }

@@ -76,7 +76,7 @@ export default function QuotesScreen() {
           <Text style={styles.subtitle}>Submit bids against verified client tenders & analyze order ROI</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
-          <Ionicons name="close-circle" size={24} color="#94A3B8" />
+          <Ionicons name="close-circle" size={24} color="#64748B" />
         </TouchableOpacity>
       </View>
 
@@ -95,7 +95,7 @@ export default function QuotesScreen() {
             <Ionicons 
               name={tb.icon as any} 
               size={13} 
-              color={activeTab === tb.id ? '#F59E0B' : '#64748B'} 
+              color={activeTab === tb.id ? '#D97706' : '#64748B'} 
             />
             <Text style={[styles.tabBtnText, activeTab === tb.id && styles.tabBtnTextActive]}>
               {tb.label}
@@ -124,11 +124,11 @@ export default function QuotesScreen() {
 
               <View style={styles.metaRow}>
                 <View style={styles.metaItem}>
-                  <Ionicons name="calendar-outline" size={13} color="#94A3B8" />
+                  <Ionicons name="calendar-outline" size={13} color="#64748B" />
                   <Text style={styles.metaText}>{req.durationMonths} Months Duration</Text>
                 </View>
                 <View style={styles.metaItem}>
-                  <Ionicons name="people-outline" size={13} color="#94A3B8" />
+                  <Ionicons name="people-outline" size={13} color="#64748B" />
                   <Text style={styles.metaText}>{req.quotesCount} Quotes Received</Text>
                 </View>
               </View>
@@ -138,7 +138,7 @@ export default function QuotesScreen() {
                 onPress={() => handleOpenQuoteModal(req)}
                 activeOpacity={0.8}
               >
-                <Ionicons name="paper-plane" size={14} color="#0F172A" />
+                <Ionicons name="paper-plane" size={14} color="#FFFFFF" />
                 <Text style={styles.quoteCtaText}>{t('services.submitQuote')}</Text>
               </TouchableOpacity>
             </View>
@@ -166,7 +166,7 @@ export default function QuotesScreen() {
                   ]}>
                     <Text style={[
                       styles.quoteStatusText,
-                      { color: q.status === 'shortlisted' ? '#34D399' : '#38BDF8' }
+                      { color: q.status === 'shortlisted' ? '#059669' : '#D97706' }
                     ]}>
                       {q.status.toUpperCase()}
                     </Text>
@@ -262,7 +262,7 @@ export default function QuotesScreen() {
                   <Ionicons 
                     name={selectedEqId === eq.id ? "radio-button-on" : "radio-button-off"} 
                     size={15} 
-                    color={selectedEqId === eq.id ? "#F59E0B" : "#64748B"} 
+                    color={selectedEqId === eq.id ? "#D97706" : "#64748B"} 
                   />
                   <Text style={[styles.eqChoiceText, selectedEqId === eq.id && styles.eqChoiceTextActive]}>
                     {eq.title} ({eq.registrationNumber})
@@ -276,6 +276,7 @@ export default function QuotesScreen() {
                   <TextInput 
                     style={styles.textInput}
                     keyboardType="numeric"
+                    placeholderTextColor="#94A3B8"
                     value={bidRate}
                     onChangeText={setBidRate}
                   />
@@ -285,6 +286,7 @@ export default function QuotesScreen() {
                   <TextInput 
                     style={styles.textInput}
                     keyboardType="numeric"
+                    placeholderTextColor="#94A3B8"
                     value={leadDays}
                     onChangeText={setLeadDays}
                   />
@@ -299,7 +301,7 @@ export default function QuotesScreen() {
                 <Ionicons 
                   name={includeOperator ? "checkbox" : "square-outline"} 
                   size={18} 
-                  color={includeOperator ? "#F59E0B" : "#64748B"} 
+                  color={includeOperator ? "#D97706" : "#64748B"} 
                 />
                 <Text style={styles.toggleText}>Include Certified Machine Operator</Text>
               </TouchableOpacity>
@@ -308,7 +310,7 @@ export default function QuotesScreen() {
               <TextInput 
                 style={[styles.textInput, styles.textArea]}
                 placeholder="e.g. Rate valid for 180 days; maintenance team stationed nearby."
-                placeholderTextColor="#64748B"
+                placeholderTextColor="#94A3B8"
                 multiline
                 numberOfLines={3}
                 value={quoteNotes}
@@ -340,7 +342,7 @@ export default function QuotesScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     padding: 14,
@@ -355,11 +357,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   subtitle: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 1,
   },
   closeBtn: {
@@ -378,21 +380,21 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingVertical: 7,
     borderRadius: 8,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   tabBtnActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B20',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   tabBtnText: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#94A3B8',
+    color: '#64748B',
   },
   tabBtnTextActive: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontWeight: '700',
   },
   sectionCol: {
@@ -401,16 +403,21 @@ const styles = StyleSheet.create({
   sectionHeading: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#CBD5E1',
+    color: '#1E293B',
     marginBottom: 4,
   },
   card: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 12,
     marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   cardHeader: {
     flexDirection: 'row',
@@ -419,35 +426,35 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   cardTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 14,
     fontWeight: '700',
   },
   cardLocation: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 1,
   },
   cardSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 1,
   },
   budgetPill: {
-    backgroundColor: '#064E3B40',
-    borderColor: '#059669',
+    backgroundColor: '#ECFDF5',
+    borderColor: '#10B981',
     borderWidth: 1,
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 6,
   },
   budgetPillText: {
-    color: '#34D399',
+    color: '#059669',
     fontSize: 10,
     fontWeight: '700',
   },
   cardDesc: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 12,
     lineHeight: 16,
     marginBottom: 10,
@@ -463,7 +470,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   metaText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
   },
   quoteCtaBtn: {
@@ -471,12 +478,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingVertical: 8,
     borderRadius: 8,
   },
   quoteCtaText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 12,
   },
@@ -487,12 +494,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   statusShortlisted: {
-    backgroundColor: '#064E3B40',
-    borderColor: '#059669',
+    backgroundColor: '#ECFDF5',
+    borderColor: '#10B981',
   },
   statusSubmitted: {
-    backgroundColor: '#0369A140',
-    borderColor: '#0284C7',
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
   },
   quoteStatusText: {
     fontSize: 10,
@@ -500,8 +507,10 @@ const styles = StyleSheet.create({
   },
   quoteDetailsRow: {
     flexDirection: 'row',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     padding: 8,
     marginVertical: 6,
   },
@@ -515,31 +524,33 @@ const styles = StyleSheet.create({
   quoteVal: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#F8FAFC',
+    color: '#0F172A',
     marginTop: 1,
   },
   notesText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     fontStyle: 'italic',
     marginTop: 4,
   },
   roiPercentBadge: {
-    backgroundColor: '#F59E0B20',
-    borderColor: '#F59E0B',
+    backgroundColor: '#FEF3C7',
+    borderColor: '#FDE68A',
     borderWidth: 1,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
   },
   roiPercentText: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontSize: 11,
     fontWeight: '800',
   },
   ledgerBox: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     padding: 10,
     marginTop: 6,
     gap: 4,
@@ -550,7 +561,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   ledgerLabel: {
-    color: '#CBD5E1',
+    color: '#1E293B',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -559,27 +570,27 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   ledgerSubLabel: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
   },
   ledgerExpense: {
-    color: '#EF4444',
+    color: '#DC2626',
     fontSize: 11,
     fontWeight: '600',
   },
   netProfitRow: {
     borderTopWidth: 1,
-    borderTopColor: '#334155',
+    borderTopColor: '#E2E8F0',
     paddingTop: 6,
     marginTop: 4,
   },
   netProfitLabel: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 12,
     fontWeight: '800',
   },
   netProfitVal: {
-    color: '#34D399',
+    color: '#059669',
     fontSize: 13,
     fontWeight: '900',
   },
@@ -590,7 +601,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(5, 8, 15, 0.85)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 16,
@@ -599,28 +610,33 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
     maxHeight: '86%',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     alignSelf: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    elevation: 5,
   },
   modalTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 16,
     fontWeight: '800',
     textAlign: 'center',
   },
   modalSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     textAlign: 'center',
     marginTop: 2,
     marginBottom: 12,
   },
   fieldLabel: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 11,
     fontWeight: '600',
     marginTop: 8,
@@ -631,22 +647,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     padding: 8,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     marginBottom: 4,
   },
   eqChoiceActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B15',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   eqChoiceText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 11,
   },
   eqChoiceTextActive: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontWeight: '700',
   },
   formRow: {
@@ -657,11 +673,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   textInput: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
     borderRadius: 6,
-    color: '#F8FAFC',
+    color: '#0F172A',
     paddingHorizontal: 10,
     paddingVertical: 7,
     fontSize: 12,
@@ -677,7 +693,7 @@ const styles = StyleSheet.create({
     marginVertical: 8,
   },
   toggleText: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 11,
     fontWeight: '600',
   },
@@ -691,10 +707,12 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     alignItems: 'center',
     borderRadius: 6,
-    backgroundColor: '#334155',
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
   },
   modalCancelText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontWeight: '600',
     fontSize: 12,
   },
@@ -703,10 +721,10 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     alignItems: 'center',
     borderRadius: 6,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
   },
   modalSubmitText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 12,
   }

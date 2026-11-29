@@ -10,7 +10,6 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '@/src/store';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { LiquidFlowAnimation } from '@/src/components/LiquidFlowAnimation';
 
 export default function OtherScreen() {
   const { t } = useTranslation();
@@ -25,7 +24,7 @@ export default function OtherScreen() {
   const isHindi = language === 'hi';
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#0B0F19' }}>
+    <View style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
       <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {/* Screen Title */}
       <View style={styles.actionBar}>
@@ -37,11 +36,11 @@ export default function OtherScreen() {
       <View style={styles.profileCard}>
         <View style={styles.profileHeader}>
           <View style={styles.avatarCircle}>
-            <Ionicons name="person" size={24} color="#F59E0B" />
+            <Ionicons name="person" size={24} color="#D97706" />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.businessTitle}>{user?.businessName || 'Fleet Owner'}</Text>
-            <Text style={styles.aliasSubtitle}>Community Alias: <Text style={{ color: '#F59E0B', fontWeight: '800' }}>{user?.aliasName}</Text></Text>
+            <Text style={styles.aliasSubtitle}>Community Alias: <Text style={{ color: '#D97706', fontWeight: '800' }}>{user?.aliasName}</Text></Text>
             <Text style={styles.phoneText}>Mobile: {user?.phoneNumber}</Text>
           </View>
           <View style={[
@@ -51,11 +50,11 @@ export default function OtherScreen() {
             <Ionicons 
               name={user?.kycStatus === 'verified' ? "shield-checkmark" : "time-outline"} 
               size={12} 
-              color={user?.kycStatus === 'verified' ? "#34D399" : "#FBBF24"} 
+              color={user?.kycStatus === 'verified' ? "#059669" : "#D97706"} 
             />
             <Text style={[
               styles.kycStatusText,
-              { color: user?.kycStatus === 'verified' ? "#34D399" : "#FBBF24" }
+              { color: user?.kycStatus === 'verified' ? "#059669" : "#D97706" }
             ]}>
               {user?.kycStatus === 'verified' ? 'VERIFIED' : 'PENDING'}
             </Text>
@@ -69,20 +68,12 @@ export default function OtherScreen() {
           activeOpacity={0.8}
         >
           <View style={styles.btnLeft}>
-            <Ionicons name="shield-checkmark" size={16} color="#34D399" />
+            <Ionicons name="shield-checkmark" size={16} color="#059669" />
             <Text style={styles.kycActionText}>Business Verification & Documents</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
       </View>
-
-      {/* Auxiliary Hydraulic Stream Telemetry */}
-      <LiquidFlowAnimation 
-        height={54} 
-        variant="cyan" 
-        label="Auxiliary Hydraulic Stream" 
-        pressureBar={190} 
-      />
 
       {/* SECTION 1: Quotes, Tenders & Operations */}
       <Text style={styles.sectionHeader}>{isHindi ? 'कोट्स, निविदाएं और प्रशासन' : 'Quotes, Tenders & Operations'}</Text>
@@ -92,14 +83,14 @@ export default function OtherScreen() {
           onPress={() => router.push('/quotes')}
           activeOpacity={0.7}
         >
-          <View style={[styles.menuIconBox, { backgroundColor: '#F59E0B20' }]}>
-            <Ionicons name="trending-up" size={18} color="#F59E0B" />
+          <View style={[styles.menuIconBox, { backgroundColor: '#F59E0B15' }]}>
+            <Ionicons name="trending-up" size={18} color="#D97706" />
           </View>
           <View style={styles.menuInfo}>
             <Text style={styles.menuTitle}>{t('services.quotesTitle')}</Text>
             <Text style={styles.menuDesc}>Bid on open highway & metro tenders, track bid history & view Order ROI</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
 
         <View style={styles.divider} />
@@ -109,14 +100,14 @@ export default function OtherScreen() {
           onPress={() => router.push('/admin')}
           activeOpacity={0.7}
         >
-          <View style={[styles.menuIconBox, { backgroundColor: '#38BDF820' }]}>
-            <Ionicons name="construct" size={18} color="#38BDF8" />
+          <View style={[styles.menuIconBox, { backgroundColor: '#10B98115' }]}>
+            <Ionicons name="construct" size={18} color="#059669" />
           </View>
           <View style={styles.menuInfo}>
             <Text style={styles.menuTitle}>Operations Console (Admin)</Text>
             <Text style={styles.menuDesc}>Back-office KYC document approval, flagged post queue & technician dispatcher</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
       </View>
 
@@ -128,14 +119,14 @@ export default function OtherScreen() {
           onPress={() => router.push('/spare-parts')}
           activeOpacity={0.7}
         >
-          <View style={[styles.menuIconBox, { backgroundColor: '#A855F720' }]}>
-            <Ionicons name="cart" size={18} color="#A855F7" />
+          <View style={[styles.menuIconBox, { backgroundColor: '#A855F715' }]}>
+            <Ionicons name="cart" size={18} color="#9333EA" />
           </View>
           <View style={styles.menuInfo}>
             <Text style={styles.menuTitle}>{t('services.sparesTitle')}</Text>
             <Text style={styles.menuDesc}>Send RFQs, trade surplus unused parts with owners & download factory manuals</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
 
         <View style={styles.divider} />
@@ -145,14 +136,14 @@ export default function OtherScreen() {
           onPress={() => router.push('/shared-transport')}
           activeOpacity={0.7}
         >
-          <View style={[styles.menuIconBox, { backgroundColor: '#34D39920' }]}>
-            <Ionicons name="bus" size={18} color="#34D399" />
+          <View style={[styles.menuIconBox, { backgroundColor: '#10B98115' }]}>
+            <Ionicons name="bus" size={18} color="#059669" />
           </View>
           <View style={styles.menuInfo}>
             <Text style={styles.menuTitle}>{t('services.sharedTransportTitle')}</Text>
             <Text style={styles.menuDesc}>Cut mobilization expenses by booking space on returning empty low-bed trailers</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
 
         <View style={styles.divider} />
@@ -162,14 +153,14 @@ export default function OtherScreen() {
           onPress={() => router.push('/service-centres')}
           activeOpacity={0.7}
         >
-          <View style={[styles.menuIconBox, { backgroundColor: '#EC489920' }]}>
-            <Ionicons name="map" size={18} color="#EC4899" />
+          <View style={[styles.menuIconBox, { backgroundColor: '#EC489915' }]}>
+            <Ionicons name="map" size={18} color="#DB2777" />
           </View>
           <View style={styles.menuInfo}>
             <Text style={styles.menuTitle}>{t('services.serviceCentresTitle')} & Map</Text>
             <Text style={styles.menuDesc}>Verified heavy machinery workshops, regional GPS map & highway operating alerts</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
       </View>
 
@@ -181,14 +172,14 @@ export default function OtherScreen() {
           onPress={() => router.push('/lessons')}
           activeOpacity={0.7}
         >
-          <View style={[styles.menuIconBox, { backgroundColor: '#F59E0B20' }]}>
-            <Ionicons name="trophy" size={18} color="#F59E0B" />
+          <View style={[styles.menuIconBox, { backgroundColor: '#F59E0B15' }]}>
+            <Ionicons name="trophy" size={18} color="#D97706" />
           </View>
           <View style={styles.menuInfo}>
             <Text style={styles.menuTitle}>{t('services.lessonsTitle')}</Text>
             <Text style={styles.menuDesc}>Daily equipment care lessons & prize quiz ({userRewardPoints} Points Earned)</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
 
         <View style={styles.divider} />
@@ -198,14 +189,14 @@ export default function OtherScreen() {
           onPress={() => router.push('/teaser')}
           activeOpacity={0.7}
         >
-          <View style={[styles.menuIconBox, { backgroundColor: '#0284C720' }]}>
-            <Ionicons name="sparkles" size={18} color="#38BDF8" />
+          <View style={[styles.menuIconBox, { backgroundColor: '#F59E0B15' }]}>
+            <Ionicons name="sparkles" size={18} color="#D97706" />
           </View>
           <View style={styles.menuInfo}>
             <Text style={styles.menuTitle}>Platform Showcase & Teaser</Text>
             <Text style={styles.menuDesc}>Explore the public guest preview with active machinery stats</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
 
         <View style={styles.divider} />
@@ -215,14 +206,14 @@ export default function OtherScreen() {
           onPress={() => router.push('/modal')}
           activeOpacity={0.7}
         >
-          <View style={[styles.menuIconBox, { backgroundColor: '#64748B20' }]}>
-            <Ionicons name="shield-outline" size={18} color="#94A3B8" />
+          <View style={[styles.menuIconBox, { backgroundColor: '#64748B15' }]}>
+            <Ionicons name="shield-outline" size={18} color="#475569" />
           </View>
           <View style={styles.menuInfo}>
             <Text style={styles.menuTitle}>Platform Quality Standards</Text>
             <Text style={styles.menuDesc}>Guidelines for privacy protection and verified contractor transactions</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
 
         <View style={styles.divider} />
@@ -236,14 +227,14 @@ export default function OtherScreen() {
           }}
           activeOpacity={0.7}
         >
-          <View style={[styles.menuIconBox, { backgroundColor: '#EF444420' }]}>
-            <Ionicons name="log-out-outline" size={18} color="#EF4444" />
+          <View style={[styles.menuIconBox, { backgroundColor: '#EF444415' }]}>
+            <Ionicons name="log-out-outline" size={18} color="#DC2626" />
           </View>
           <View style={styles.menuInfo}>
-            <Text style={[styles.menuTitle, { color: '#F87171' }]}>{isHindi ? 'लॉग आउट / खाता बदलें' : 'Log Out / Switch Account'}</Text>
+            <Text style={[styles.menuTitle, { color: '#DC2626' }]}>{isHindi ? 'लॉग आउट / खाता बदलें' : 'Log Out / Switch Account'}</Text>
             <Text style={styles.menuDesc}>{isHindi ? 'वर्तमान प्रोफ़ाइल से बाहर निकलें और लॉगिन पृष्ठ पर जाएं' : 'Sign out of current owner profile and return to login page'}</Text>
           </View>
-          <Ionicons name="chevron-forward" size={16} color="#64748B" />
+          <Ionicons name="chevron-forward" size={16} color="#94A3B8" />
         </TouchableOpacity>
       </View>
     </ScrollView>
@@ -254,7 +245,7 @@ export default function OtherScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     paddingHorizontal: 12,
@@ -267,16 +258,21 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
     letterSpacing: 0.3,
   },
   profileCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 14,
     marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 1,
   },
   profileHeader: {
     flexDirection: 'row',
@@ -288,24 +284,24 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#F59E0B20',
+    backgroundColor: '#FEF3C7',
     borderWidth: 1,
-    borderColor: '#F59E0B',
+    borderColor: '#FDE68A',
     alignItems: 'center',
     justifyContent: 'center',
   },
   businessTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 14,
     fontWeight: '800',
   },
   aliasSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 2,
   },
   phoneText: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 10,
     marginTop: 1,
   },
@@ -319,12 +315,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   statusVerified: {
-    backgroundColor: '#064E3B40',
-    borderColor: '#059669',
+    backgroundColor: '#D1FAE5',
+    borderColor: '#A7F3D0',
   },
   statusPending: {
-    backgroundColor: '#78350F40',
-    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
+    borderColor: '#FDE68A',
   },
   kycStatusText: {
     fontSize: 9,
@@ -334,11 +330,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
     padding: 10,
     borderWidth: 1,
-    borderColor: '#283548',
+    borderColor: '#E2E8F0',
   },
   btnLeft: {
     flexDirection: 'row',
@@ -346,26 +342,31 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   kycActionText: {
-    color: '#CBD5E1',
+    color: '#1E293B',
     fontSize: 12,
     fontWeight: '600',
   },
   sectionHeader: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#94A3B8',
+    color: '#64748B',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginBottom: 8,
     marginLeft: 4,
   },
   groupCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     overflow: 'hidden',
     marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 1,
   },
   menuRow: {
     flexDirection: 'row',
@@ -384,19 +385,19 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   menuTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '700',
   },
   menuDesc: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 2,
     lineHeight: 15,
   },
   divider: {
     height: 1,
-    backgroundColor: '#283548',
+    backgroundColor: '#F1F5F9',
     marginLeft: 60,
   },
 });

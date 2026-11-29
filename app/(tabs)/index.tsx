@@ -22,6 +22,8 @@ export default function EquipmentScreen() {
   const { 
     equipmentList, 
     updateEquipmentStatus, 
+    updateEquipment,
+    deleteEquipment,
     createServiceRequest, 
     addEquipment,
     maintenanceRecords,
@@ -57,6 +59,23 @@ export default function EquipmentScreen() {
   const [newDailyRate, setNewDailyRate] = useState('12000');
   const [newMonthlyRate, setNewMonthlyRate] = useState('280000');
 
+  // Machinery Options Menu & Edit State (3-dots action)
+  const [optionsModalVisible, setOptionsModalVisible] = useState(false);
+  const [editModalVisible, setEditModalVisible] = useState(false);
+  const [menuEquipment, setMenuEquipment] = useState<Equipment | null>(null);
+
+  // Edit fields
+  const [editTitle, setEditTitle] = useState('');
+  const [editMake, setEditMake] = useState('');
+  const [editModel, setEditModel] = useState('');
+  const [editYear, setEditYear] = useState('');
+  const [editReg, setEditReg] = useState('');
+  const [editCity, setEditCity] = useState('');
+  const [editDailyRate, setEditDailyRate] = useState('');
+  const [editMonthlyRate, setEditMonthlyRate] = useState('');
+  const [editHours, setEditHours] = useState('');
+  const [editStatus, setEditStatus] = useState<EquipmentStatus>('available');
+
   // Custom Confirmation Dialog State
   const [confirmConfig, setConfirmConfig] = useState<{
     visible: boolean;
@@ -77,15 +96,15 @@ export default function EquipmentScreen() {
   const getStatusBadge = (status: EquipmentStatus) => {
     switch (status) {
       case 'available':
-        return { label: t('equipment.available'), bg: '#064E3B', text: '#34D399', icon: 'checkmark-circle' };
+        return { label: t('equipment.available'), bg: '#D1FAE5', text: '#065F46', icon: 'checkmark-circle' };
       case 'on_site':
-        return { label: t('equipment.onSite'), bg: '#1E3A8A', text: '#60A5FA', icon: 'business' };
+        return { label: t('equipment.onSite'), bg: '#FEF3C7', text: '#92400E', icon: 'business' };
       case 'under_maintenance':
-        return { label: t('equipment.underMaintenance'), bg: '#78350F', text: '#FBBF24', icon: 'build' };
+        return { label: t('equipment.underMaintenance'), bg: '#FFEDD5', text: '#9A3412', icon: 'build' };
       case 'parked':
-        return { label: t('equipment.parked'), bg: '#334155', text: '#94A3B8', icon: 'cube' };
+        return { label: t('equipment.parked'), bg: '#F1F5F9', text: '#475569', icon: 'cube' };
       case 'in_transit':
-        return { label: t('equipment.inTransit'), bg: '#581C87', text: '#C084FC', icon: 'car' };
+        return { label: t('equipment.inTransit'), bg: '#F3E8FF', text: '#6B21A8', icon: 'car' };
     }
   };
 
@@ -172,6 +191,83 @@ export default function EquipmentScreen() {
     showAppAlert(t('common.success'), t('equipment.addSuccess'), 'success');
   };
 
+  const handleOpenOptionsMenu = (eq: Equipment) => {
+    setMenuEquipment(eq);
+    setOptionsModalVisible(true);
+  };
+
+  const handleOpenEditModal = () => {
+    if (!menuEquipment) return;
+    setEditTitle(menuEquipment.title);
+    setEditMake(menuEquipment.make);
+    setEditModel(menuEquipment.model);
+    setEditYear(String(menuEquipment.year));
+    setEditReg(menuEquipment.registrationNumber);
+    setEditCity(menuEquipment.locationCity);
+    setEditDailyRate(String(menuEquipment.dailyRate));
+    setEditMonthlyRate(String(menuEquipment.monthlyRate));
+    setEditHours(String(menuEquipment.currentHours || 0));
+    setEditStatus(menuEquipment.status);
+    setOptionsModalVisible(false);
+    setEditModalVisible(true);
+  };
+
+  const handleSaveEdit = () => {
+    if (!menuEquipment) return;
+    if (!editTitle.trim()) {
+      showAppAlert('Required', 'Please enter machine title.', 'warning');
+      return;
+    }
+    const daily = parseFloat(editDailyRate);
+    const monthly = parseFloat(editMonthlyRate);
+    if (isNaN(daily) || daily <= 0) {
+      showAppAlert('Invalid Rate', 'Please enter a valid daily rate in ₹.', 'warning');
+      return;
+    }
+    if (isNaN(monthly) || monthly <= 0) {
+      showAppAlert('Invalid Rate', 'Please enter a valid monthly rate in ₹.', 'warning');
+      return;
+    }
+
+    updateEquipment(menuEquipment.id, {
+      title: editTitle.trim(),
+      make: editMake.trim() || menuEquipment.make,
+      model: editModel.trim() || menuEquipment.model,
+      year: parseInt(editYear) || menuEquipment.year,
+      registrationNumber: editReg.trim() || menuEquipment.registrationNumber,
+      locationCity: editCity.trim() || menuEquipment.locationCity,
+      dailyRate: daily,
+      monthlyRate: monthly,
+      currentHours: parseInt(editHours) || menuEquipment.currentHours,
+      status: editStatus,
+    });
+
+    setEditModalVisible(false);
+    setMenuEquipment(null);
+    showAppAlert('Machine Updated', 'Rental rates and machinery specifications updated successfully.', 'success');
+  };
+
+  const handleDeleteEquipmentPrompt = () => {
+    if (!menuEquipment) return;
+    const target = menuEquipment;
+    setOptionsModalVisible(false);
+    setConfirmConfig({
+      visible: true,
+      title: 'Delete Machinery?',
+      message: `Are you sure you want to permanently delete "${target.title}" (${target.registrationNumber}) from your active fleet? This action cannot be undone.`,
+      confirmText: 'Delete Machine',
+      cancelText: 'Cancel',
+      type: 'danger',
+      showCancel: true,
+      onConfirm: () => {
+        deleteEquipment(target.id);
+        setConfirmConfig(prev => ({ ...prev, visible: false }));
+        setMenuEquipment(null);
+        showAppAlert('Machine Deleted', `"${target.title}" was removed from your active fleet.`, 'success');
+      }
+    });
+  };
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       {/* Top Header & Metrics Dashboard */}
@@ -180,16 +276,16 @@ export default function EquipmentScreen() {
           <Text style={styles.metricNumber}>{total}</Text>
           <Text style={styles.metricLabel}>{t('equipment.totalMachines')}</Text>
         </View>
-        <View style={[styles.metricCard, { borderColor: '#059669' }]}>
-          <Text style={[styles.metricNumber, { color: '#34D399' }]}>{available}</Text>
+        <View style={[styles.metricCard, { borderColor: '#A7F3D0' }]}>
+          <Text style={[styles.metricNumber, { color: '#059669' }]}>{available}</Text>
           <Text style={styles.metricLabel}>{t('equipment.available')}</Text>
         </View>
-        <View style={[styles.metricCard, { borderColor: '#2563EB' }]}>
-          <Text style={[styles.metricNumber, { color: '#60A5FA' }]}>{onSite}</Text>
+        <View style={[styles.metricCard, { borderColor: '#FDE68A' }]}>
+          <Text style={[styles.metricNumber, { color: '#D97706' }]}>{onSite}</Text>
           <Text style={styles.metricLabel}>{t('equipment.onSite')}</Text>
         </View>
-        <View style={[styles.metricCard, { borderColor: '#D97706' }]}>
-          <Text style={[styles.metricNumber, { color: '#FBBF24' }]}>{maintenance}</Text>
+        <View style={[styles.metricCard, { borderColor: '#FED7AA' }]}>
+          <Text style={[styles.metricNumber, { color: '#EA580C' }]}>{maintenance}</Text>
           <Text style={styles.metricLabel}>{t('equipment.underMaintenance')}</Text>
         </View>
       </View>
@@ -202,7 +298,7 @@ export default function EquipmentScreen() {
           onPress={() => setAddModalVisible(true)}
           activeOpacity={0.8}
         >
-          <Ionicons name="add-circle" size={18} color="#0F172A" />
+          <Ionicons name="add-circle" size={18} color="#FFFFFF" />
           <Text style={styles.addButtonText}>{t('equipment.addMachine')}</Text>
         </TouchableOpacity>
       </View>
@@ -220,7 +316,7 @@ export default function EquipmentScreen() {
             <View key={eq.id} style={styles.machineCard}>
               <View style={styles.cardHeader}>
                 <View style={styles.machineIconBox}>
-                  <Ionicons name="construct" size={22} color="#F59E0B" />
+                  <Ionicons name="construct" size={22} color="#D97706" />
                 </View>
                 <View style={styles.cardHeaderInfo}>
                   <View style={styles.titleRow}>
@@ -229,6 +325,14 @@ export default function EquipmentScreen() {
                       <Ionicons name={badge.icon as any} size={11} color={badge.text} />
                       <Text style={[styles.statusText, { color: badge.text }]}>{badge.label}</Text>
                     </View>
+                    <TouchableOpacity
+                      style={styles.moreOptionsBtn}
+                      onPress={() => handleOpenOptionsMenu(eq)}
+                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                      activeOpacity={0.7}
+                    >
+                      <Ionicons name="ellipsis-vertical" size={18} color="#64748B" />
+                    </TouchableOpacity>
                   </View>
                   <Text style={styles.machineSubtitle}>{eq.make} • {eq.model} ({eq.year})</Text>
                   <Text style={styles.regText}>Reg: {eq.registrationNumber}</Text>
@@ -254,11 +358,11 @@ export default function EquipmentScreen() {
                 {/* Machine Reminders & Maintenance Logbook */}
                 <View style={styles.remindersRow}>
                   <View style={styles.reminderPill}>
-                    <Ionicons name="time-outline" size={11} color="#F59E0B" />
+                    <Ionicons name="time-outline" size={11} color="#D97706" />
                     <Text style={styles.reminderPillText}>Next Svc: {(eq.currentHours || 2400) + 40}h (40h left)</Text>
                   </View>
                   <View style={styles.reminderPill}>
-                    <Ionicons name="document-text-outline" size={11} color="#38BDF8" />
+                    <Ionicons name="document-text-outline" size={11} color="#059669" />
                     <Text style={styles.reminderPillText}>Ins: {eq.compliance?.insuranceExpiryDate || '2026-12-18'}</Text>
                   </View>
                   <TouchableOpacity 
@@ -268,7 +372,7 @@ export default function EquipmentScreen() {
                       setLogbookModalVisible(true);
                     }}
                   >
-                    <Ionicons name="reader-outline" size={11} color="#F8FAFC" />
+                    <Ionicons name="reader-outline" size={11} color="#475569" />
                     <Text style={styles.logbookMiniText}>Logbook</Text>
                   </TouchableOpacity>
                 </View>
@@ -282,7 +386,7 @@ export default function EquipmentScreen() {
                       setStatusModalVisible(true);
                     }}
                   >
-                    <Ionicons name="swap-horizontal" size={14} color="#94A3B8" />
+                    <Ionicons name="swap-horizontal" size={14} color="#64748B" />
                     <Text style={styles.cardActionText}>{t('equipment.changeStatus')}</Text>
                   </TouchableOpacity>
 
@@ -294,8 +398,8 @@ export default function EquipmentScreen() {
                       setServiceModalVisible(true);
                     }}
                   >
-                    <Ionicons name="build-outline" size={14} color="#F59E0B" />
-                    <Text style={[styles.cardActionText, { color: '#F59E0B' }]}>{t('equipment.requestTech')}</Text>
+                    <Ionicons name="build-outline" size={14} color="#D97706" />
+                    <Text style={[styles.cardActionText, { color: '#D97706' }]}>{t('equipment.requestTech')}</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity 
@@ -306,8 +410,8 @@ export default function EquipmentScreen() {
                       setServiceModalVisible(true);
                     }}
                   >
-                    <Ionicons name="person-outline" size={14} color="#38BDF8" />
-                    <Text style={[styles.cardActionText, { color: '#38BDF8' }]}>{t('equipment.requestOperator')}</Text>
+                    <Ionicons name="person-outline" size={14} color="#059669" />
+                    <Text style={[styles.cardActionText, { color: '#059669' }]}>{t('equipment.requestOperator')}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -579,6 +683,212 @@ export default function EquipmentScreen() {
         </View>
       </Modal>
 
+      {/* MODAL 5: Machinery Action Menu (3-dots popover) */}
+      <Modal visible={optionsModalVisible} transparent animationType="fade">
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            <View style={styles.optionsHeaderRow}>
+              <View style={styles.optionsHeaderIcon}>
+                <Ionicons name="construct" size={20} color="#D97706" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.modalTitleLeft} numberOfLines={1}>{menuEquipment?.title}</Text>
+                <Text style={styles.modalSubtitleLeft}>
+                  Reg: {menuEquipment?.registrationNumber} • {menuEquipment?.locationCity}
+                </Text>
+              </View>
+              <TouchableOpacity 
+                onPress={() => setOptionsModalVisible(false)} 
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <Ionicons name="close" size={20} color="#94A3B8" />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.menuOptionsList}>
+              <TouchableOpacity 
+                style={styles.menuOptionItem}
+                onPress={handleOpenEditModal}
+                activeOpacity={0.7}
+              >
+                <View style={[styles.menuOptionIconBox, { backgroundColor: '#FEF3C7' }]}>
+                  <Ionicons name="create-outline" size={18} color="#D97706" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.menuOptionTitle}>Edit Machinery & Prices</Text>
+                  <Text style={styles.menuOptionDesc}>Update daily and monthly rental rates, city, and specs</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={16} color="#CBD5E1" />
+              </TouchableOpacity>
+
+              <TouchableOpacity 
+                style={[styles.menuOptionItem, { borderBottomWidth: 0 }]}
+                onPress={handleDeleteEquipmentPrompt}
+                activeOpacity={0.7}
+              >
+                <View style={[styles.menuOptionIconBox, { backgroundColor: '#FEE2E2' }]}>
+                  <Ionicons name="trash-outline" size={18} color="#DC2626" />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.menuOptionTitle, { color: '#DC2626' }]}>Delete Machinery</Text>
+                  <Text style={styles.menuOptionDesc}>Permanently remove this machine from your company fleet</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={16} color="#CBD5E1" />
+              </TouchableOpacity>
+            </View>
+
+            <TouchableOpacity 
+              style={styles.modalCancel}
+              onPress={() => setOptionsModalVisible(false)}
+            >
+              <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
+      {/* MODAL 6: Edit Machinery & Rates Modal */}
+      <Modal visible={editModalVisible} transparent animationType="fade">
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalScrollCard}>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollModalContent}>
+              <View style={styles.editModalHeader}>
+                <View style={styles.optionsHeaderIcon}>
+                  <Ionicons name="create" size={18} color="#D97706" />
+                </View>
+                <Text style={styles.modalTitle}>Edit Machinery Details</Text>
+              </View>
+              <Text style={styles.modalSubtitle}>Adjust rental rates, location, and operational data</Text>
+
+              {/* Machine Title */}
+              <Text style={styles.fieldLabel}>Machine Title *</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder="e.g. Tata Hitachi EX 200 LC"
+                placeholderTextColor="#94A3B8"
+                value={editTitle}
+                onChangeText={setEditTitle}
+              />
+
+              {/* Rates Row */}
+              <View style={styles.formRow}>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Daily Rate (₹) *</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="14000"
+                    placeholderTextColor="#94A3B8"
+                    keyboardType="numeric"
+                    value={editDailyRate}
+                    onChangeText={setEditDailyRate}
+                  />
+                </View>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Monthly Rate (₹) *</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="320000"
+                    placeholderTextColor="#94A3B8"
+                    keyboardType="numeric"
+                    value={editMonthlyRate}
+                    onChangeText={setEditMonthlyRate}
+                  />
+                </View>
+              </View>
+
+              {/* Location City & Reg */}
+              <View style={styles.formRow}>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Location City</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="Pune"
+                    placeholderTextColor="#94A3B8"
+                    value={editCity}
+                    onChangeText={setEditCity}
+                  />
+                </View>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Reg / Serial Number</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="MH-14-EQ-8812"
+                    placeholderTextColor="#94A3B8"
+                    value={editReg}
+                    onChangeText={setEditReg}
+                  />
+                </View>
+              </View>
+
+              {/* Operating Hours & Year */}
+              <View style={styles.formRow}>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Engine Hours</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="2460"
+                    placeholderTextColor="#94A3B8"
+                    keyboardType="numeric"
+                    value={editHours}
+                    onChangeText={setEditHours}
+                  />
+                </View>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Year</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="2023"
+                    placeholderTextColor="#94A3B8"
+                    keyboardType="numeric"
+                    value={editYear}
+                    onChangeText={setEditYear}
+                  />
+                </View>
+              </View>
+
+              {/* Fleet Status */}
+              <Text style={styles.fieldLabel}>Fleet Status</Text>
+              <View style={styles.statusChipsRow}>
+                {(['available', 'on_site', 'under_maintenance', 'parked', 'in_transit'] as EquipmentStatus[]).map(st => {
+                  const b = getStatusBadge(st);
+                  const isSelected = editStatus === st;
+                  return (
+                    <TouchableOpacity
+                      key={st}
+                      style={[
+                        styles.statusChip,
+                        isSelected && { borderColor: '#D97706', backgroundColor: '#FEF3C7' }
+                      ]}
+                      onPress={() => setEditStatus(st)}
+                    >
+                      <Ionicons name={b.icon as any} size={12} color={isSelected ? '#D97706' : '#64748B'} />
+                      <Text style={[styles.statusChipText, isSelected && { color: '#B45309', fontWeight: '700' }]}>
+                        {b.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+
+              <View style={styles.modalBtnRow}>
+                <TouchableOpacity 
+                  style={styles.modalCancelBtn}
+                  onPress={() => setEditModalVisible(false)}
+                >
+                  <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity 
+                  style={styles.modalSubmitBtn}
+                  onPress={handleSaveEdit}
+                >
+                  <Text style={styles.modalSubmitText}>{t('common.save')}</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+          </View>
+        </View>
+      </Modal>
+
       {/* Global Dark-Themed Confirmation & Alert Dialog */}
       <CustomConfirmModal 
         visible={confirmConfig.visible}
@@ -598,7 +908,7 @@ export default function EquipmentScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     paddingHorizontal: 12,
@@ -612,21 +922,26 @@ const styles = StyleSheet.create({
   },
   metricCard: {
     flex: 1,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 8,
     paddingVertical: 6,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   metricNumber: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   metricLabel: {
     fontSize: 9,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 1,
     fontWeight: '600',
   },
@@ -639,19 +954,19 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   addButton: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 8,
   },
   addButtonText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 13,
   },
@@ -659,39 +974,44 @@ const styles = StyleSheet.create({
     padding: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#1E293B50',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   emptyText: {
-    color: '#94A3B8',
+    color: '#64748B',
     textAlign: 'center',
     marginTop: 12,
     fontSize: 14,
   },
   machineCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     marginBottom: 16,
     overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 1,
   },
   cardHeader: {
     flexDirection: 'row',
     padding: 12,
     gap: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#283548',
+    borderBottomColor: '#F1F5F9',
   },
   machineIconBox: {
     width: 42,
     height: 42,
     borderRadius: 10,
-    backgroundColor: '#F59E0B18',
+    backgroundColor: '#FEF3C7',
     borderWidth: 1,
-    borderColor: '#F59E0B40',
+    borderColor: '#FDE68A',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -706,18 +1026,18 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   machineTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 15,
     fontWeight: '700',
     flex: 1,
   },
   machineSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 12,
     marginTop: 2,
   },
   regText: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 11,
     marginTop: 2,
   },
@@ -751,13 +1071,13 @@ const styles = StyleSheet.create({
   },
   infoVal: {
     fontSize: 12,
-    color: '#CBD5E1',
+    color: '#1E293B',
     fontWeight: '600',
     marginTop: 2,
   },
   rateVal: {
     fontSize: 12,
-    color: '#F59E0B',
+    color: '#D97706',
     fontWeight: '700',
     marginTop: 2,
   },
@@ -772,15 +1092,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#0F172A',
-    borderColor: '#334155',
+    backgroundColor: '#F8FAFC',
+    borderColor: '#E2E8F0',
     borderWidth: 1,
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 6,
   },
   reminderPillText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 10,
     fontWeight: '600',
   },
@@ -788,24 +1108,24 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    backgroundColor: '#334155',
+    backgroundColor: '#F1F5F9',
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 6,
     marginLeft: 'auto',
   },
   logbookMiniText: {
-    color: '#F8FAFC',
+    color: '#334155',
     fontSize: 10,
     fontWeight: '700',
   },
   logItem: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
     padding: 10,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#283548',
+    borderColor: '#E2E8F0',
   },
   logHeader: {
     flexDirection: 'row',
@@ -814,26 +1134,26 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   logServiceType: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 11,
     fontWeight: '700',
   },
   logCost: {
-    color: '#34D399',
+    color: '#059669',
     fontSize: 12,
     fontWeight: '800',
   },
   logMeta: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 10,
   },
   logVendor: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 10,
     marginTop: 2,
   },
   logNotes: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 11,
     marginTop: 4,
     fontStyle: 'italic',
@@ -842,7 +1162,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     borderTopWidth: 1,
-    borderTopColor: '#283548',
+    borderTopColor: '#F1F5F9',
     paddingTop: 10,
   },
   cardActionBtn: {
@@ -853,26 +1173,26 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingVertical: 7,
     borderRadius: 6,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   actionBtnTech: {
-    borderColor: '#78350F',
-    backgroundColor: '#78350F20',
+    borderColor: '#FDE68A',
+    backgroundColor: '#FFFBEB',
   },
   actionBtnOperator: {
-    borderColor: '#0369A1',
-    backgroundColor: '#0369A120',
+    borderColor: '#A7F3D0',
+    backgroundColor: '#ECFDF5',
   },
   cardActionText: {
-    color: '#94A3B8',
+    color: '#475569',
     fontSize: 11,
     fontWeight: '600',
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(5, 8, 15, 0.85)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 16,
@@ -880,35 +1200,45 @@ const styles = StyleSheet.create({
   modalContainer: {
     width: '100%',
     maxWidth: 420,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     alignSelf: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.15,
+    shadowRadius: 16,
+    elevation: 8,
   },
   modalScrollCard: {
     width: '100%',
     maxWidth: 420,
     maxHeight: '86%',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     alignSelf: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.15,
+    shadowRadius: 16,
+    elevation: 8,
   },
   scrollModalContent: {
     paddingBottom: 6,
   },
   modalTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 17,
     fontWeight: '800',
     textAlign: 'center',
   },
   modalSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 13,
     textAlign: 'center',
     marginTop: 4,
@@ -921,7 +1251,8 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 8,
     borderWidth: 1,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
+    borderColor: '#E2E8F0',
     marginBottom: 10,
   },
   statusOptionText: {
@@ -934,12 +1265,12 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   modalCancelText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 14,
     fontWeight: '600',
   },
   fieldLabel: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 12,
     fontWeight: '600',
     marginTop: 10,
@@ -955,29 +1286,29 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     alignItems: 'center',
     borderRadius: 6,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   urgencyBtnActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B20',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   urgencyBtnText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     fontWeight: '600',
   },
   urgencyBtnTextActive: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontWeight: '700',
   },
   textInput: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
     borderRadius: 8,
-    color: '#F8FAFC',
+    color: '#0F172A',
     paddingHorizontal: 12,
     paddingVertical: 8,
     fontSize: 13,
@@ -996,17 +1327,17 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     alignItems: 'center',
     borderRadius: 8,
-    backgroundColor: '#334155',
+    backgroundColor: '#F1F5F9',
   },
   modalSubmitBtn: {
     flex: 1,
     paddingVertical: 10,
     alignItems: 'center',
     borderRadius: 8,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
   },
   modalSubmitText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 13,
   },
@@ -1016,5 +1347,109 @@ const styles = StyleSheet.create({
   },
   formCol: {
     flex: 1,
-  }
+  },
+  moreOptionsBtn: {
+    paddingHorizontal: 6,
+    paddingVertical: 4,
+    borderRadius: 6,
+    marginLeft: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  optionsHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingBottom: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F1F5F9',
+    marginBottom: 12,
+  },
+  optionsHeaderIcon: {
+    width: 38,
+    height: 38,
+    borderRadius: 10,
+    backgroundColor: '#FEF3C7',
+    borderWidth: 1,
+    borderColor: '#FDE68A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalTitleLeft: {
+    color: '#0F172A',
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  modalSubtitleLeft: {
+    color: '#64748B',
+    fontSize: 11,
+    marginTop: 2,
+  },
+  menuOptionsList: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    overflow: 'hidden',
+    marginBottom: 12,
+  },
+  menuOptionItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 14,
+    gap: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F1F5F9',
+    backgroundColor: '#FFFFFF',
+  },
+  menuOptionIconBox: {
+    width: 36,
+    height: 36,
+    borderRadius: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  menuOptionTitle: {
+    color: '#0F172A',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  menuOptionDesc: {
+    color: '#64748B',
+    fontSize: 11,
+    marginTop: 2,
+  },
+  editModalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    marginBottom: 4,
+  },
+  statusChipsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 6,
+    marginBottom: 6,
+  },
+  statusChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+    borderRadius: 7,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  statusChipText: {
+    fontSize: 11,
+    color: '#64748B',
+    fontWeight: '600',
+  },
 });

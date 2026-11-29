@@ -116,7 +116,7 @@ export default function SparePartsScreen() {
           <Text style={styles.subtitle}>Unused inventory marketplace, RFQs & factory parts manuals</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
-          <Ionicons name="close-circle" size={24} color="#94A3B8" />
+          <Ionicons name="close-circle" size={24} color="#64748B" />
         </TouchableOpacity>
       </View>
 
@@ -135,7 +135,7 @@ export default function SparePartsScreen() {
             <Ionicons 
               name={tb.icon as any} 
               size={13} 
-              color={activeTab === tb.id ? '#F59E0B' : '#64748B'} 
+              color={activeTab === tb.id ? '#D97706' : '#64748B'} 
             />
             <Text style={[styles.tabBtnText, activeTab === tb.id && styles.tabBtnTextActive]}>
               {tb.label}
@@ -153,7 +153,7 @@ export default function SparePartsScreen() {
               style={styles.addBtn}
               onPress={() => setSellModalVisible(true)}
             >
-              <Ionicons name="add" size={14} color="#0F172A" />
+              <Ionicons name="add" size={14} color="#FFFFFF" />
               <Text style={styles.addBtnText}>{t('services.listSpare')}</Text>
             </TouchableOpacity>
           </View>
@@ -190,7 +190,7 @@ export default function SparePartsScreen() {
               style={styles.addBtn}
               onPress={() => setRfqModalVisible(true)}
             >
-              <Ionicons name="send" size={13} color="#0F172A" />
+              <Ionicons name="send" size={13} color="#FFFFFF" />
               <Text style={styles.addBtnText}>{t('services.postRfq')}</Text>
             </TouchableOpacity>
           </View>
@@ -221,7 +221,7 @@ export default function SparePartsScreen() {
               style={styles.addBtn}
               onPress={() => setManualModalVisible(true)}
             >
-              <Ionicons name="book" size={13} color="#0F172A" />
+              <Ionicons name="book" size={13} color="#FFFFFF" />
               <Text style={styles.addBtnText}>{t('services.requestManual')}</Text>
             </TouchableOpacity>
           </View>
@@ -243,7 +243,7 @@ export default function SparePartsScreen() {
                   style={styles.downloadBtn}
                   onPress={() => showAppAlert('Download Ready', 'Opening PDF technical manual...', 'info')}
                 >
-                  <Ionicons name="download" size={14} color="#0F172A" />
+                  <Ionicons name="download" size={14} color="#FFFFFF" />
                   <Text style={styles.downloadText}>Download Parts Catalog (PDF)</Text>
                 </TouchableOpacity>
               ) : (
@@ -433,7 +433,7 @@ export default function SparePartsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     padding: 14,
@@ -448,11 +448,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   subtitle: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 1,
   },
   closeBtn: {
@@ -471,21 +471,21 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingVertical: 7,
     borderRadius: 8,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   tabBtnActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B20',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   tabBtnText: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#94A3B8',
+    color: '#64748B',
   },
   tabBtnTextActive: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontWeight: '700',
   },
   sectionCol: {
@@ -500,50 +500,55 @@ const styles = StyleSheet.create({
   sectionHeading: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#CBD5E1',
+    color: '#1E293B',
     flex: 1,
   },
   addBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 8,
     paddingVertical: 5,
     borderRadius: 6,
   },
   addBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 11,
   },
   spareCard: {
     flexDirection: 'row',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     overflow: 'hidden',
     padding: 10,
     gap: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   spareThumb: {
     width: 70,
     height: 70,
     borderRadius: 6,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F1F5F9',
   },
   spareInfo: {
     flex: 1,
     justifyContent: 'center',
   },
   spareName: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '700',
   },
   spareMeta: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 1,
   },
@@ -559,29 +564,34 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   priceVal: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 13,
     fontWeight: '800',
   },
   buyBtn: {
-    backgroundColor: '#0F172A',
-    borderColor: '#334155',
+    backgroundColor: '#FEF3C7',
+    borderColor: '#FDE68A',
     borderWidth: 1,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 6,
   },
   buyBtnText: {
-    color: '#38BDF8',
+    color: '#B45309',
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   card: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   cardHeader: {
     flexDirection: 'row',
@@ -590,38 +600,38 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   cardTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '700',
   },
   cardSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 1,
   },
   rfqStatusBadge: {
-    backgroundColor: '#0369A130',
-    borderColor: '#0284C7',
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
     borderWidth: 1,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
   rfqStatusText: {
-    color: '#38BDF8',
+    color: '#B45309',
     fontSize: 9,
     fontWeight: '800',
   },
   manualBadge: {
-    backgroundColor: '#064E3B40',
-    borderColor: '#059669',
+    backgroundColor: '#ECFDF5',
+    borderColor: '#10B981',
     borderWidth: 1,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
   manualBadgeText: {
-    color: '#34D399',
+    color: '#059669',
     fontSize: 9,
     fontWeight: '800',
   },
@@ -630,23 +640,23 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingVertical: 7,
     borderRadius: 6,
     marginTop: 8,
   },
   downloadText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 11,
   },
   metaText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(5, 8, 15, 0.85)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 16,
@@ -655,39 +665,44 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
     maxHeight: '86%',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     alignSelf: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    elevation: 5,
   },
   modalTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 16,
     fontWeight: '800',
     textAlign: 'center',
   },
   modalSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     textAlign: 'center',
     marginTop: 2,
     marginBottom: 12,
   },
   fieldLabel: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 11,
     fontWeight: '600',
     marginTop: 8,
     marginBottom: 4,
   },
   textInput: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
     borderRadius: 6,
-    color: '#F8FAFC',
+    color: '#0F172A',
     paddingHorizontal: 10,
     paddingVertical: 7,
     fontSize: 12,
@@ -709,10 +724,12 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     alignItems: 'center',
     borderRadius: 6,
-    backgroundColor: '#334155',
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
   },
   modalCancelText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontWeight: '600',
     fontSize: 12,
   },
@@ -721,10 +738,10 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     alignItems: 'center',
     borderRadius: 6,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
   },
   modalSubmitText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 12,
   }

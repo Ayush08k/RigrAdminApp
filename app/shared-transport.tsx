@@ -33,13 +33,13 @@ export default function SharedTransportScreen() {
           <Text style={styles.subtitle}>Save up to 40% mobilization cost by sharing returning empty trailers</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
-          <Ionicons name="close-circle" size={24} color="#94A3B8" />
+          <Ionicons name="close-circle" size={24} color="#64748B" />
         </TouchableOpacity>
       </View>
 
       {/* Info Banner */}
       <View style={styles.infoBanner}>
-        <Ionicons name="bus-outline" size={20} color="#F59E0B" />
+        <Ionicons name="bus-outline" size={20} color="#D97706" />
         <View style={{ flex: 1 }}>
           <Text style={styles.infoBannerTitle}>Cut Machine Mobilization Expenses</Text>
           <Text style={styles.infoBannerDesc}>
@@ -65,11 +65,11 @@ export default function SharedTransportScreen() {
 
           <View style={styles.metaRow}>
             <View style={styles.metaItem}>
-              <Ionicons name="calendar-outline" size={13} color="#94A3B8" />
+              <Ionicons name="calendar-outline" size={13} color="#64748B" />
               <Text style={styles.metaText}>Departs: {tr.departureDate}</Text>
             </View>
             <View style={styles.metaItem}>
-              <Ionicons name="person-circle-outline" size={13} color="#94A3B8" />
+              <Ionicons name="person-circle-outline" size={13} color="#64748B" />
               <Text style={styles.metaText}>Carrier: {tr.trailerOwnerAlias}</Text>
             </View>
           </View>
@@ -78,7 +78,7 @@ export default function SharedTransportScreen() {
             style={styles.bookBtn}
             onPress={() => handleBookSpace(tr)}
           >
-            <Ionicons name="checkmark-circle" size={14} color="#0F172A" />
+            <Ionicons name="checkmark-circle" size={14} color="#FFFFFF" />
             <Text style={styles.bookBtnText}>{t('services.findTrailer')}</Text>
           </TouchableOpacity>
         </View>
@@ -90,7 +90,7 @@ export default function SharedTransportScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     padding: 14,
@@ -105,11 +105,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   subtitle: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 1,
   },
   closeBtn: {
@@ -118,20 +118,25 @@ const styles = StyleSheet.create({
   infoBanner: {
     flexDirection: 'row',
     gap: 10,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     marginBottom: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   infoBannerTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '700',
   },
   infoBannerDesc: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 2,
     lineHeight: 15,
@@ -139,16 +144,21 @@ const styles = StyleSheet.create({
   sectionHeading: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#CBD5E1',
+    color: '#1E293B',
     marginBottom: 8,
   },
   trailerCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 12,
     marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   trailerHeader: {
     flexDirection: 'row',
@@ -157,31 +167,31 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   routeText: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 14,
     fontWeight: '800',
   },
   trailerType: {
-    color: '#38BDF8',
+    color: '#D97706',
     fontSize: 11,
     fontWeight: '600',
     marginTop: 1,
   },
   savingBadge: {
-    backgroundColor: '#064E3B40',
-    borderColor: '#059669',
+    backgroundColor: '#ECFDF5',
+    borderColor: '#10B981',
     borderWidth: 1,
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: 6,
   },
   savingText: {
-    color: '#34D399',
+    color: '#059669',
     fontSize: 10,
     fontWeight: '800',
   },
   highlightsText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 12,
     lineHeight: 16,
     marginVertical: 6,
@@ -197,7 +207,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   metaText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
   },
   bookBtn: {
@@ -205,12 +215,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingVertical: 8,
     borderRadius: 8,
   },
   bookBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 12,
   }

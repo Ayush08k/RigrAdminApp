@@ -65,7 +65,7 @@ export default function KYCScreen() {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.headerBox}>
-        <Ionicons name="shield-checkmark" size={32} color="#F59E0B" />
+        <Ionicons name="shield-checkmark" size={32} color="#D97706" />
         <Text style={styles.title}>{t('kyc.title')}</Text>
         <Text style={styles.subtitle}>{t('kyc.subtitle')}</Text>
 
@@ -76,7 +76,7 @@ export default function KYCScreen() {
         ]}>
           <Text style={[
             styles.statusBadgeText,
-            { color: user?.kycStatus === 'verified' ? '#34D399' : '#FBBF24' }
+            { color: user?.kycStatus === 'verified' ? '#059669' : '#D97706' }
           ]}>
             {user?.kycStatus === 'verified' ? t('kyc.statusVerified') : t('kyc.statusPending')}
           </Text>
@@ -89,13 +89,13 @@ export default function KYCScreen() {
         <Text style={styles.sectionDesc}>{t('kyc.aliasSubtitle')}</Text>
 
         <View style={styles.activeAliasBox}>
-          <Ionicons name="finger-print" size={24} color="#F59E0B" />
+          <Ionicons name="finger-print" size={24} color="#D97706" />
           <View style={{ flex: 1 }}>
             <Text style={styles.activeAliasLabel}>Selected Public Handle:</Text>
             <Text style={styles.activeAliasValue}>{selectedAlias}</Text>
           </View>
           <TouchableOpacity style={styles.shuffleBtn} onPress={handleShuffleAlias}>
-            <Ionicons name="shuffle" size={16} color="#0F172A" />
+            <Ionicons name="shuffle" size={16} color="#FFFFFF" />
             <Text style={styles.shuffleBtnText}>Shuffle</Text>
           </TouchableOpacity>
         </View>
@@ -124,7 +124,7 @@ export default function KYCScreen() {
         <TextInput 
           style={styles.textInput}
           placeholder={t('kyc.businessNamePlaceholder')}
-          placeholderTextColor="#64748B"
+          placeholderTextColor="#94A3B8"
           value={businessName}
           onChangeText={setBusinessName}
         />
@@ -152,7 +152,7 @@ export default function KYCScreen() {
         <TextInput 
           style={styles.textInput}
           placeholder={t('kyc.panPlaceholder')}
-          placeholderTextColor="#64748B"
+          placeholderTextColor="#94A3B8"
           autoCapitalize="characters"
           value={panNumber}
           onChangeText={setPanNumber}
@@ -162,14 +162,14 @@ export default function KYCScreen() {
         <TextInput 
           style={styles.textInput}
           placeholder={t('kyc.gstinPlaceholder')}
-          placeholderTextColor="#64748B"
+          placeholderTextColor="#94A3B8"
           autoCapitalize="characters"
           value={gstin}
           onChangeText={setGstin}
         />
       </View>
 
-      {/* 3. Document Upload Previews */}
+      {/* 3. Document Attachments */}
       <View style={styles.sectionCard}>
         <Text style={styles.sectionTitle}>Document Attachments</Text>
 
@@ -181,7 +181,7 @@ export default function KYCScreen() {
           <Ionicons 
             name={hasUploadedPanDoc ? "document-attach" : "cloud-upload-outline"} 
             size={22} 
-            color={hasUploadedPanDoc ? "#34D399" : "#64748B"} 
+            color={hasUploadedPanDoc ? "#059669" : "#64748B"} 
           />
           <View style={{ flex: 1 }}>
             <Text style={styles.docUploadTitle}>{t('kyc.uploadPan')}</Text>
@@ -189,7 +189,7 @@ export default function KYCScreen() {
               {hasUploadedPanDoc ? 'PAN_CARD_SCAN.PDF (Attached)' : 'Tap to capture / upload PDF/JPEG'}
             </Text>
           </View>
-          <Ionicons name="checkmark-circle" size={18} color="#34D399" />
+          <Ionicons name="checkmark-circle" size={18} color="#059669" />
         </TouchableOpacity>
 
         {/* GST Document Box */}
@@ -200,7 +200,7 @@ export default function KYCScreen() {
           <Ionicons 
             name={hasUploadedGstDoc ? "document-attach" : "cloud-upload-outline"} 
             size={22} 
-            color={hasUploadedGstDoc ? "#34D399" : "#64748B"} 
+            color={hasUploadedGstDoc ? "#059669" : "#64748B"} 
           />
           <View style={{ flex: 1 }}>
             <Text style={styles.docUploadTitle}>{t('kyc.uploadGst')}</Text>
@@ -208,7 +208,7 @@ export default function KYCScreen() {
               {hasUploadedGstDoc ? 'GST_REGISTRATION_CERT.PDF (Attached)' : 'Tap to upload certificate'}
             </Text>
           </View>
-          <Ionicons name="checkmark-circle" size={18} color="#34D399" />
+          <Ionicons name="checkmark-circle" size={18} color="#059669" />
         </TouchableOpacity>
       </View>
 
@@ -218,7 +218,7 @@ export default function KYCScreen() {
         onPress={handleSubmit}
         activeOpacity={0.8}
       >
-        <Ionicons name="checkmark-done" size={18} color="#0F172A" />
+        <Ionicons name="checkmark-done" size={18} color="#FFFFFF" />
         <Text style={styles.submitBtnText}>{t('kyc.submitKyc')}</Text>
       </TouchableOpacity>
     </ScrollView>
@@ -228,7 +228,7 @@ export default function KYCScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     padding: 16,
@@ -242,12 +242,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
     marginTop: 8,
   },
   subtitle: {
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#64748B',
     textAlign: 'center',
     marginTop: 4,
     paddingHorizontal: 20,
@@ -260,33 +260,38 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   statusVerified: {
-    backgroundColor: '#064E3B40',
-    borderColor: '#059669',
+    backgroundColor: '#ECFDF5',
+    borderColor: '#10B981',
   },
   statusPending: {
-    backgroundColor: '#78350F40',
-    borderColor: '#D97706',
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
   },
   statusBadgeText: {
     fontSize: 11,
     fontWeight: '800',
   },
   sectionCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 14,
     marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   sectionTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   sectionDesc: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 3,
     marginBottom: 12,
     lineHeight: 16,
@@ -295,11 +300,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   activeAliasLabel: {
     color: '#64748B',
@@ -307,7 +312,7 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   activeAliasValue: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 16,
     fontWeight: '800',
     marginTop: 1,
@@ -316,19 +321,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 6,
   },
   shuffleBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 11,
   },
   subLabel: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 12,
     marginBottom: 6,
   },
@@ -341,35 +346,35 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F1F5F9',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   aliasChipActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B20',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   aliasChipText: {
-    color: '#94A3B8',
+    color: '#475569',
     fontSize: 12,
   },
   aliasChipTextActive: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontWeight: '700',
   },
   fieldLabel: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 12,
     fontWeight: '600',
     marginTop: 12,
     marginBottom: 4,
   },
   textInput: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
     borderRadius: 8,
-    color: '#F8FAFC',
+    color: '#0F172A',
     paddingHorizontal: 12,
     paddingVertical: 9,
     fontSize: 13,
@@ -383,36 +388,36 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     alignItems: 'center',
     borderRadius: 8,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F1F5F9',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   typeBtnActive: {
-    borderColor: '#38BDF8',
-    backgroundColor: '#38BDF820',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   typeBtnText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     fontWeight: '600',
   },
   typeBtnTextActive: {
-    color: '#38BDF8',
+    color: '#B45309',
     fontWeight: '700',
   },
   docUploadBox: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     borderRadius: 8,
     padding: 12,
     marginTop: 10,
   },
   docUploadTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '600',
   },
@@ -426,13 +431,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingVertical: 14,
     borderRadius: 10,
     marginTop: 8,
   },
   submitBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '800',
     fontSize: 14,
   }

@@ -73,6 +73,8 @@ interface AppState {
   equipmentList: Equipment[];
   addEquipment: (equipment: Omit<Equipment, 'id' | 'createdAt' | 'ownerId' | 'currentHours' | 'compliance'> & Partial<Pick<Equipment, 'currentHours' | 'compliance'>>) => void;
   updateEquipmentStatus: (id: string, status: EquipmentStatus) => void;
+  updateEquipment: (id: string, updates: Partial<Equipment>) => void;
+  deleteEquipment: (id: string) => void;
   maintenanceRecords: Record<string, MaintenanceRecord[]>; // eqId -> records
   addMaintenanceRecord: (record: Omit<MaintenanceRecord, 'id'>) => void;
   serviceRequests: ServiceRequest[];
@@ -1352,6 +1354,18 @@ export const useAppStore = create<AppState>((set, get) => ({
   updateEquipmentStatus: (id: string, status: EquipmentStatus) => {
     set({
       equipmentList: get().equipmentList.map(eq => eq.id === id ? { ...eq, status } : eq)
+    });
+  },
+
+  updateEquipment: (id: string, updates: Partial<Equipment>) => {
+    set({
+      equipmentList: get().equipmentList.map(eq => eq.id === id ? { ...eq, ...updates } : eq)
+    });
+  },
+
+  deleteEquipment: (id: string) => {
+    set({
+      equipmentList: get().equipmentList.filter(eq => eq.id !== id)
     });
   },
 

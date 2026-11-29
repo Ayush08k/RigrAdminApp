@@ -173,7 +173,7 @@ export default function ForgotPasswordScreen() {
             onPress={() => router.back()}
             activeOpacity={0.7}
           >
-            <Ionicons name="arrow-back" size={18} color="#F8FAFC" />
+            <Ionicons name="arrow-back" size={18} color="#0F172A" />
             <Text style={styles.backText}>{t('auth.backToLogin')}</Text>
           </TouchableOpacity>
         </View>
@@ -181,7 +181,7 @@ export default function ForgotPasswordScreen() {
         {/* Title & Explainer */}
         <View style={styles.headerBox}>
           <View style={styles.keyIconCircle}>
-            <Ionicons name="key" size={24} color="#F59E0B" />
+            <Ionicons name="key" size={24} color="#D97706" />
           </View>
           <Text style={styles.title}>{t('auth.resetPasswordTitle')}</Text>
           <Text style={styles.subtitle}>{t('auth.resetPasswordSubtitle')}</Text>
@@ -198,11 +198,11 @@ export default function ForgotPasswordScreen() {
 
           <Text style={styles.fieldLabel}>{t('auth.emailLabel')}</Text>
           <View style={styles.inputContainer}>
-            <Ionicons name="mail-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+            <Ionicons name="mail-outline" size={18} color="#64748B" style={styles.inputIcon} />
             <TextInput
               style={styles.textInput}
               placeholder={t('auth.emailPlaceholder')}
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
               keyboardType="email-address"
               autoCapitalize="none"
               value={email}
@@ -225,7 +225,7 @@ export default function ForgotPasswordScreen() {
               <Ionicons 
                 name={otpDispatched ? "refresh-outline" : "send-outline"} 
                 size={16} 
-                color={countdown > 0 ? "#64748B" : "#0F172A"} 
+                color={countdown > 0 ? "#94A3B8" : "#FFFFFF"} 
               />
               <Text style={[
                 styles.sendOtpText,
@@ -242,7 +242,7 @@ export default function ForgotPasswordScreen() {
           {/* Simulated SMS/Email Alert Banner */}
           {generatedOtp && (
             <View style={styles.simulatedBanner}>
-              <Ionicons name="notifications-outline" size={18} color="#38BDF8" />
+              <Ionicons name="notifications-outline" size={18} color="#D97706" />
               <View style={{ flex: 1 }}>
                 <Text style={styles.simulatedBannerTitle}>Simulated Security Dispatch</Text>
                 <Text style={styles.simulatedBannerText}>
@@ -262,8 +262,8 @@ export default function ForgotPasswordScreen() {
         {/* STEP 2: Enter OTP & Set New Password */}
         <View style={[styles.stepCard, !otpDispatched && styles.stepCardDisabled]}>
           <View style={styles.stepHeader}>
-            <View style={[styles.stepBadge, { backgroundColor: '#38BDF825' }]}>
-              <Text style={[styles.stepBadgeText, { color: '#38BDF8' }]}>STEP 2</Text>
+            <View style={[styles.stepBadge, { backgroundColor: '#FEF3C7' }]}>
+              <Text style={[styles.stepBadgeText, { color: '#D97706' }]}>STEP 2</Text>
             </View>
             <Text style={styles.stepTitle}>Enter OTP & Set Password</Text>
           </View>
@@ -271,11 +271,11 @@ export default function ForgotPasswordScreen() {
           {/* 6-Digit OTP */}
           <Text style={styles.fieldLabel}>{t('auth.otpLabel')}</Text>
           <View style={styles.inputContainer}>
-            <Ionicons name="shield-checkmark-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+            <Ionicons name="shield-checkmark-outline" size={18} color="#64748B" style={styles.inputIcon} />
             <TextInput
               style={[styles.textInput, styles.otpInput]}
               placeholder="6-Digit OTP (e.g. 482910)"
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
               keyboardType="number-pad"
               maxLength={6}
               value={enteredOtp}
@@ -287,11 +287,11 @@ export default function ForgotPasswordScreen() {
           {/* New Password */}
           <Text style={[styles.fieldLabel, { marginTop: 14 }]}>{t('auth.newPasswordLabel')}</Text>
           <View style={styles.inputContainer}>
-            <Ionicons name="lock-closed-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+            <Ionicons name="lock-closed-outline" size={18} color="#64748B" style={styles.inputIcon} />
             <TextInput
               style={styles.textInput}
               placeholder={t('auth.newPasswordPlaceholder')}
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
               secureTextEntry={!showPassword}
               value={newPassword}
               onChangeText={setNewPassword}
@@ -304,7 +304,7 @@ export default function ForgotPasswordScreen() {
               <Ionicons 
                 name={showPassword ? 'eye-off-outline' : 'eye-outline'} 
                 size={18} 
-                color="#94A3B8" 
+                color="#64748B" 
               />
             </TouchableOpacity>
           </View>
@@ -312,11 +312,11 @@ export default function ForgotPasswordScreen() {
           {/* Confirm Password */}
           <Text style={[styles.fieldLabel, { marginTop: 14 }]}>{t('auth.confirmPasswordLabel')}</Text>
           <View style={styles.inputContainer}>
-            <Ionicons name="lock-closed-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+            <Ionicons name="lock-closed-outline" size={18} color="#64748B" style={styles.inputIcon} />
             <TextInput
               style={styles.textInput}
               placeholder={t('auth.confirmPasswordPlaceholder')}
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#94A3B8"
               secureTextEntry={!showConfirmPassword}
               value={confirmPassword}
               onChangeText={setConfirmPassword}
@@ -329,7 +329,7 @@ export default function ForgotPasswordScreen() {
               <Ionicons 
                 name={showConfirmPassword ? 'eye-off-outline' : 'eye-outline'} 
                 size={18} 
-                color="#94A3B8" 
+                color="#64748B" 
               />
             </TouchableOpacity>
           </View>
@@ -344,7 +344,7 @@ export default function ForgotPasswordScreen() {
             disabled={!otpDispatched || enteredOtp.length !== 6 || newPassword.length < 6}
             activeOpacity={0.8}
           >
-            <Ionicons name="checkmark-done-circle-outline" size={20} color="#0F172A" />
+            <Ionicons name="checkmark-done-circle-outline" size={20} color="#FFFFFF" />
             <Text style={styles.resetBtnText}>{t('auth.verifyAndReset')}</Text>
           </TouchableOpacity>
         </View>
@@ -367,11 +367,11 @@ export default function ForgotPasswordScreen() {
 const styles = StyleSheet.create({
   keyboardContainer: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     paddingHorizontal: 16,
@@ -385,16 +385,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 8,
     alignSelf: 'flex-start',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   backText: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -407,21 +407,21 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#F59E0B20',
+    backgroundColor: '#FEF3C7',
     borderWidth: 1,
-    borderColor: '#F59E0B50',
+    borderColor: '#FDE68A',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 10,
   },
   title: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 22,
     fontWeight: '900',
     letterSpacing: 0.3,
   },
   subtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 13,
     marginTop: 4,
     textAlign: 'center',
@@ -429,12 +429,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   stepCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 3,
+    elevation: 1,
   },
   stepCardDisabled: {
     opacity: 0.55,
@@ -446,23 +451,23 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   stepBadge: {
-    backgroundColor: '#F59E0B25',
+    backgroundColor: '#FEF3C7',
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 4,
   },
   stepBadgeText: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 10,
     fontWeight: '800',
   },
   stepTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 14,
     fontWeight: '800',
   },
   fieldLabel: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 12,
     fontWeight: '700',
     marginBottom: 6,
@@ -470,10 +475,10 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
     paddingHorizontal: 12,
     height: 48,
   },
@@ -482,7 +487,7 @@ const styles = StyleSheet.create({
   },
   textInput: {
     flex: 1,
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 14,
     height: '100%',
   },
@@ -500,16 +505,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     borderRadius: 8,
     height: 42,
     gap: 6,
   },
   sendOtpBtnDisabled: {
-    backgroundColor: '#334155',
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
   },
   sendOtpText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '800',
   },
@@ -519,39 +526,41 @@ const styles = StyleSheet.create({
   simulatedBanner: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0369A120',
+    backgroundColor: '#FFFBEB',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#0284C740',
+    borderColor: '#FDE68A',
     padding: 10,
     marginTop: 12,
     gap: 10,
   },
   simulatedBannerTitle: {
-    color: '#38BDF8',
+    color: '#D97706',
     fontSize: 10,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   simulatedBannerText: {
-    color: '#E0F2FE',
+    color: '#475569',
     fontSize: 12,
     marginTop: 1,
   },
   otpHighlight: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontWeight: '900',
     fontSize: 14,
     letterSpacing: 1,
   },
   autofillPill: {
-    backgroundColor: '#38BDF830',
+    backgroundColor: '#FEF3C7',
+    borderWidth: 1,
+    borderColor: '#FDE68A',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
   },
   autofillPillText: {
-    color: '#7DD3FC',
+    color: '#B45309',
     fontSize: 11,
     fontWeight: '700',
   },
@@ -559,18 +568,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#34D399',
+    backgroundColor: '#059669',
     borderRadius: 10,
     height: 48,
     marginTop: 18,
     gap: 8,
   },
   resetBtnDisabled: {
-    backgroundColor: '#334155',
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
     opacity: 0.6,
   },
   resetBtnText: {
-    color: '#064E3B',
+    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '900',
   },

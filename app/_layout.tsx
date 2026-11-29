@@ -1,5 +1,5 @@
 import { useFonts } from 'expo-font';
-import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { View } from 'react-native';
@@ -9,16 +9,16 @@ import { StatusBar } from 'expo-status-bar';
 import { useAppStore } from '@/src/store';
 import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
 
-const RIGRDarkTheme = {
-  ...DarkTheme,
-  dark: true,
+const RIGRLightTheme = {
+  ...DefaultTheme,
+  dark: false,
   colors: {
-    ...DarkTheme.colors,
-    background: '#0B0F19',
-    card: '#0F172A',
-    text: '#F8FAFC',
-    border: '#1E293B',
-    primary: '#F59E0B',
+    ...DefaultTheme.colors,
+    background: '#F8FAFC',
+    card: '#FFFFFF',
+    text: '#0F172A',
+    border: '#E2E8F0',
+    primary: '#D97706',
   },
 };
 
@@ -58,20 +58,20 @@ function RootLayoutNav() {
   const { globalAlert, hideAlert } = useAppStore();
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#0B0F19' }}>
-      <ThemeProvider value={RIGRDarkTheme}>
-        <StatusBar style="light" />
+    <View style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
+      <ThemeProvider value={RIGRLightTheme}>
+        <StatusBar style="dark" />
         <Stack
           screenOptions={{
             headerStyle: {
-              backgroundColor: '#0F172A',
+              backgroundColor: '#FFFFFF',
             },
-            headerTintColor: '#F8FAFC',
+            headerTintColor: '#0F172A',
             headerTitleStyle: {
               fontWeight: 'bold',
             },
             contentStyle: {
-              backgroundColor: '#0B0F19',
+              backgroundColor: '#F8FAFC',
             },
             animation: 'fade_from_bottom',
             animationDuration: 280,
@@ -93,9 +93,9 @@ function RootLayoutNav() {
             title: 'Reset Password',
             headerBackTitle: 'Login',
             headerStyle: {
-              backgroundColor: '#0F172A',
+              backgroundColor: '#FFFFFF',
             },
-            headerTintColor: '#F8FAFC',
+            headerTintColor: '#0F172A',
           }} 
         />
         <Stack.Screen 
@@ -104,9 +104,9 @@ function RootLayoutNav() {
             title: 'Business Verification (KYC)',
             headerBackTitle: 'Back',
             headerStyle: {
-              backgroundColor: '#0F172A',
+              backgroundColor: '#FFFFFF',
             },
-            headerTintColor: '#F8FAFC',
+            headerTintColor: '#0F172A',
           }} 
         />
         <Stack.Screen 
@@ -115,9 +115,9 @@ function RootLayoutNav() {
             title: 'RIGR Platform Overview',
             headerBackTitle: 'Close',
             headerStyle: {
-              backgroundColor: '#0F172A',
+              backgroundColor: '#FFFFFF',
             },
-            headerTintColor: '#F8FAFC',
+            headerTintColor: '#0F172A',
           }} 
         />
         <Stack.Screen 

@@ -77,13 +77,13 @@ export default function CommunityScreen() {
   const getCategoryBadge = (cat: CommunityPost['category']) => {
     switch (cat) {
       case 'troubleshooting':
-        return { label: t('community.categoryTroubleshooting'), color: '#F59E0B' };
+        return { label: t('community.categoryTroubleshooting'), color: '#D97706' };
       case 'market_rates':
-        return { label: t('community.categoryMarketRates'), color: '#38BDF8' };
+        return { label: t('community.categoryMarketRates'), color: '#EA580C' };
       case 'operators':
-        return { label: t('community.categoryOperators'), color: '#34D399' };
+        return { label: t('community.categoryOperators'), color: '#059669' };
       default:
-        return { label: 'General', color: '#94A3B8' };
+        return { label: 'General', color: '#64748B' };
     }
   };
 
@@ -92,7 +92,7 @@ export default function CommunityScreen() {
       {/* Community Anonymity & Safety Banner */}
       <View style={styles.aliasBanner}>
         <View style={styles.aliasBannerLeft}>
-          <Ionicons name="shield-checkmark" size={18} color="#F59E0B" />
+          <Ionicons name="shield-checkmark" size={18} color="#D97706" />
           <View>
             <Text style={styles.aliasBannerTitle}>
               {t('kyc.aliasTitle')}: <Text style={styles.aliasHighlight}>{user?.aliasName || 'IronCrane42'}</Text>
@@ -110,7 +110,7 @@ export default function CommunityScreen() {
           onPress={() => setCreateModalVisible(true)}
           activeOpacity={0.8}
         >
-          <Ionicons name="add" size={18} color="#0F172A" />
+          <Ionicons name="add" size={18} color="#FFFFFF" />
           <Text style={styles.newPostText}>{t('community.newPost')}</Text>
         </TouchableOpacity>
       </View>
@@ -224,7 +224,7 @@ export default function CommunityScreen() {
                     style={styles.commentSendBtn}
                     onPress={() => handleSendComment(post.id)}
                   >
-                    <Ionicons name="send" size={16} color="#0F172A" />
+                    <Ionicons name="send" size={16} color="#FFFFFF" />
                   </TouchableOpacity>
                 </View>
               </View>
@@ -240,13 +240,13 @@ export default function CommunityScreen() {
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 6 }}>
               <Text style={styles.modalTitle}>{t('community.newPost')}</Text>
               <Text style={styles.modalSubtitle}>
-                Posting anonymously as: <Text style={{ color: '#F59E0B', fontWeight: '700' }}>{user?.aliasName}</Text>
+                Posting anonymously as: <Text style={{ color: '#D97706', fontWeight: '700' }}>{user?.aliasName}</Text>
               </Text>
 
               {/* Live Warning if Phone Detected */}
               {isPhoneDetectedLive && (
                 <View style={styles.liveWarningBox}>
-                  <Ionicons name="warning" size={16} color="#F59E0B" />
+                  <Ionicons name="warning" size={16} color="#D97706" />
                   <Text style={styles.liveWarningText}>
                     Phone pattern detected. It will be replaced with [Contact Number Removed] upon saving.
                   </Text>
@@ -318,7 +318,7 @@ export default function CommunityScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     paddingHorizontal: 12,
@@ -326,12 +326,17 @@ const styles = StyleSheet.create({
     paddingBottom: 30,
   },
   aliasBanner: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     padding: 10,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   aliasBannerLeft: {
     flexDirection: 'row',
@@ -339,15 +344,15 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   aliasBannerTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 12,
     fontWeight: '700',
   },
   aliasHighlight: {
-    color: '#F59E0B',
+    color: '#D97706',
   },
   aliasBannerDesc: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 10,
     marginTop: 2,
     lineHeight: 14,
@@ -361,19 +366,19 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   newPostBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 6,
   },
   newPostText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 11,
   },
@@ -385,31 +390,36 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 6,
     borderRadius: 20,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     marginRight: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   catPillActive: {
-    backgroundColor: '#F59E0B25',
-    borderColor: '#F59E0B',
+    backgroundColor: '#FEF3C7',
+    borderColor: '#FDE68A',
   },
   catPillText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 12,
     fontWeight: '600',
   },
   catPillTextActive: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontWeight: '700',
   },
   postCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 14,
     marginBottom: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 1,
   },
   postMetaRow: {
     flexDirection: 'row',
@@ -423,7 +433,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   authorAlias: {
-    color: '#E2E8F0',
+    color: '#1E293B',
     fontSize: 12,
     fontWeight: '700',
   },
@@ -438,13 +448,13 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   postTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 15,
     fontWeight: '700',
     marginBottom: 6,
   },
   postContent: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 13,
     lineHeight: 18,
   },
@@ -452,16 +462,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#78350F20',
+    backgroundColor: '#FFFBEB',
     borderWidth: 1,
-    borderColor: '#78350F60',
+    borderColor: '#FDE68A',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
     marginTop: 8,
   },
   maskedAlertText: {
-    color: '#FBBF24',
+    color: '#B45309',
     fontSize: 10,
     fontWeight: '600',
   },
@@ -471,7 +481,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: '#283548',
+    borderTopColor: '#F1F5F9',
   },
   actionBtn: {
     flexDirection: 'row',
@@ -479,7 +489,7 @@ const styles = StyleSheet.create({
     gap: 5,
   },
   actionBtnText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -487,28 +497,28 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#283548',
+    borderTopColor: '#F1F5F9',
   },
   commentsHeader: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     fontWeight: '700',
     marginBottom: 8,
     textTransform: 'uppercase',
   },
   noCommentsText: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 12,
     fontStyle: 'italic',
     marginBottom: 10,
   },
   commentItem: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
     padding: 10,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#283548',
+    borderColor: '#E2E8F0',
   },
   commentHeader: {
     flexDirection: 'row',
@@ -516,16 +526,16 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   commentAuthor: {
-    color: '#38BDF8',
+    color: '#D97706',
     fontSize: 11,
     fontWeight: '700',
   },
   commentTime: {
-    color: '#64748B',
+    color: '#94A3B8',
     fontSize: 10,
   },
   commentContent: {
-    color: '#E2E8F0',
+    color: '#334155',
     fontSize: 12,
   },
   addCommentRow: {
@@ -535,17 +545,17 @@ const styles = StyleSheet.create({
   },
   commentInput: {
     flex: 1,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
     borderRadius: 8,
-    color: '#F8FAFC',
+    color: '#0F172A',
     paddingHorizontal: 12,
     paddingVertical: 7,
     fontSize: 12,
   },
   commentSendBtn: {
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 14,
     borderRadius: 8,
     alignItems: 'center',
@@ -553,7 +563,7 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(5, 8, 15, 0.85)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 16,
@@ -562,21 +572,26 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
     maxHeight: '86%',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     alignSelf: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.15,
+    shadowRadius: 16,
+    elevation: 8,
   },
   modalTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 17,
     fontWeight: '800',
     textAlign: 'center',
   },
   modalSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 12,
     textAlign: 'center',
     marginTop: 3,
@@ -585,8 +600,8 @@ const styles = StyleSheet.create({
   liveWarningBox: {
     flexDirection: 'row',
     gap: 8,
-    backgroundColor: '#78350F30',
-    borderColor: '#D97706',
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
     borderWidth: 1,
     borderRadius: 8,
     padding: 10,
@@ -594,13 +609,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   liveWarningText: {
-    color: '#FBBF24',
+    color: '#B45309',
     fontSize: 11,
     flex: 1,
     fontWeight: '600',
   },
   fieldLabel: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 12,
     fontWeight: '600',
     marginTop: 8,
@@ -616,29 +631,29 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     alignItems: 'center',
     borderRadius: 6,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   pickerBtnActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B20',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   pickerBtnText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 10,
     fontWeight: '600',
   },
   pickerBtnTextActive: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontWeight: '700',
   },
   textInput: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
     borderRadius: 8,
-    color: '#F8FAFC',
+    color: '#0F172A',
     paddingHorizontal: 12,
     paddingVertical: 8,
     fontSize: 13,
@@ -657,10 +672,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     alignItems: 'center',
     borderRadius: 8,
-    backgroundColor: '#334155',
+    backgroundColor: '#F1F5F9',
   },
   modalCancelText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontWeight: '600',
     fontSize: 13,
   },
@@ -669,10 +684,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     alignItems: 'center',
     borderRadius: 8,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
   },
   modalSubmitText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 13,
   }

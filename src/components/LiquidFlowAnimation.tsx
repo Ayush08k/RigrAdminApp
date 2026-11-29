@@ -15,7 +15,7 @@ interface LiquidFlowProps {
   height?: number;
   label?: string;
   pressureBar?: number;
-  variant?: 'amber' | 'cyan' | 'emerald';
+  variant?: 'amber' | 'cyan' | 'emerald' | 'orange';
 }
 
 export const LiquidFlowAnimation: React.FC<LiquidFlowProps> = ({
@@ -120,32 +120,33 @@ export const LiquidFlowAnimation: React.FC<LiquidFlowProps> = ({
   const getThemeColors = () => {
     switch (variant) {
       case 'cyan':
+      case 'orange':
         return {
-          bg: '#082F49',
-          border: '#0284C7',
-          wave1: '#0284C740',
-          wave2: '#38BDF860',
-          accent: '#38BDF8',
-          text: '#7DD3FC',
+          bg: '#FFF7ED',
+          border: '#FDBA74',
+          wave1: '#FED7AA80',
+          wave2: '#FB923C40',
+          accent: '#EA580C',
+          text: '#9A3412',
         };
       case 'emerald':
         return {
-          bg: '#064E3B',
-          border: '#059669',
-          wave1: '#05966940',
-          wave2: '#34D39960',
-          accent: '#34D399',
-          text: '#6EE7B7',
+          bg: '#ECFDF5',
+          border: '#A7F3D0',
+          wave1: '#A7F3D080',
+          wave2: '#34D39940',
+          accent: '#059669',
+          text: '#065F46',
         };
       case 'amber':
       default:
         return {
-          bg: '#451A03',
-          border: '#D97706',
-          wave1: '#D9770635',
-          wave2: '#F59E0B65',
-          accent: '#F59E0B',
-          text: '#FDE68A',
+          bg: '#FFFBEB',
+          border: '#FDE68A',
+          wave1: '#FDE68A80',
+          wave2: '#F59E0B40',
+          accent: '#D97706',
+          text: '#92400E',
         };
     }
   };
@@ -260,7 +261,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 14,
-    backgroundColor: 'rgba(15, 23, 42, 0.45)', // subtle contrast scrim
+    backgroundColor: 'rgba(255, 255, 255, 0.45)', // subtle contrast scrim
   },
   flowLeft: {
     flexDirection: 'row',
@@ -271,8 +272,9 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: 'rgba(15, 23, 42, 0.8)',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
+    borderColor: '#E2E8F0',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -282,7 +284,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   statusSubtext: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 9,
     marginTop: 1,
   },
@@ -290,8 +292,9 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   pressureBadge: {
-    backgroundColor: 'rgba(15, 23, 42, 0.8)',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
+    borderColor: '#E2E8F0',
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: 6,
@@ -302,7 +305,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   pressureSub: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 8,
     marginTop: 2,
     textTransform: 'uppercase',

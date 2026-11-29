@@ -35,14 +35,14 @@ export const CustomConfirmModal: React.FC<ConfirmModalProps> = ({
   const getIconConfig = () => {
     switch (type) {
       case 'danger':
-        return { name: 'alert-circle', color: '#EF4444', bg: '#EF444420', btnBg: '#EF4444' };
+        return { name: 'alert-circle', color: '#DC2626', bg: '#FEE2E2', btnBg: '#DC2626' };
       case 'success':
-        return { name: 'checkmark-circle', color: '#34D399', bg: '#064E3B40', btnBg: '#059669' };
+        return { name: 'checkmark-circle', color: '#059669', bg: '#D1FAE5', btnBg: '#059669' };
       case 'info':
-        return { name: 'information-circle', color: '#38BDF8', bg: '#0369A130', btnBg: '#0284C7' };
+        return { name: 'information-circle', color: '#D97706', bg: '#FEF3C7', btnBg: '#D97706' };
       case 'warning':
       default:
-        return { name: 'warning', color: '#F59E0B', bg: '#78350F30', btnBg: '#F59E0B' };
+        return { name: 'warning', color: '#EA580C', bg: '#FFEDD5', btnBg: '#EA580C' };
     }
   };
 
@@ -52,7 +52,7 @@ export const CustomConfirmModal: React.FC<ConfirmModalProps> = ({
     <Modal visible={visible} transparent animationType="fade">
       <View style={styles.overlay}>
         <View style={styles.dialog}>
-          {/* Top Decorative Glow Icon */}
+          {/* Top Decorative Icon */}
           <View style={[styles.iconBadge, { backgroundColor: config.bg, borderColor: config.color }]}>
             <Ionicons name={config.name as any} size={26} color={config.color} />
           </View>
@@ -82,10 +82,7 @@ export const CustomConfirmModal: React.FC<ConfirmModalProps> = ({
               onPress={onConfirm}
               activeOpacity={0.8}
             >
-              <Text style={[
-                styles.confirmText,
-                (type === 'warning' || type === 'info') && { color: '#0F172A' }
-              ]}>
+              <Text style={styles.confirmText}>
                 {confirmText}
               </Text>
             </TouchableOpacity>
@@ -99,7 +96,7 @@ export const CustomConfirmModal: React.FC<ConfirmModalProps> = ({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(5, 8, 15, 0.82)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
@@ -107,17 +104,17 @@ const styles = StyleSheet.create({
   dialog: {
     width: '100%',
     maxWidth: 360,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 20,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.5,
-    shadowRadius: 20,
-    elevation: 10,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.15,
+    shadowRadius: 16,
+    elevation: 8,
   },
   iconBadge: {
     width: 52,
@@ -129,7 +126,7 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   title: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 16,
     fontWeight: '800',
     textAlign: 'center',
@@ -137,7 +134,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   message: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 12,
     lineHeight: 18,
     textAlign: 'center',
@@ -150,8 +147,8 @@ const styles = StyleSheet.create({
   },
   cancelButton: {
     flex: 1,
-    backgroundColor: '#0F172A',
-    borderColor: '#334155',
+    backgroundColor: '#F1F5F9',
+    borderColor: '#CBD5E1',
     borderWidth: 1,
     paddingVertical: 10,
     borderRadius: 8,
@@ -159,7 +156,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   cancelText: {
-    color: '#94A3B8',
+    color: '#475569',
     fontSize: 12,
     fontWeight: '700',
   },

@@ -88,7 +88,7 @@ export default function AdminScreen() {
           <Text style={styles.subtitle}>Back-Office KYC, Moderation & Dispatch Management</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
-          <Ionicons name="close-circle" size={24} color="#94A3B8" />
+          <Ionicons name="close-circle" size={24} color="#64748B" />
         </TouchableOpacity>
       </View>
 
@@ -107,7 +107,7 @@ export default function AdminScreen() {
             <Ionicons 
               name={tb.icon as any} 
               size={14} 
-              color={activeTab === tb.id ? '#F59E0B' : '#64748B'} 
+              color={activeTab === tb.id ? '#D97706' : '#64748B'} 
             />
             <Text style={[styles.navBtnText, activeTab === tb.id && styles.navBtnTextActive]}>
               {tb.label}
@@ -133,7 +133,7 @@ export default function AdminScreen() {
                 ]}>
                   <Text style={[
                     styles.statusBadgeText,
-                    { color: user.kycStatus === 'verified' ? '#34D399' : '#FBBF24' }
+                    { color: user.kycStatus === 'verified' ? '#059669' : '#D97706' }
                   ]}>
                     {user.kycStatus.toUpperCase()}
                   </Text>
@@ -151,7 +151,7 @@ export default function AdminScreen() {
                 </View>
                 <View style={styles.docCol}>
                   <Text style={styles.docLabel}>PUBLIC ALIAS</Text>
-                  <Text style={[styles.docVal, { color: '#F59E0B' }]}>{user.aliasName}</Text>
+                  <Text style={[styles.docVal, { color: '#D97706' }]}>{user.aliasName}</Text>
                 </View>
               </View>
 
@@ -160,7 +160,7 @@ export default function AdminScreen() {
                   style={[styles.actionBtn, styles.approveBtn]}
                   onPress={handleApproveKYC}
                 >
-                  <Ionicons name="checkmark" size={16} color="#0F172A" />
+                  <Ionicons name="checkmark" size={16} color="#FFFFFF" />
                   <Text style={styles.actionBtnText}>Approve Business KYC</Text>
                 </TouchableOpacity>
 
@@ -168,8 +168,8 @@ export default function AdminScreen() {
                   style={[styles.actionBtn, styles.rejectBtn]}
                   onPress={handleRejectKYC}
                 >
-                  <Ionicons name="close" size={16} color="#CBD5E1" />
-                  <Text style={[styles.actionBtnText, { color: '#CBD5E1' }]}>Reject with Reason</Text>
+                  <Ionicons name="close" size={16} color="#475569" />
+                  <Text style={[styles.actionBtnText, { color: '#475569' }]}>Reject with Reason</Text>
                 </TouchableOpacity>
               </View>
             </View>
@@ -243,7 +243,7 @@ export default function AdminScreen() {
 
               {req.assignedContact ? (
                 <View style={styles.assignedBox}>
-                  <Ionicons name="checkmark-circle" size={14} color="#34D399" />
+                  <Ionicons name="checkmark-circle" size={14} color="#059669" />
                   <Text style={styles.assignedText}>Assigned: {req.assignedContact.name} ({req.assignedContact.phone})</Text>
                 </View>
               ) : (
@@ -251,7 +251,7 @@ export default function AdminScreen() {
                   style={styles.dispatchBtn}
                   onPress={() => handleAssignTech(req.id)}
                 >
-                  <Ionicons name="person-add" size={14} color="#0F172A" />
+                  <Ionicons name="person-add" size={14} color="#FFFFFF" />
                   <Text style={styles.dispatchBtnText}>Assign Partner Technician</Text>
                 </TouchableOpacity>
               )}
@@ -277,7 +277,7 @@ export default function AdminScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     padding: 16,
@@ -292,11 +292,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   subtitle: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 2,
   },
   closeBtn: {
@@ -314,40 +314,45 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 4,
     paddingVertical: 8,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   navBtnActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B20',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   navBtnText: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#94A3B8',
+    color: '#64748B',
   },
   navBtnTextActive: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontWeight: '700',
   },
   tabContent: {
     gap: 12,
   },
   tabHeading: {
-    color: '#CBD5E1',
+    color: '#1E293B',
     fontSize: 13,
     fontWeight: '700',
     marginBottom: 4,
   },
   card: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 14,
     marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   cardHeader: {
     flexDirection: 'row',
@@ -356,12 +361,12 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   cardTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 14,
     fontWeight: '700',
   },
   cardSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 1,
   },
@@ -372,12 +377,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   statusVerified: {
-    backgroundColor: '#064E3B40',
-    borderColor: '#059669',
+    backgroundColor: '#ECFDF5',
+    borderColor: '#10B981',
   },
   statusPending: {
-    backgroundColor: '#78350F40',
-    borderColor: '#D97706',
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
   },
   statusBadgeText: {
     fontSize: 10,
@@ -385,8 +390,10 @@ const styles = StyleSheet.create({
   },
   docRow: {
     flexDirection: 'row',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     padding: 10,
     marginBottom: 12,
   },
@@ -399,7 +406,7 @@ const styles = StyleSheet.create({
   },
   docVal: {
     fontSize: 11,
-    color: '#CBD5E1',
+    color: '#0F172A',
     fontWeight: '700',
     marginTop: 1,
   },
@@ -417,13 +424,15 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   approveBtn: {
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#059669',
   },
   rejectBtn: {
-    backgroundColor: '#334155',
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
   },
   actionBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 11,
   },
@@ -432,10 +441,10 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   flagBadge: {
-    backgroundColor: '#EF444420',
-    borderColor: '#EF4444',
+    backgroundColor: '#FEF2F2',
+    borderColor: '#FCA5A5',
     borderWidth: 1,
-    color: '#F87171',
+    color: '#DC2626',
     fontSize: 9,
     fontWeight: '800',
     paddingHorizontal: 6,
@@ -443,13 +452,15 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   metaText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 2,
   },
   diffBox: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     padding: 8,
     marginVertical: 8,
   },
@@ -459,12 +470,12 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   diffRaw: {
-    color: '#F87171',
+    color: '#DC2626',
     fontSize: 11,
     marginTop: 2,
   },
   diffSanitized: {
-    color: '#34D399',
+    color: '#059669',
     fontSize: 11,
     marginTop: 2,
   },
@@ -476,25 +487,25 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   deletePostText: {
-    color: '#EF4444',
+    color: '#DC2626',
     fontSize: 11,
     fontWeight: '600',
   },
   reqStatus: {
-    backgroundColor: '#0369A130',
-    borderColor: '#0284C7',
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
     borderWidth: 1,
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: 6,
   },
   reqStatusText: {
-    color: '#38BDF8',
+    color: '#B45309',
     fontSize: 10,
     fontWeight: '800',
   },
   descText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 12,
     marginTop: 6,
   },
@@ -503,13 +514,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingVertical: 8,
     borderRadius: 8,
     marginTop: 10,
   },
   dispatchBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 11,
   },
@@ -517,13 +528,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#064E3B20',
+    backgroundColor: '#ECFDF5',
+    borderWidth: 1,
+    borderColor: '#10B981',
     padding: 8,
     borderRadius: 6,
     marginTop: 10,
   },
   assignedText: {
-    color: '#34D399',
+    color: '#059669',
     fontSize: 11,
     fontWeight: '600',
   }

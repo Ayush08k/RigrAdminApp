@@ -124,7 +124,7 @@ export default function ParkingScreen() {
           onPress={() => setCheckInModalVisible(true)}
           activeOpacity={0.8}
         >
-          <Ionicons name="cube" size={16} color="#0F172A" />
+          <Ionicons name="cube" size={16} color="#FFFFFF" />
           <Text style={styles.parkBtnText}>{t('parking.checkInNew')}</Text>
         </TouchableOpacity>
       </View>
@@ -150,18 +150,18 @@ export default function ParkingScreen() {
             </View>
 
             <View style={styles.infoRow}>
-              <Ionicons name="location" size={14} color="#94A3B8" />
+              <Ionicons name="location" size={14} color="#64748B" />
               <Text style={styles.infoText}>{record.yardName}</Text>
             </View>
 
             <View style={styles.infoRow}>
-              <Ionicons name="call" size={14} color="#94A3B8" />
+              <Ionicons name="call" size={14} color="#64748B" />
               <Text style={styles.infoText}>{record.securityContact}</Text>
             </View>
 
             <View style={styles.infoRow}>
-              <Ionicons name="cash" size={14} color="#F59E0B" />
-              <Text style={[styles.infoText, { color: '#F59E0B', fontWeight: '700' }]}>
+              <Ionicons name="cash" size={14} color="#D97706" />
+              <Text style={[styles.infoText, { color: '#D97706', fontWeight: '700' }]}>
                 ₹{record.dailyCharge}/day holding fee
               </Text>
             </View>
@@ -170,7 +170,7 @@ export default function ParkingScreen() {
               style={styles.checkoutBtn}
               onPress={() => handleRequestGatePass(record.id, record.equipmentTitle)}
             >
-              <Ionicons name="exit-outline" size={16} color="#CBD5E1" />
+              <Ionicons name="exit-outline" size={16} color="#475569" />
               <Text style={styles.checkoutText}>{t('parking.checkout')}</Text>
             </TouchableOpacity>
           </View>
@@ -222,7 +222,7 @@ export default function ParkingScreen() {
                     <Ionicons 
                       name={selectedEqId === eq.id ? "radio-button-on" : "radio-button-off"} 
                       size={16} 
-                      color={selectedEqId === eq.id ? "#F59E0B" : "#64748B"} 
+                      color={selectedEqId === eq.id ? "#D97706" : "#64748B"} 
                     />
                     <Text style={[styles.eqChoiceText, selectedEqId === eq.id && styles.eqChoiceTextActive]}>
                       {eq.title} ({eq.registrationNumber})
@@ -242,10 +242,10 @@ export default function ParkingScreen() {
                   <Ionicons 
                     name={selectedYard.id === y.id ? "checkmark-circle" : "ellipse-outline"} 
                     size={16} 
-                    color={selectedYard.id === y.id ? "#38BDF8" : "#64748B"} 
+                    color={selectedYard.id === y.id ? "#D97706" : "#64748B"} 
                   />
                   <View style={{ flex: 1 }}>
-                    <Text style={[styles.yardChoiceName, selectedYard.id === y.id && { color: '#F8FAFC' }]}>
+                    <Text style={[styles.yardChoiceName, selectedYard.id === y.id && { color: '#0F172A', fontWeight: '700' }]}>
                       {y.name}
                     </Text>
                     <Text style={styles.yardChoiceCity}>{y.city} • ₹{y.ratePerDay}/day</Text>
@@ -289,7 +289,7 @@ export default function ParkingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     paddingHorizontal: 12,
@@ -305,53 +305,58 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 16,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   sectionSubtitle: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 1,
   },
   parkBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 10,
     paddingVertical: 7,
     borderRadius: 8,
   },
   parkBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 11,
   },
   subHeading: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#CBD5E1',
+    color: '#1E293B',
     marginBottom: 10,
   },
   emptyCard: {
     padding: 30,
     alignItems: 'center',
-    backgroundColor: '#1E293B40',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   emptyText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 13,
     marginTop: 8,
   },
   parkCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 14,
     marginBottom: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1,
   },
   parkHeader: {
     flexDirection: 'row',
@@ -360,26 +365,26 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   parkTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 15,
     fontWeight: '700',
   },
   slotBadge: {
-    color: '#38BDF8',
+    color: '#D97706',
     fontSize: 12,
     fontWeight: '800',
     marginTop: 2,
   },
   activePill: {
-    backgroundColor: '#064E3B40',
-    borderColor: '#059669',
+    backgroundColor: '#ECFDF5',
+    borderColor: '#10B981',
     borderWidth: 1,
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 6,
   },
   activePillText: {
-    color: '#34D399',
+    color: '#059669',
     fontSize: 9,
     fontWeight: '800',
   },
@@ -390,7 +395,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   infoText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 12,
     flex: 1,
   },
@@ -399,25 +404,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    backgroundColor: '#0F172A',
-    borderColor: '#334155',
+    backgroundColor: '#F1F5F9',
+    borderColor: '#E2E8F0',
     borderWidth: 1,
     paddingVertical: 8,
     borderRadius: 8,
     marginTop: 10,
   },
   checkoutText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 12,
     fontWeight: '600',
   },
   yardCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#283548',
+    borderColor: '#E2E8F0',
     padding: 12,
     marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   yardHeader: {
     flexDirection: 'row',
@@ -425,18 +435,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   yardName: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '700',
     flex: 1,
   },
   yardRate: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 12,
     fontWeight: '800',
   },
   yardCity: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 2,
     marginBottom: 8,
@@ -444,7 +454,7 @@ const styles = StyleSheet.create({
   yardMetaRow: {
     flexDirection: 'row',
     borderTopWidth: 1,
-    borderTopColor: '#283548',
+    borderTopColor: '#F1F5F9',
     paddingTop: 8,
   },
   metaCol: {
@@ -456,13 +466,14 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
   },
   metaVal: {
-    color: '#CBD5E1',
+    color: '#1E293B',
     fontSize: 11,
+    fontWeight: '500',
     marginTop: 1,
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(5, 8, 15, 0.85)',
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 16,
@@ -471,34 +482,39 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
     maxHeight: '86%',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     alignSelf: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    elevation: 6,
   },
   modalTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 17,
     fontWeight: '800',
     textAlign: 'center',
   },
   modalSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 12,
     textAlign: 'center',
     marginTop: 3,
     marginBottom: 14,
   },
   fieldLabel: {
-    color: '#CBD5E1',
+    color: '#1E293B',
     fontSize: 12,
     fontWeight: '600',
     marginBottom: 6,
   },
   noEqWarning: {
-    color: '#FBBF24',
+    color: '#D97706',
     fontSize: 12,
     fontStyle: 'italic',
   },
@@ -507,22 +523,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     padding: 10,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     marginBottom: 6,
   },
   eqChoiceActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B15',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   eqChoiceText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 12,
   },
   eqChoiceTextActive: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontWeight: '700',
   },
   yardChoice: {
@@ -530,18 +546,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     padding: 10,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     marginBottom: 6,
   },
   yardChoiceActive: {
-    borderColor: '#38BDF8',
-    backgroundColor: '#38BDF815',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   yardChoiceName: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -559,10 +575,12 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     alignItems: 'center',
     borderRadius: 8,
-    backgroundColor: '#334155',
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
   },
   modalCancelText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontWeight: '600',
     fontSize: 13,
   },
@@ -571,10 +589,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     alignItems: 'center',
     borderRadius: 8,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
   },
   modalSubmitText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 13,
   }

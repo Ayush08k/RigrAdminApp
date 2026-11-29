@@ -67,8 +67,8 @@ export default function TeaserScreen() {
         <Text style={styles.sectionHeading}>Core Fleet & Business Capabilities:</Text>
 
         <View style={styles.pillarItem}>
-          <View style={[styles.iconCircle, { backgroundColor: '#F59E0B20' }]}>
-            <Ionicons name="construct" size={20} color="#F59E0B" />
+          <View style={[styles.iconCircle, { backgroundColor: '#FEF3C7' }]}>
+            <Ionicons name="construct" size={20} color="#D97706" />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.pillarTitle}>1. Equipment Listing & Status</Text>
@@ -77,8 +77,8 @@ export default function TeaserScreen() {
         </View>
 
         <View style={styles.pillarItem}>
-          <View style={[styles.iconCircle, { backgroundColor: '#38BDF820' }]}>
-            <Ionicons name="shield-checkmark" size={20} color="#38BDF8" />
+          <View style={[styles.iconCircle, { backgroundColor: '#ECFDF5' }]}>
+            <Ionicons name="shield-checkmark" size={20} color="#059669" />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.pillarTitle}>2. Protected Community & Aliasing</Text>
@@ -87,8 +87,8 @@ export default function TeaserScreen() {
         </View>
 
         <View style={styles.pillarItem}>
-          <View style={[styles.iconCircle, { backgroundColor: '#34D39920' }]}>
-            <Ionicons name="receipt" size={20} color="#34D399" />
+          <View style={[styles.iconCircle, { backgroundColor: '#FFEDD5' }]}>
+            <Ionicons name="receipt" size={20} color="#EA580C" />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.pillarTitle}>3. Rental Orders Pipeline</Text>
@@ -97,8 +97,8 @@ export default function TeaserScreen() {
         </View>
 
         <View style={styles.pillarItem}>
-          <View style={[styles.iconCircle, { backgroundColor: '#A855F720' }]}>
-            <Ionicons name="cube" size={20} color="#A855F7" />
+          <View style={[styles.iconCircle, { backgroundColor: '#F3E8FF' }]}>
+            <Ionicons name="cube" size={20} color="#7C3AED" />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.pillarTitle}>4. Equipment Staging & Parking</Text>
@@ -130,7 +130,7 @@ export default function TeaserScreen() {
           onPress={handleStartLogin}
           activeOpacity={0.8}
         >
-          <Ionicons name="log-in" size={18} color="#0F172A" />
+          <Ionicons name="log-in" size={18} color="#FFFFFF" />
           <Text style={styles.primaryBtnText}>{t('teaser.loginCta')}</Text>
         </TouchableOpacity>
 
@@ -140,7 +140,7 @@ export default function TeaserScreen() {
           activeOpacity={0.8}
         >
           <Text style={styles.guestBtnText}>{t('teaser.browseGuest')}</Text>
-          <Ionicons name="arrow-forward" size={16} color="#CBD5E1" />
+          <Ionicons name="arrow-forward" size={16} color="#475569" />
         </TouchableOpacity>
       </View>
     </ScrollView>
@@ -150,7 +150,7 @@ export default function TeaserScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     padding: 20,
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     marginVertical: 16,
   },
   logoPill: {
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 12,
     paddingVertical: 5,
     borderRadius: 8,
@@ -170,19 +170,19 @@ const styles = StyleSheet.create({
   logoText: {
     fontSize: 16,
     fontWeight: '900',
-    color: '#0F172A',
+    color: '#FFFFFF',
     letterSpacing: 2,
   },
   heroTitle: {
     fontSize: 22,
     fontWeight: '900',
-    color: '#F8FAFC',
+    color: '#0F172A',
     textAlign: 'center',
     lineHeight: 28,
   },
   heroSubtitle: {
     fontSize: 13,
-    color: '#94A3B8',
+    color: '#64748B',
     textAlign: 'center',
     marginTop: 8,
     lineHeight: 18,
@@ -194,17 +194,22 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     padding: 10,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   statVal: {
     fontSize: 12,
     fontWeight: '800',
-    color: '#F59E0B',
+    color: '#D97706',
     textAlign: 'center',
   },
   statLabel: {
@@ -219,18 +224,23 @@ const styles = StyleSheet.create({
   sectionHeading: {
     fontSize: 15,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#1E293B',
     marginBottom: 12,
   },
   pillarItem: {
     flexDirection: 'row',
     gap: 12,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     padding: 12,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#283548',
+    borderColor: '#E2E8F0',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   iconCircle: {
     width: 36,
@@ -242,11 +252,11 @@ const styles = StyleSheet.create({
   pillarTitle: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   pillarDesc: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 2,
     lineHeight: 15,
   },
@@ -256,12 +266,17 @@ const styles = StyleSheet.create({
   },
   previewCard: {
     width: 140,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     padding: 8,
     marginRight: 10,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   previewImage: {
     width: '100%',
@@ -270,12 +285,12 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   previewTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 11,
     fontWeight: '700',
   },
   previewRate: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 11,
     fontWeight: '800',
     marginTop: 2,
@@ -293,12 +308,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingVertical: 14,
     borderRadius: 10,
   },
   primaryBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '800',
     fontSize: 14,
   },
@@ -309,12 +324,12 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 12,
     borderRadius: 10,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
   },
   guestBtnText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontWeight: '700',
     fontSize: 13,
   }

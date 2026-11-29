@@ -14,13 +14,13 @@ export default function TabLayout() {
         header: () => <TopHeader />,
         animation: 'shift',
         sceneStyle: {
-          backgroundColor: '#0B0F19',
+          backgroundColor: '#F8FAFC',
         },
-        tabBarActiveTintColor: '#F59E0B',
+        tabBarActiveTintColor: '#D97706',
         tabBarInactiveTintColor: '#64748B',
         tabBarStyle: {
-          backgroundColor: '#0F172A',
-          borderTopColor: '#1E293B',
+          backgroundColor: '#FFFFFF',
+          borderTopColor: '#E2E8F0',
           height: 60,
           paddingBottom: 8,
           paddingTop: 6,

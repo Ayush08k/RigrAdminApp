@@ -39,7 +39,7 @@ export const TopHeader: React.FC = () => {
           onPress={toggleLang}
           activeOpacity={0.7}
         >
-          <Ionicons name="globe-outline" size={13} color="#0284C7" />
+          <Ionicons name="globe-outline" size={13} color="#D97706" />
           <Text style={styles.langText}>
             {language === 'en' ? 'हिन्दी' : 'EN'}
           </Text>
@@ -56,9 +56,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 14,
     paddingBottom: 8,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
-    borderBottomColor: '#1E293B',
+    borderBottomColor: '#E2E8F0',
   },
   leftRow: {
     flexDirection: 'row',
@@ -66,13 +66,13 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   logoBadge: {
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: 5,
   },
   logoText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '900',
     fontSize: 12,
     letterSpacing: 0.5,
@@ -81,13 +81,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   appName: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontWeight: '700',
     fontSize: 13,
     lineHeight: 16,
   },
   aliasSubtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 10,
     lineHeight: 12,
   },
@@ -99,15 +99,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#0369A120',
-    borderColor: '#0284C7',
+    backgroundColor: '#FEF3C7',
+    borderColor: '#FDE68A',
     borderWidth: 1,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
   },
   langText: {
-    color: '#38BDF8',
+    color: '#B45309',
     fontSize: 11,
     fontWeight: '700',
   }

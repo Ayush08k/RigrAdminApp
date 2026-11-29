@@ -26,7 +26,7 @@ export default function ServiceCentresScreen() {
           <Text style={styles.subtitle}>Verified workshops, equipment locations on map & regulatory alerts</Text>
         </View>
         <TouchableOpacity style={styles.closeBtn} onPress={() => router.back()}>
-          <Ionicons name="close-circle" size={24} color="#94A3B8" />
+          <Ionicons name="close-circle" size={24} color="#64748B" />
         </TouchableOpacity>
       </View>
 
@@ -45,7 +45,7 @@ export default function ServiceCentresScreen() {
             <Ionicons 
               name={tb.icon as any} 
               size={13} 
-              color={activeTab === tb.id ? '#F59E0B' : '#64748B'} 
+              color={activeTab === tb.id ? '#D97706' : '#64748B'} 
             />
             <Text style={[styles.tabBtnText, activeTab === tb.id && styles.tabBtnTextActive]}>
               {tb.label}
@@ -66,7 +66,7 @@ export default function ServiceCentresScreen() {
                   <Text style={styles.centreAddress}>{sc.address}</Text>
                 </View>
                 <View style={styles.ratingBadge}>
-                  <Ionicons name="star" size={11} color="#F59E0B" />
+                  <Ionicons name="star" size={11} color="#D97706" />
                   <Text style={styles.ratingText}>{sc.rating}</Text>
                 </View>
               </View>
@@ -86,7 +86,7 @@ export default function ServiceCentresScreen() {
                   style={styles.callBtn}
                   onPress={() => showAppAlert('Service Desk', `Connecting to ${sc.name} at ${sc.phone}`, 'info')}
                 >
-                  <Ionicons name="call" size={13} color="#0F172A" />
+                  <Ionicons name="call" size={13} color="#FFFFFF" />
                   <Text style={styles.callBtnText}>Call Service Bay</Text>
                 </TouchableOpacity>
               </View>
@@ -107,24 +107,24 @@ export default function ServiceCentresScreen() {
 
               {/* Pinned Machines */}
               <View style={[styles.mapPin, { top: 40, left: 60 }]}>
-                <Ionicons name="construct" size={14} color="#0F172A" />
+                <Ionicons name="construct" size={14} color="#FFFFFF" />
                 <Text style={styles.pinLabel}>EX200 (Pune)</Text>
               </View>
 
               <View style={[styles.mapPin, { top: 110, left: 160 }]}>
-                <Ionicons name="construct" size={14} color="#0F172A" />
+                <Ionicons name="construct" size={14} color="#FFFFFF" />
                 <Text style={styles.pinLabel}>Crane 80T (Panvel)</Text>
               </View>
 
               {/* Pinned Service Center */}
               <View style={[styles.mapPinService, { top: 60, left: 180 }]}>
-                <Ionicons name="build" size={14} color="#0F172A" />
+                <Ionicons name="build" size={14} color="#FFFFFF" />
                 <Text style={styles.pinServiceLabel}>Chakan Service Bay</Text>
               </View>
 
               {/* Pinned Parking Hub */}
               <View style={[styles.mapPinYard, { top: 130, left: 80 }]}>
-                <Ionicons name="cube" size={14} color="#0F172A" />
+                <Ionicons name="cube" size={14} color="#FFFFFF" />
                 <Text style={styles.pinYardLabel}>Manesar Depot</Text>
               </View>
             </View>
@@ -133,15 +133,15 @@ export default function ServiceCentresScreen() {
           {/* Map Legend */}
           <View style={styles.legendRow}>
             <View style={styles.legendItem}>
-              <View style={[styles.legendDot, { backgroundColor: '#34D399' }]} />
+              <View style={[styles.legendDot, { backgroundColor: '#059669' }]} />
               <Text style={styles.legendText}>Active Fleet ({equipmentList.length})</Text>
             </View>
             <View style={styles.legendItem}>
-              <View style={[styles.legendDot, { backgroundColor: '#F59E0B' }]} />
+              <View style={[styles.legendDot, { backgroundColor: '#D97706' }]} />
               <Text style={styles.legendText}>Service Bay ({serviceCentres.length})</Text>
             </View>
             <View style={styles.legendItem}>
-              <View style={[styles.legendDot, { backgroundColor: '#38BDF8' }]} />
+              <View style={[styles.legendDot, { backgroundColor: '#475569' }]} />
               <Text style={styles.legendText}>Staging Yards</Text>
             </View>
           </View>
@@ -190,7 +190,7 @@ export default function ServiceCentresScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     padding: 14,
@@ -205,11 +205,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#F8FAFC',
+    color: '#0F172A',
   },
   subtitle: {
     fontSize: 11,
-    color: '#94A3B8',
+    color: '#64748B',
     marginTop: 1,
   },
   closeBtn: {
@@ -228,21 +228,21 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingVertical: 7,
     borderRadius: 8,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   tabBtnActive: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#F59E0B20',
+    borderColor: '#D97706',
+    backgroundColor: '#FEF3C7',
   },
   tabBtnText: {
     fontSize: 10,
     fontWeight: '600',
-    color: '#94A3B8',
+    color: '#64748B',
   },
   tabBtnTextActive: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontWeight: '700',
   },
   sectionCol: {
@@ -251,16 +251,21 @@ const styles = StyleSheet.create({
   sectionHeading: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#CBD5E1',
+    color: '#1E293B',
     marginBottom: 4,
   },
   centreCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 12,
     marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   centreHeader: {
     flexDirection: 'row',
@@ -268,12 +273,12 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   centreName: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 14,
     fontWeight: '700',
   },
   centreAddress: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
     marginTop: 2,
   },
@@ -281,15 +286,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    backgroundColor: '#0F172A',
-    borderColor: '#334155',
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
     borderWidth: 1,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
   },
   ratingText: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontSize: 11,
     fontWeight: '800',
   },
@@ -300,28 +305,28 @@ const styles = StyleSheet.create({
     marginVertical: 8,
   },
   tagPill: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#FEF3C7',
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: '#283548',
+    borderColor: '#FDE68A',
   },
   tagText: {
-    color: '#38BDF8',
+    color: '#B45309',
     fontSize: 10,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   centreActionRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: '#283548',
+    borderTopColor: '#F1F5F9',
     paddingTop: 8,
   },
   distanceText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 11,
     fontWeight: '600',
   },
@@ -329,28 +334,33 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 6,
   },
   callBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 11,
   },
   mapSurface: {
     height: 200,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     overflow: 'hidden',
     position: 'relative',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   mapGridOverlay: {
     flex: 1,
-    backgroundColor: '#0F172A80',
+    backgroundColor: '#F8FAFC',
     padding: 10,
   },
   mapTitle: {
@@ -364,13 +374,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#34D399',
+    backgroundColor: '#059669',
     paddingHorizontal: 6,
     paddingVertical: 3,
     borderRadius: 12,
   },
   pinLabel: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontSize: 9,
     fontWeight: '800',
   },
@@ -379,13 +389,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 6,
     paddingVertical: 3,
     borderRadius: 12,
   },
   pinServiceLabel: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontSize: 9,
     fontWeight: '800',
   },
@@ -394,24 +404,24 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#38BDF8',
+    backgroundColor: '#475569',
     paddingHorizontal: 6,
     paddingVertical: 3,
     borderRadius: 12,
   },
   pinYardLabel: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontSize: 9,
     fontWeight: '800',
   },
   legendRow: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 8,
     padding: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
   },
   legendItem: {
     flexDirection: 'row',
@@ -424,17 +434,22 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   legendText: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 10,
     fontWeight: '600',
   },
   alertCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     padding: 12,
     marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 2,
+    elevation: 1,
   },
   alertHeader: {
     flexDirection: 'row',
@@ -449,7 +464,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   alertTitle: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '700',
     flex: 1,
@@ -461,25 +476,25 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   sevHigh: {
-    backgroundColor: '#EF444420',
-    borderColor: '#EF4444',
+    backgroundColor: '#FEF2F2',
+    borderColor: '#FCA5A5',
   },
   sevMed: {
-    backgroundColor: '#F59E0B20',
-    borderColor: '#F59E0B',
+    backgroundColor: '#FFFBEB',
+    borderColor: '#FDE68A',
   },
   severityText: {
     fontSize: 9,
     fontWeight: '800',
   },
   alertRegion: {
-    color: '#38BDF8',
+    color: '#D97706',
     fontSize: 11,
-    fontWeight: '600',
+    fontWeight: '700',
     marginBottom: 4,
   },
   alertMessage: {
-    color: '#CBD5E1',
+    color: '#475569',
     fontSize: 12,
     lineHeight: 16,
     marginBottom: 6,

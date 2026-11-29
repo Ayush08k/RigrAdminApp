@@ -13,7 +13,6 @@ import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useAppStore } from '@/src/store';
-import { LiquidFlowAnimation } from '@/src/components/LiquidFlowAnimation';
 import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
 
 export default function LoginScreen() {
@@ -336,7 +335,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#0B0F19' }}>
+    <View style={{ flex: 1, backgroundColor: '#F8FAFC' }}>
       <KeyboardAvoidingView 
         style={styles.keyboardContainer}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -346,32 +345,36 @@ export default function LoginScreen() {
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
         >
-          {/* Top Header with Brand & Language Toggle */}
+          {/* Top Header with Language Toggle */}
           <View style={styles.topNavRow}>
-            <View style={styles.brandBadge}>
-              <Text style={styles.brandText}>RIGR</Text>
-              <View style={styles.proTag}>
-                <Text style={styles.proTagText}>OWNER</Text>
-              </View>
-            </View>
-
+            <View style={{ flex: 1 }} />
             <TouchableOpacity 
               style={styles.langBtn} 
               onPress={toggleLanguage}
               activeOpacity={0.7}
             >
-              <Ionicons name="language" size={13} color="#F59E0B" />
+              <Ionicons name="language" size={13} color="#D97706" />
               <Text style={styles.langText}>{language === 'en' ? 'हिंदी' : 'EN'}</Text>
             </TouchableOpacity>
           </View>
 
-          {/* Dynamic Hydraulic Pressure Telemetry */}
-          <LiquidFlowAnimation 
-            height={52} 
-            variant="amber" 
-            label="Secure Heavy Machinery Gateway" 
-            pressureBar={215} 
-          />
+          {/* Centered Company Logo */}
+          <View style={styles.companyLogoCenter}>
+            <View style={styles.logoBadgeContainer}>
+              <View style={styles.logoIconCircle}>
+                <Ionicons name="construct" size={28} color="#D97706" />
+              </View>
+              <View style={styles.logoBrandRow}>
+                <Text style={styles.logoBrandName}>RIGR</Text>
+                <View style={styles.proTag}>
+                  <Text style={styles.proTagText}>OWNER</Text>
+                </View>
+              </View>
+            </View>
+            <Text style={styles.logoTagline}>
+              {language === 'hi' ? 'भारी मशीनरी एवं उपकरण मालिक नेटवर्क' : 'Heavy Equipment & Fleet Owner Network'}
+            </Text>
+          </View>
 
           {/* Segmented Auth Mode Switcher */}
           <View style={styles.tabSwitcher}>
@@ -383,7 +386,7 @@ export default function LoginScreen() {
               <Ionicons 
                 name="log-in-outline" 
                 size={16} 
-                color={authMode === 'login' ? '#F59E0B' : '#94A3B8'} 
+                color={authMode === 'login' ? '#D97706' : '#64748B'} 
               />
               <Text style={[styles.modeTabText, authMode === 'login' && styles.modeTabTextActive]}>
                 {language === 'hi' ? 'मालिक लॉगिन' : 'Owner Sign In'}
@@ -398,7 +401,7 @@ export default function LoginScreen() {
               <Ionicons 
                 name="business-outline" 
                 size={16} 
-                color={authMode === 'register' ? '#F59E0B' : '#94A3B8'} 
+                color={authMode === 'register' ? '#D97706' : '#64748B'} 
               />
               <Text style={[styles.modeTabText, authMode === 'register' && styles.modeTabTextActive]}>
                 {language === 'hi' ? 'कंपनी रजिस्टर' : 'Register Company'}
@@ -426,11 +429,11 @@ export default function LoginScreen() {
               {/* Email Input */}
               <Text style={styles.fieldLabel}>{t('auth.emailLabel')}</Text>
               <View style={styles.inputContainer}>
-                <Ionicons name="mail-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+                <Ionicons name="mail-outline" size={18} color="#64748B" style={styles.inputIcon} />
                 <TextInput
                   style={styles.textInput}
                   placeholder={t('auth.emailPlaceholder')}
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   keyboardType="email-address"
                   autoCapitalize="none"
                   value={email}
@@ -449,11 +452,11 @@ export default function LoginScreen() {
                 </TouchableOpacity>
               </View>
               <View style={styles.inputContainer}>
-                <Ionicons name="lock-closed-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+                <Ionicons name="lock-closed-outline" size={18} color="#64748B" style={styles.inputIcon} />
                 <TextInput
                   style={styles.textInput}
                   placeholder={t('auth.passwordPlaceholder')}
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   secureTextEntry={!showPassword}
                   value={password}
                   onChangeText={setPassword}
@@ -465,7 +468,7 @@ export default function LoginScreen() {
                   <Ionicons 
                     name={showPassword ? 'eye-off-outline' : 'eye-outline'} 
                     size={18} 
-                    color="#94A3B8" 
+                    color="#64748B" 
                   />
                 </TouchableOpacity>
               </View>
@@ -478,7 +481,7 @@ export default function LoginScreen() {
                   setPassword('pass123');
                 }}
               >
-                <Ionicons name="flash-outline" size={12} color="#F59E0B" />
+                <Ionicons name="flash-outline" size={12} color="#D97706" />
                 <Text style={styles.demoFillText}>Fill Verified Fleet Owner Demo Credentials</Text>
               </TouchableOpacity>
 
@@ -488,7 +491,7 @@ export default function LoginScreen() {
                 onPress={handleEmailLogin}
                 activeOpacity={0.8}
               >
-                <Ionicons name="log-in-outline" size={18} color="#0F172A" />
+                <Ionicons name="log-in-outline" size={18} color="#FFFFFF" />
                 <Text style={styles.primaryActionBtnText}>{t('auth.loginBtn')}</Text>
               </TouchableOpacity>
 
@@ -531,11 +534,11 @@ export default function LoginScreen() {
                 {language === 'hi' ? 'कंपनी / फर्म का नाम *' : 'Company / Business Name *'}
               </Text>
               <View style={styles.inputContainer}>
-                <Ionicons name="business-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+                <Ionicons name="business-outline" size={18} color="#64748B" style={styles.inputIcon} />
                 <TextInput
                   style={styles.textInput}
                   placeholder="e.g. Apex Heavy Lift & Earthmovers Pvt Ltd"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   value={companyName}
                   onChangeText={setCompanyName}
                 />
@@ -546,23 +549,23 @@ export default function LoginScreen() {
                 <Text style={styles.fieldLabel}>
                   {language === 'hi' ? 'जीएसटी नंबर (GSTIN) *' : 'GST Number (GSTIN) *'}
                 </Text>
-                <Text style={[styles.charCountText, gstin.length === 15 && { color: '#34D399' }]}>
+                <Text style={[styles.charCountText, gstin.length === 15 && { color: '#059669' }]}>
                   {gstin.length}/15
                 </Text>
               </View>
               <View style={styles.inputContainer}>
-                <Ionicons name="document-text-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+                <Ionicons name="document-text-outline" size={18} color="#64748B" style={styles.inputIcon} />
                 <TextInput
                   style={[styles.textInput, { textTransform: 'uppercase' }]}
                   placeholder="15-character GSTIN (e.g. 27AAACA1234K1Z2)"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   autoCapitalize="characters"
                   maxLength={15}
                   value={gstin}
                   onChangeText={setGstin}
                 />
                 {gstin.length === 15 && (
-                  <Ionicons name="checkmark-circle" size={18} color="#34D399" style={{ marginRight: 10 }} />
+                  <Ionicons name="checkmark-circle" size={18} color="#059669" style={{ marginRight: 10 }} />
                 )}
               </View>
 
@@ -571,11 +574,11 @@ export default function LoginScreen() {
                 {language === 'hi' ? 'कंपनी मोबाइल / संपर्क नंबर *' : 'Company Phone / Mobile Number *'}
               </Text>
               <View style={styles.inputContainer}>
-                <Ionicons name="call-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+                <Ionicons name="call-outline" size={18} color="#64748B" style={styles.inputIcon} />
                 <TextInput
                   style={styles.textInput}
                   placeholder="e.g. +91 98201 12345"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   keyboardType="phone-pad"
                   value={companyNumber}
                   onChangeText={setCompanyNumber}
@@ -587,11 +590,11 @@ export default function LoginScreen() {
                 {language === 'hi' ? 'कंपनी का स्थान (शहर, राज्य) *' : 'Company Location (City, State) *'}
               </Text>
               <View style={styles.inputContainer}>
-                <Ionicons name="location-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+                <Ionicons name="location-outline" size={18} color="#64748B" style={styles.inputIcon} />
                 <TextInput
                   style={styles.textInput}
                   placeholder="e.g. Pune / Mumbai, Maharashtra"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   value={companyLocation}
                   onChangeText={setCompanyLocation}
                 />
@@ -604,17 +607,17 @@ export default function LoginScreen() {
                 </Text>
                 {isEmailVerified && (
                   <View style={styles.verifiedBadge}>
-                    <Ionicons name="shield-checkmark" size={12} color="#34D399" />
+                    <Ionicons name="shield-checkmark" size={12} color="#059669" />
                     <Text style={styles.verifiedBadgeText}>VERIFIED</Text>
                   </View>
                 )}
               </View>
               <View style={styles.inputContainer}>
-                <Ionicons name="mail-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+                <Ionicons name="mail-outline" size={18} color="#64748B" style={styles.inputIcon} />
                 <TextInput
                   style={styles.textInput}
                   placeholder="e.g. contact@apexheavyfleet.in"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   keyboardType="email-address"
                   autoCapitalize="none"
                   editable={!isEmailVerified}
@@ -646,11 +649,11 @@ export default function LoginScreen() {
                   </Text>
                   <View style={styles.otpInputRow}>
                     <View style={[styles.inputContainer, { flex: 1, marginBottom: 0 }]}>
-                      <Ionicons name="key-outline" size={18} color="#F59E0B" style={styles.inputIcon} />
+                      <Ionicons name="key-outline" size={18} color="#D97706" style={styles.inputIcon} />
                       <TextInput
                         style={styles.textInput}
                         placeholder="6-digit code"
-                        placeholderTextColor="#64748B"
+                        placeholderTextColor="#94A3B8"
                         keyboardType="number-pad"
                         maxLength={6}
                         value={enteredOtp}
@@ -662,7 +665,7 @@ export default function LoginScreen() {
                       onPress={handleVerifyEmailOtp}
                       activeOpacity={0.8}
                     >
-                      <Ionicons name="checkmark" size={16} color="#0F172A" />
+                      <Ionicons name="checkmark" size={16} color="#FFFFFF" />
                       <Text style={styles.confirmOtpBtnText}>Verify</Text>
                     </TouchableOpacity>
                   </View>
@@ -682,11 +685,11 @@ export default function LoginScreen() {
                 {language === 'hi' ? 'पासवर्ड (कम से कम 6 अक्षर) *' : 'Create Password (min 6 chars) *'}
               </Text>
               <View style={styles.inputContainer}>
-                <Ionicons name="lock-closed-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+                <Ionicons name="lock-closed-outline" size={18} color="#64748B" style={styles.inputIcon} />
                 <TextInput
                   style={styles.textInput}
                   placeholder="Enter strong password"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   secureTextEntry={!showRegPassword}
                   value={regPassword}
                   onChangeText={setRegPassword}
@@ -698,7 +701,7 @@ export default function LoginScreen() {
                   <Ionicons 
                     name={showRegPassword ? 'eye-off-outline' : 'eye-outline'} 
                     size={18} 
-                    color="#94A3B8" 
+                    color="#64748B" 
                   />
                 </TouchableOpacity>
               </View>
@@ -708,11 +711,11 @@ export default function LoginScreen() {
                 {language === 'hi' ? 'पासवर्ड की पुष्टि करें *' : 'Confirm Password *'}
               </Text>
               <View style={styles.inputContainer}>
-                <Ionicons name="shield-checkmark-outline" size={18} color="#94A3B8" style={styles.inputIcon} />
+                <Ionicons name="shield-checkmark-outline" size={18} color="#64748B" style={styles.inputIcon} />
                 <TextInput
                   style={styles.textInput}
                   placeholder="Re-enter password"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#94A3B8"
                   secureTextEntry={!showConfirmPassword}
                   value={confirmPassword}
                   onChangeText={setConfirmPassword}
@@ -724,11 +727,11 @@ export default function LoginScreen() {
                   <Ionicons 
                     name={showConfirmPassword ? 'eye-off-outline' : 'eye-outline'} 
                     size={18} 
-                    color="#94A3B8" 
+                    color="#64748B" 
                   />
                 </TouchableOpacity>
                 {regPassword.length >= 6 && confirmPassword === regPassword && (
-                  <Ionicons name="checkmark-circle" size={18} color="#34D399" style={{ marginRight: 6 }} />
+                  <Ionicons name="checkmark-circle" size={18} color="#059669" style={{ marginRight: 6 }} />
                 )}
               </View>
 
@@ -737,7 +740,7 @@ export default function LoginScreen() {
                 style={styles.demoFillBox}
                 onPress={handleFillDemoRegistration}
               >
-                <Ionicons name="flash-outline" size={12} color="#F59E0B" />
+                <Ionicons name="flash-outline" size={12} color="#D97706" />
                 <Text style={styles.demoFillText}>Fill Sample Company Credentials & Verify</Text>
               </TouchableOpacity>
 
@@ -747,7 +750,7 @@ export default function LoginScreen() {
                 onPress={handleRegisterCompany}
                 activeOpacity={0.8}
               >
-                <Ionicons name="checkmark-done" size={18} color="#0F172A" />
+                <Ionicons name="checkmark-done" size={18} color="#FFFFFF" />
                 <Text style={styles.primaryActionBtnText}>
                   {language === 'hi' ? 'कंपनी पंजीकरण पूर्ण करें' : 'Complete Company Registration'}
                 </Text>
@@ -786,11 +789,11 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   keyboardContainer: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   container: {
     flex: 1,
-    backgroundColor: '#0B0F19',
+    backgroundColor: '#F8FAFC',
   },
   content: {
     paddingHorizontal: 16,
@@ -801,33 +804,79 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 14,
+    marginBottom: 8,
+  },
+  companyLogoCenter: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 10,
+  },
+  logoBadgeContainer: {
+    alignItems: 'center',
+    gap: 6,
+  },
+  logoIconCircle: {
+    width: 60,
+    height: 60,
+    borderRadius: 18,
+    backgroundColor: '#FEF3C7',
+    borderWidth: 2,
+    borderColor: '#FDE68A',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#D97706',
+    shadowOpacity: 0.12,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  logoBrandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 4,
+  },
+  logoBrandName: {
+    fontSize: 32,
+    fontWeight: '900',
+    color: '#0F172A',
+    letterSpacing: 2,
+  },
+  logoTagline: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#64748B',
+    marginTop: 4,
+    textAlign: 'center',
   },
   brandBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 10,
     paddingVertical: 5,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     gap: 6,
+    shadowColor: '#000',
+    shadowOpacity: 0.03,
+    shadowRadius: 2,
+    elevation: 1,
   },
   brandText: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 16,
     fontWeight: '900',
     letterSpacing: 1,
   },
   proTag: {
-    backgroundColor: '#F59E0B25',
+    backgroundColor: '#FEF3C7',
     paddingHorizontal: 5,
     paddingVertical: 2,
     borderRadius: 4,
   },
   proTagText: {
-    color: '#FDE68A',
+    color: '#B45309',
     fontSize: 9,
     fontWeight: '800',
     letterSpacing: 0.5,
@@ -835,28 +884,28 @@ const styles = StyleSheet.create({
   langBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     gap: 5,
   },
   langText: {
-    color: '#CBD5E1',
+    color: '#1E293B',
     fontSize: 12,
     fontWeight: '700',
   },
   tabSwitcher: {
     flexDirection: 'row',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#F1F5F9',
     borderRadius: 12,
     padding: 4,
     marginTop: 14,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     gap: 4,
   },
   modeTab: {
@@ -869,41 +918,50 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   modeTabActive: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#F59E0B40',
+    borderColor: '#D97706',
+    shadowColor: '#000',
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1,
   },
   modeTabText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 13,
     fontWeight: '600',
   },
   modeTabTextActive: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontWeight: '700',
   },
   headerBox: {
     marginBottom: 16,
   },
   title: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 22,
     fontWeight: '900',
     letterSpacing: -0.3,
   },
   subtitle: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 13,
     marginTop: 4,
     lineHeight: 18,
   },
   formCard: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E2E8F0',
     marginBottom: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 2,
   },
   fieldRowHeader: {
     flexDirection: 'row',
@@ -911,7 +969,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   fieldLabel: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 12,
     fontWeight: '700',
     marginBottom: 7,
@@ -927,10 +985,10 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#F8FAFC',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
     paddingHorizontal: 12,
     marginBottom: 4,
   },
@@ -939,7 +997,7 @@ const styles = StyleSheet.create({
   },
   textInput: {
     flex: 1,
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 14,
     paddingVertical: 11,
   },
@@ -952,53 +1010,55 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   forgotLink: {
-    color: '#38BDF8',
+    color: '#D97706',
     fontSize: 12,
     fontWeight: '700',
   },
   verifyOtpBtn: {
-    backgroundColor: '#F59E0B20',
+    backgroundColor: '#FEF3C7',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#F59E0B60',
+    borderColor: '#FDE68A',
   },
   verifyOtpBtnDisabled: {
-    backgroundColor: '#334155',
-    borderColor: '#475569',
+    backgroundColor: '#F1F5F9',
+    borderColor: '#E2E8F0',
   },
   verifyOtpBtnText: {
-    color: '#F59E0B',
+    color: '#B45309',
     fontSize: 11,
     fontWeight: '800',
   },
   verifiedBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#064E3B',
+    backgroundColor: '#ECFDF5',
+    borderWidth: 1,
+    borderColor: '#10B981',
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
     gap: 4,
   },
   verifiedBadgeText: {
-    color: '#34D399',
+    color: '#059669',
     fontSize: 10,
     fontWeight: '800',
     letterSpacing: 0.5,
   },
   otpVerifyBox: {
-    backgroundColor: '#0F172A',
+    backgroundColor: '#FFFBEB',
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#F59E0B40',
+    borderColor: '#FDE68A',
     padding: 12,
     marginTop: 8,
     marginBottom: 8,
   },
   otpInstructionText: {
-    color: '#FBBF24',
+    color: '#B45309',
     fontSize: 11,
     fontWeight: '600',
     marginBottom: 8,
@@ -1011,36 +1071,36 @@ const styles = StyleSheet.create({
   confirmOtpBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingHorizontal: 14,
     paddingVertical: 12,
     borderRadius: 8,
     gap: 4,
   },
   confirmOtpBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '800',
   },
   codeHintPill: {
     marginTop: 8,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#F1F5F9',
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 6,
     alignSelf: 'flex-start',
   },
   codeHintText: {
-    color: '#94A3B8',
+    color: '#475569',
     fontSize: 10,
     fontWeight: '600',
   },
   demoFillBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#FFFBEB',
     borderWidth: 1,
-    borderColor: '#F59E0B30',
+    borderColor: '#FDE68A',
     paddingHorizontal: 10,
     paddingVertical: 7,
     borderRadius: 8,
@@ -1049,7 +1109,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   demoFillText: {
-    color: '#FBBF24',
+    color: '#B45309',
     fontSize: 11,
     fontWeight: '600',
   },
@@ -1057,14 +1117,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F59E0B',
+    backgroundColor: '#D97706',
     paddingVertical: 13,
     borderRadius: 10,
     gap: 8,
     marginTop: 4,
   },
   primaryActionBtnText: {
-    color: '#0F172A',
+    color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '800',
     letterSpacing: 0.3,
@@ -1078,7 +1138,7 @@ const styles = StyleSheet.create({
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: '#334155',
+    backgroundColor: '#E2E8F0',
   },
   dividerText: {
     color: '#64748B',
@@ -1090,15 +1150,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#CBD5E1',
     paddingVertical: 12,
     borderRadius: 10,
     gap: 8,
   },
   googleBtnText: {
-    color: '#F8FAFC',
+    color: '#0F172A',
     fontSize: 14,
     fontWeight: '700',
   },
@@ -1110,14 +1170,14 @@ const styles = StyleSheet.create({
     marginTop: 18,
     paddingTop: 14,
     borderTopWidth: 1,
-    borderTopColor: '#334155',
+    borderTopColor: '#F1F5F9',
   },
   switchPromptText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 12,
   },
   switchLinkText: {
-    color: '#F59E0B',
+    color: '#D97706',
     fontSize: 12,
     fontWeight: '800',
   },
