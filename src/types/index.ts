@@ -13,10 +13,20 @@ export interface UserProfile {
   businessType: 'proprietorship' | 'partnership' | 'pvt_ltd' | 'individual';
   panNumber: string;
   gstin?: string;
+  companyLocation?: string;
   kycStatus: KYCStatus;
   kycRejectionReason?: string;
   preferredLanguage: 'en' | 'hi';
   avatarSeed: string;
+}
+
+export interface RegisterCompanyData {
+  companyName: string;
+  gstin: string;
+  email: string;
+  password?: string;
+  companyNumber: string;
+  companyLocation: string;
 }
 
 export type EquipmentCategory = 

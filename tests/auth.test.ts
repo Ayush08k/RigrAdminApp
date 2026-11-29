@@ -64,4 +64,27 @@ describe('Owner Authentication & Password Recovery', () => {
     const failPw = store.resetPasswordWithOtp('owner.reset@rigr.in', '482910', '123');
     expect(failPw).toBe(false);
   });
+
+  test('registerCompany creates verified owner profile with tax and company details', () => {
+    const store = useAppStore.getState();
+    const success = store.registerCompany({
+      companyName: 'Deccan Heavy Logistics Pvt Ltd',
+      gstin: '27AABCD8821M1Z4',
+      companyNumber: '+91 98220 54321',
+      companyLocation: 'Pune, Maharashtra',
+      email: 'operations@deccanheavyfleet.in',
+      password: 'fleetpass2026'
+    });
+
+    expect(success).toBe(true);
+    const updatedUser = useAppStore.getState().user;
+    expect(useAppStore.getState().isAuthenticated).toBe(true);
+    expect(updatedUser?.businessName).toBe('Deccan Heavy Logistics Pvt Ltd');
+    expect(updatedUser?.gstin).toBe('27AABCD8821M1Z4');
+    expect(updatedUser?.phoneNumber).toBe('+91 98220 54321');
+    expect(updatedUser?.email).toBe('operations@deccanheavyfleet.in');
+    expect(updatedUser?.companyLocation).toBe('Pune, Maharashtra');
+    expect(updatedUser?.role).toBe('owner');
+    expect(updatedUser?.kycStatus).toBe('pending_verification');
+  });
 });

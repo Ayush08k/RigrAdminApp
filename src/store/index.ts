@@ -19,7 +19,8 @@ import {
   SharedTransportListing,
   ServiceCentre,
   OperatingAlert,
-  EquipmentLesson
+  EquipmentLesson,
+  RegisterCompanyData
 } from '../types';
 import { sanitizeContent } from '../services/moderation';
 import { generateAlias } from '../services/aliasGenerator';
@@ -60,6 +61,7 @@ interface AppState {
   login: (phone: string) => void;
   loginWithEmail: (email: string, password: string) => boolean;
   loginWithGoogle: () => void;
+  registerCompany: (data: RegisterCompanyData) => boolean;
   resetPasswordWithOtp: (email: string, otp: string, newPassword: string) => boolean;
   logout: () => void;
   continueAsGuest: () => void;
@@ -1157,7 +1159,7 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
   },
 
-  transitionAnimation: 'slide_from_right',
+  transitionAnimation: 'fade_from_bottom',
   setTransitionAnimation: (anim) => {
     set({ transitionAnimation: anim });
   },
@@ -1252,6 +1254,37 @@ export const useAppStore = create<AppState>((set, get) => ({
         avatarSeed: alias
       }
     });
+  },
+
+  registerCompany: (data: RegisterCompanyData) => {
+    if (!data.companyName?.trim() || !data.email?.trim() || !data.companyNumber?.trim()) {
+      return false;
+    }
+    const alias = generateAlias();
+    const cleanGst = (data.gstin || '').trim().toUpperCase();
+    const pan = cleanGst.length >= 12 ? cleanGst.substring(2, 12) : 'AABCR1234K';
+    const newUser: UserProfile = {
+      id: `usr-reg-${Date.now()}`,
+      phoneNumber: data.companyNumber.trim(),
+      email: data.email.trim().toLowerCase(),
+      role: 'owner',
+      aliasName: alias,
+      realName: data.companyName.trim(),
+      businessName: data.companyName.trim(),
+      businessType: 'pvt_ltd',
+      panNumber: pan,
+      gstin: cleanGst,
+      companyLocation: data.companyLocation?.trim() || 'India',
+      kycStatus: 'pending_verification',
+      preferredLanguage: get().language,
+      avatarSeed: alias,
+    };
+    set({
+      user: newUser,
+      isAuthenticated: true,
+      isGuestTeaser: false,
+    });
+    return true;
   },
 
   resetPasswordWithOtp: (email: string, otp: string, newPassword: string) => {

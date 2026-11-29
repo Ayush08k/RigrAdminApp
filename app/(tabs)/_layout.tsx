@@ -13,6 +13,9 @@ export default function TabLayout() {
       screenOptions={{
         header: () => <TopHeader />,
         animation: 'shift',
+        sceneStyle: {
+          backgroundColor: '#0B0F19',
+        },
         tabBarActiveTintColor: '#F59E0B',
         tabBarInactiveTintColor: '#64748B',
         tabBarStyle: {

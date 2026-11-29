@@ -2,11 +2,25 @@ import { useFonts } from 'expo-font';
 import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { View } from 'react-native';
 import 'react-native-reanimated';
 import '@/src/services/i18n'; // Initialize i18next
 import { StatusBar } from 'expo-status-bar';
 import { useAppStore } from '@/src/store';
 import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
+
+const RIGRDarkTheme = {
+  ...DarkTheme,
+  dark: true,
+  colors: {
+    ...DarkTheme.colors,
+    background: '#0B0F19',
+    card: '#0F172A',
+    text: '#F8FAFC',
+    border: '#1E293B',
+    primary: '#F59E0B',
+  },
+};
 
 export {
   ErrorBoundary,
@@ -41,29 +55,30 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const { globalAlert, hideAlert, transitionAnimation } = useAppStore();
+  const { globalAlert, hideAlert } = useAppStore();
 
   return (
-    <ThemeProvider value={DarkTheme}>
-      <StatusBar style="light" />
-      <Stack
-        screenOptions={{
-          headerStyle: {
-            backgroundColor: '#0F172A',
-          },
-          headerTintColor: '#F8FAFC',
-          headerTitleStyle: {
-            fontWeight: 'bold',
-          },
-          contentStyle: {
-            backgroundColor: '#0B0F19',
-          },
-          animation: transitionAnimation || 'slide_from_right',
-          animationDuration: 280,
-          gestureEnabled: true,
-          gestureDirection: 'horizontal',
-        }}
-      >
+    <View style={{ flex: 1, backgroundColor: '#0B0F19' }}>
+      <ThemeProvider value={RIGRDarkTheme}>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerStyle: {
+              backgroundColor: '#0F172A',
+            },
+            headerTintColor: '#F8FAFC',
+            headerTitleStyle: {
+              fontWeight: 'bold',
+            },
+            contentStyle: {
+              backgroundColor: '#0B0F19',
+            },
+            animation: 'fade_from_bottom',
+            animationDuration: 280,
+            gestureEnabled: true,
+            gestureDirection: 'vertical',
+          }}
+        >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen 
           name="login" 
@@ -172,6 +187,7 @@ function RootLayoutNav() {
           if (cb) cb();
         }}
       />
-    </ThemeProvider>
+      </ThemeProvider>
+    </View>
   );
 }

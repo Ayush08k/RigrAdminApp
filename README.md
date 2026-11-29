@@ -7,7 +7,7 @@
 [![Node.js Backend](https://img.shields.io/badge/Node.js-Express%205-green.svg)](https://nodejs.org/)
 [![Firebase Database](https://img.shields.io/badge/Database-Google%20Firebase%20Firestore-orange.svg)](https://firebase.google.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue.svg)](https://www.typescriptlang.org/)
-[![Tests](https://img.shields.io/badge/Tests-17%2F17%20Passing-success.svg)](https://jestjs.io/)
+[![Tests](https://img.shields.io/badge/Tests-18%2F18%20Passing-success.svg)](https://jestjs.io/)
 [![Bilingual](https://img.shields.io/badge/Language-English%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-orange.svg)]()
 
 The **RIGR Owner Platform** is a full-stack, enterprise-grade operating system engineered specifically for heavy machinery, rig, crane, excavator, and construction equipment fleet owners across India. It couples a mobile frontend (React Native / Expo SDK 58) with a dedicated **Node.js Express backend** and **Google Firebase (Firestore + Authentication)** database.
@@ -99,14 +99,14 @@ The **RIGR Owner Platform** is a full-stack, enterprise-grade operating system e
 | Layer | Technology | Description |
 | :--- | :--- | :--- |
 | **Mobile Frontend** | **React Native (Expo SDK 58)** | Unified cross-platform codebase supporting Android, iOS, and Web. |
-| **Navigation** | **Expo Router v58** | Modern file-based routing with native bottom tabs, modal stacks, and deep linking. |
+| **Navigation & Motion** | **Expo Router v58 (Material Up)** | Android Material Design transition (`fade_from_bottom`) with dark `#0B0F19` backdrop preventing white flashing. |
 | **Backend Server** | **Node.js + Express 5** | High-performance RESTful API server with CORS and error handling (`server/`). |
 | **Database** | **Google Firebase Firestore** | Document database storing fleet, orders, community posts, and quotes collections. |
-| **Authentication** | **Firebase Auth & JWT** | Email/password, Google OAuth, and 1-time password reset OTPs with 60-second cooldown timer. |
+| **Authentication & Registration** | **Firebase Auth & JWT** | Fleet Company registration (Company name, 15-char GSTIN, Phone, Location, Verified Email with 60s OTP), Password reset, and Google OAuth. |
 | **State Management** | **Zustand** | Lightweight, reactive centralized store with optimistic updates and offline resilience. |
 | **Localization** | **i18next + react-i18next** | Bilingual English & Hindi translation dictionaries with instant runtime toggling. |
 | **Animation** | **React Native Reanimated 4** | 60 FPS hydraulic liquid flow simulation with ambient particle physics. |
-| **Testing** | **Jest + ts-jest** | Automated test suite validating moderation regex, alias generation, and i18n parity. |
+| **Testing** | **Jest + ts-jest** | Automated test suite validating auth registration, moderation regex, alias generation, and i18n parity. |
 
 ---
 
@@ -116,13 +116,13 @@ The **RIGR Owner Platform** is a full-stack, enterprise-grade operating system e
 d:\RIGR\
 ├── app/                              # Expo Router Mobile Screens
 │   ├── (tabs)/                       # Core Bottom Tabs
-│   │   ├── _layout.tsx               # Tab navigator with bilingual labels
+│   │   ├── _layout.tsx               # Tab navigator with sceneStyle: #0B0F19
 │   │   ├── index.tsx                 # Tab 1: Equipment listings & maintenance log
 │   │   ├── community.tsx             # Tab 2: Anonymized moderated community feed
 │   │   ├── orders.tsx                # Tab 3: Rental fulfillment milestone pipeline
 │   │   ├── parking.tsx               # Tab 4: Staging yards & parking slots
-│   │   └── other.tsx                 # Tab 5: Other features hub (KYC, Quotes, Spares, etc.)
-│   ├── login.tsx                     # Owner Email/Password & Google OAuth Login
+│   │   └── other.tsx                 # Tab 5: Other features hub (KYC, Quotes, Spares, Admin, etc.)
+│   ├── login.tsx                     # Owner Email/Password Login & Full Company Registration with OTP
 │   ├── forgot-password.tsx           # 1-Time Password Reset OTP with 60s cooldown
 │   ├── quotes.tsx                    # Quotes, tenders & order ROI analytics
 │   ├── spare-parts.tsx               # Spare parts RFQ, marketplace & manuals
@@ -131,7 +131,7 @@ d:\RIGR\
 │   ├── lessons.tsx                   # Equipment masterclasses & prize quiz
 │   ├── kyc.tsx                       # Business KYC verification & alias selector
 │   ├── admin.tsx                     # Operations Admin Console
-│   └── _layout.tsx                   # Root layout, theme provider & confirm modal
+│   └── _layout.tsx                   # Material Up motion stack, dark theme provider & confirm modal
 ├── server/                           # Node.js Express Backend
 │   ├── config/
 │   │   └── firebase.js               # Firebase Admin SDK & In-Memory Firestore Adapter
