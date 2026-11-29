@@ -9,30 +9,48 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native & Keystores / Signing
 .kotlin/
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
+*.pem
+*.cer
+*.crt
 *.mobileprovision
 
 # Metro
 .metro-health-check*
 
-# debug
+# debug & logs
 npm-debug.*
 yarn-debug.*
 yarn-error.*
+*.log
+eas-*-log.txt
+inspect-*/
+test-*/
 
-# macOS
+# macOS & OS files
 .DS_Store
-*.pem
+Thumbs.db
 
-# local env files
+# Environment & Secrets (NEVER push to GitHub or commit to Git)
 .env
+.env*
+.env.example
 .env*.local
+*.env
+*.env.*
+*.local
+serviceAccountKey*.json
+*firebase*.json
+*credentials*.json
+*secret*.json
+secrets/
 
 # typescript
 *.tsbuildinfo
