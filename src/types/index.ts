@@ -27,6 +27,9 @@ export type EquipmentCategory =
   | 'dump_truck' 
   | 'piling_rig' 
   | 'motor_grader' 
+  | 'compactor'
+  | 'boom_pump'
+  | 'wheel_loader'
   | 'other';
 
 export type EquipmentStatus = 
@@ -41,7 +44,17 @@ export interface MaintenanceRecord {
   id: string;
   equipmentId: string;
   serviceDate: string;
-  serviceType: 'routine_250h' | 'major_500h' | 'hydraulic_overhaul' | 'engine_repair' | 'track_replacement';
+  serviceType: 
+    | 'routine_250h' 
+    | 'major_500h' 
+    | 'hydraulic_overhaul' 
+    | 'engine_repair' 
+    | 'track_replacement'
+    | 'hydraulic_oil_flush'
+    | 'calibration'
+    | 'overhaul'
+    | 'wear_replacement'
+    | 'hydraulic_repair';
   operatingHours: number;
   cost: number;
   vendorName: string;
@@ -77,6 +90,10 @@ export interface Equipment {
     engineHp?: string;
     boomLength?: string;
     bucketCapacity?: string;
+    bladeWidth?: string;
+    drumWidth?: string;
+    verticalReach?: string;
+    outputRate?: string;
   };
   compliance: MachineCompliance;
   photos: string[];
@@ -153,7 +170,7 @@ export interface SparePartRFQ {
   partNumber?: string;
   machineMakeModel: string;
   quantity: number;
-  urgency: 'critical_breakdown' | 'within_3_days' | 'standard';
+  urgency: 'critical_breakdown' | 'within_3_days' | 'standard' | 'urgent_48h' | 'scheduled_overhaul';
   locationCity: string;
   status: 'open' | 'quotes_received' | 'fulfilled';
   createdAt: string;
@@ -164,7 +181,7 @@ export interface UnusedSpareInventory {
   sellerAlias: string;
   sellerCity: string;
   partName: string;
-  partCategory: 'hydraulic' | 'undercarriage' | 'engine' | 'electrical' | 'wear_teeth';
+  partCategory: 'hydraulic' | 'undercarriage' | 'engine' | 'electrical' | 'wear_teeth' | 'delivery_line';
   condition: 'brand_new' | 'surplus_unused' | 'refurbished';
   price: number;
   suitableMachines: string;
@@ -217,7 +234,7 @@ export interface OperatingAlert {
   title: string;
   severity: 'high' | 'medium' | 'info';
   region: string;
-  alertType: 'construction_ban' | 'monsoon_restriction' | 'traffic_advisory' | 'diesel_emission_grap';
+  alertType: 'construction_ban' | 'monsoon_restriction' | 'traffic_advisory' | 'diesel_emission_grap' | 'quarry_moratorium';
   message: string;
   validUntil: string;
 }
@@ -226,7 +243,7 @@ export interface OperatingAlert {
 export interface EquipmentLesson {
   id: string;
   title: string;
-  category: 'hydraulics' | 'engine_care' | 'track_maintenance' | 'safety';
+  category: 'hydraulics' | 'engine_care' | 'track_maintenance' | 'safety' | 'crane_safety';
   readTimeMinutes: number;
   summary: string;
   content: string;
@@ -274,13 +291,16 @@ export type OrderFulfillmentStatus =
   | 'active_on_site' 
   | 'work_completed' 
   | 'returned_to_yard' 
-  | 'cancelled';
+  | 'cancelled'
+  | 'completed';
 
 export type PaymentStatus = 
   | 'pending_advance' 
   | 'advance_paid' 
   | 'partially_paid' 
-  | 'fully_settled';
+  | 'fully_settled'
+  | 'pending'
+  | 'settled';
 
 export interface Order {
   id: string;
@@ -292,7 +312,7 @@ export interface Order {
   city: string;
   startDate: string;
   endDate: string;
-  rentalType: 'dry' | 'wet_with_operator';
+  rentalType: 'dry' | 'wet_with_operator' | 'wet';
   agreedRate: number;
   ratePeriod: 'daily' | 'monthly';
   fulfillmentStatus: OrderFulfillmentStatus;

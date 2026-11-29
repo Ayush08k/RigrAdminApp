@@ -255,168 +255,174 @@ export default function SparePartsScreen() {
       )}
 
       {/* MODAL 1: Send RFQ */}
-      <Modal visible={rfqModalVisible} transparent animationType="slide">
+      <Modal visible={rfqModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('services.postRfq')}</Text>
-            <Text style={styles.modalSubtitle}>Get competitive quotations from heavy machinery parts vendors</Text>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 6 }}>
+              <Text style={styles.modalTitle}>{t('services.postRfq')}</Text>
+              <Text style={styles.modalSubtitle}>Get competitive quotations from heavy machinery parts vendors</Text>
 
-            <Text style={styles.fieldLabel}>Part Name / Description</Text>
-            <TextInput 
-              style={styles.textInput}
-              placeholder="e.g. Slew Motor Brake Valve / Hydraulic Pump Kit"
-              placeholderTextColor="#64748B"
-              value={rfqPartName}
-              onChangeText={setRfqPartName}
-            />
+              <Text style={styles.fieldLabel}>Part Name / Description</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder="e.g. Slew Motor Brake Valve / Hydraulic Pump Kit"
+                placeholderTextColor="#64748B"
+                value={rfqPartName}
+                onChangeText={setRfqPartName}
+              />
 
-            <Text style={styles.fieldLabel}>Machine Make & Model</Text>
-            <TextInput 
-              style={styles.textInput}
-              placeholder="e.g. Tata Hitachi EX 200 LC"
-              placeholderTextColor="#64748B"
-              value={rfqMachine}
-              onChangeText={setRfqMachine}
-            />
+              <Text style={styles.fieldLabel}>Machine Make & Model</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder="e.g. Tata Hitachi EX 200 LC"
+                placeholderTextColor="#64748B"
+                value={rfqMachine}
+                onChangeText={setRfqMachine}
+              />
 
-            <View style={styles.formRow}>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Quantity</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  keyboardType="numeric"
-                  value={rfqQty}
-                  onChangeText={setRfqQty}
-                />
+              <View style={styles.formRow}>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Quantity</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    keyboardType="numeric"
+                    value={rfqQty}
+                    onChangeText={setRfqQty}
+                  />
+                </View>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Site City</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="Pune"
+                    placeholderTextColor="#64748B"
+                    value={rfqCity}
+                    onChangeText={setRfqCity}
+                  />
+                </View>
               </View>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Site City</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  placeholder="Pune"
-                  placeholderTextColor="#64748B"
-                  value={rfqCity}
-                  onChangeText={setRfqCity}
-                />
-              </View>
-            </View>
 
-            <View style={styles.modalBtnRow}>
-              <TouchableOpacity style={styles.modalCancelBtn} onPress={() => setRfqModalVisible(false)}>
-                <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.modalSubmitBtn} onPress={handleCreateRfq}>
-                <Text style={styles.modalSubmitText}>{t('services.postRfq')}</Text>
-              </TouchableOpacity>
-            </View>
+              <View style={styles.modalBtnRow}>
+                <TouchableOpacity style={styles.modalCancelBtn} onPress={() => setRfqModalVisible(false)}>
+                  <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.modalSubmitBtn} onPress={handleCreateRfq}>
+                  <Text style={styles.modalSubmitText}>{t('services.postRfq')}</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
           </View>
         </View>
       </Modal>
 
       {/* MODAL 2: Sell Spare */}
-      <Modal visible={sellModalVisible} transparent animationType="slide">
+      <Modal visible={sellModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('services.listSpare')}</Text>
-            <Text style={styles.modalSubtitle}>Monetize surplus components in your yard</Text>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 6 }}>
+              <Text style={styles.modalTitle}>{t('services.listSpare')}</Text>
+              <Text style={styles.modalSubtitle}>Monetize surplus components in your yard</Text>
 
-            <Text style={styles.fieldLabel}>Part Title</Text>
-            <TextInput 
-              style={styles.textInput}
-              placeholder="e.g. Komatsu PC210 Undercarriage Rollers (Pair)"
-              placeholderTextColor="#64748B"
-              value={partName}
-              onChangeText={setPartName}
-            />
+              <Text style={styles.fieldLabel}>Part Title</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder="e.g. Komatsu PC210 Undercarriage Rollers (Pair)"
+                placeholderTextColor="#64748B"
+                value={partName}
+                onChangeText={setPartName}
+              />
 
-            <View style={styles.formRow}>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Price (₹)</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  placeholder="12000"
-                  placeholderTextColor="#64748B"
-                  keyboardType="numeric"
-                  value={price}
-                  onChangeText={setPrice}
-                />
+              <View style={styles.formRow}>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Price (₹)</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="12000"
+                    placeholderTextColor="#64748B"
+                    keyboardType="numeric"
+                    value={price}
+                    onChangeText={setPrice}
+                  />
+                </View>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Category</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="Hydraulic / Engine"
+                    placeholderTextColor="#64748B"
+                    value={partCategory}
+                    onChangeText={t => setPartCategory(t as any)}
+                  />
+                </View>
               </View>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Category</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  placeholder="Hydraulic / Engine"
-                  placeholderTextColor="#64748B"
-                  value={partCategory}
-                  onChangeText={t => setPartCategory(t as any)}
-                />
+
+              <Text style={styles.fieldLabel}>Suitable For</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder="e.g. Komatsu PC210, Kobelco SK210"
+                placeholderTextColor="#64748B"
+                value={suitableFor}
+                onChangeText={setSuitableFor}
+              />
+
+              <View style={styles.modalBtnRow}>
+                <TouchableOpacity style={styles.modalCancelBtn} onPress={() => setSellModalVisible(false)}>
+                  <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.modalSubmitBtn} onPress={handleListSpare}>
+                  <Text style={styles.modalSubmitText}>{t('common.save')}</Text>
+                </TouchableOpacity>
               </View>
-            </View>
-
-            <Text style={styles.fieldLabel}>Suitable For</Text>
-            <TextInput 
-              style={styles.textInput}
-              placeholder="e.g. Komatsu PC210, Kobelco SK210"
-              placeholderTextColor="#64748B"
-              value={suitableFor}
-              onChangeText={setSuitableFor}
-            />
-
-            <View style={styles.modalBtnRow}>
-              <TouchableOpacity style={styles.modalCancelBtn} onPress={() => setSellModalVisible(false)}>
-                <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.modalSubmitBtn} onPress={handleListSpare}>
-                <Text style={styles.modalSubmitText}>{t('common.save')}</Text>
-              </TouchableOpacity>
-            </View>
+            </ScrollView>
           </View>
         </View>
       </Modal>
 
       {/* MODAL 3: Request Manual */}
-      <Modal visible={manualModalVisible} transparent animationType="slide">
+      <Modal visible={manualModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('services.requestManual')}</Text>
-            <Text style={styles.modalSubtitle}>We will retrieve the official factory parts catalog</Text>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 6 }}>
+              <Text style={styles.modalTitle}>{t('services.requestManual')}</Text>
+              <Text style={styles.modalSubtitle}>We will retrieve the official factory parts catalog</Text>
 
-            <Text style={styles.fieldLabel}>Equipment Make</Text>
-            <TextInput 
-              style={styles.textInput}
-              placeholder="e.g. Sany / Casagrande / Caterpillar"
-              placeholderTextColor="#64748B"
-              value={manualMake}
-              onChangeText={setManualMake}
-            />
+              <Text style={styles.fieldLabel}>Equipment Make</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder="e.g. Sany / Casagrande / Caterpillar"
+                placeholderTextColor="#64748B"
+                value={manualMake}
+                onChangeText={setManualMake}
+              />
 
-            <Text style={styles.fieldLabel}>Model Number</Text>
-            <TextInput 
-              style={styles.textInput}
-              placeholder="e.g. SCC800C or 320D"
-              placeholderTextColor="#64748B"
-              value={manualModel}
-              onChangeText={setManualModel}
-            />
+              <Text style={styles.fieldLabel}>Model Number</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder="e.g. SCC800C or 320D"
+                placeholderTextColor="#64748B"
+                value={manualModel}
+                onChangeText={setManualModel}
+              />
 
-            <Text style={styles.fieldLabel}>Manufacturing Year</Text>
-            <TextInput 
-              style={styles.textInput}
-              placeholder="2022"
-              placeholderTextColor="#64748B"
-              keyboardType="numeric"
-              value={manualYear}
-              onChangeText={setManualYear}
-            />
+              <Text style={styles.fieldLabel}>Manufacturing Year</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder="2022"
+                placeholderTextColor="#64748B"
+                keyboardType="numeric"
+                value={manualYear}
+                onChangeText={setManualYear}
+              />
 
-            <View style={styles.modalBtnRow}>
-              <TouchableOpacity style={styles.modalCancelBtn} onPress={() => setManualModalVisible(false)}>
-                <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.modalSubmitBtn} onPress={handleRequestManual}>
-                <Text style={styles.modalSubmitText}>{t('common.submit')}</Text>
-              </TouchableOpacity>
-            </View>
+              <View style={styles.modalBtnRow}>
+                <TouchableOpacity style={styles.modalCancelBtn} onPress={() => setManualModalVisible(false)}>
+                  <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.modalSubmitBtn} onPress={handleRequestManual}>
+                  <Text style={styles.modalSubmitText}>{t('common.submit')}</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -642,14 +648,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
-    padding: 20,
+    alignItems: 'center',
+    padding: 16,
   },
   modalContainer: {
+    width: '100%',
+    maxWidth: 420,
+    maxHeight: '86%',
     backgroundColor: '#1E293B',
     borderRadius: 16,
     padding: 18,
     borderWidth: 1,
     borderColor: '#334155',
+    alignSelf: 'center',
   },
   modalTitle: {
     color: '#F8FAFC',

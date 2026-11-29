@@ -12,6 +12,7 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         header: () => <TopHeader />,
+        animation: 'shift',
         tabBarActiveTintColor: '#F59E0B',
         tabBarInactiveTintColor: '#64748B',
         tabBarStyle: {

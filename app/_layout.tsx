@@ -41,7 +41,7 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const { globalAlert, hideAlert } = useAppStore();
+  const { globalAlert, hideAlert, transitionAnimation } = useAppStore();
 
   return (
     <ThemeProvider value={DarkTheme}>
@@ -58,6 +58,10 @@ function RootLayoutNav() {
           contentStyle: {
             backgroundColor: '#0B0F19',
           },
+          animation: transitionAnimation || 'slide_from_right',
+          animationDuration: 280,
+          gestureEnabled: true,
+          gestureDirection: 'horizontal',
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -83,64 +87,64 @@ function RootLayoutNav() {
           name="kyc" 
           options={{ 
             title: 'Business Verification (KYC)',
-            presentation: 'modal',
-            headerBackTitle: 'Back'
+            headerBackTitle: 'Back',
+            headerStyle: {
+              backgroundColor: '#0F172A',
+            },
+            headerTintColor: '#F8FAFC',
           }} 
         />
         <Stack.Screen 
           name="teaser" 
           options={{ 
             title: 'RIGR Platform Overview',
-            presentation: 'modal',
-            headerBackTitle: 'Close'
+            headerBackTitle: 'Close',
+            headerStyle: {
+              backgroundColor: '#0F172A',
+            },
+            headerTintColor: '#F8FAFC',
           }} 
         />
         <Stack.Screen 
           name="admin" 
           options={{ 
             title: 'Operations Console',
-            presentation: 'modal',
-            headerBackTitle: 'Done'
+            headerShown: false,
           }} 
         />
         <Stack.Screen 
           name="quotes" 
           options={{ 
             title: 'Quotes & ROI Analytics',
-            presentation: 'modal',
-            headerBackTitle: 'Back'
+            headerShown: false,
           }} 
         />
         <Stack.Screen 
           name="spare-parts" 
           options={{ 
             title: 'Spare Parts & Manuals',
-            presentation: 'modal',
-            headerBackTitle: 'Back'
+            headerShown: false,
           }} 
         />
         <Stack.Screen 
           name="shared-transport" 
           options={{ 
             title: 'Shared Transport Trailers',
-            presentation: 'modal',
-            headerBackTitle: 'Back'
+            headerShown: false,
           }} 
         />
         <Stack.Screen 
           name="service-centres" 
           options={{ 
             title: 'Service Centres & Map',
-            presentation: 'modal',
-            headerBackTitle: 'Back'
+            headerShown: false,
           }} 
         />
         <Stack.Screen 
           name="lessons" 
           options={{ 
             title: 'Equipment Lessons & Perks',
-            presentation: 'modal',
-            headerBackTitle: 'Back'
+            headerShown: false,
           }} 
         />
         <Stack.Screen 

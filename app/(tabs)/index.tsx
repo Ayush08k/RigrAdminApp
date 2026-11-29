@@ -5,7 +5,6 @@ import {
   StyleSheet, 
   ScrollView, 
   TouchableOpacity, 
-  Image, 
   Modal, 
   TextInput,
   Alert 
@@ -16,7 +15,6 @@ import { Equipment, EquipmentStatus, EquipmentCategory } from '@/src/types';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { CustomConfirmModal } from '@/src/components/CustomConfirmModal';
-import { LiquidFlowAnimation } from '@/src/components/LiquidFlowAnimation';
 
 export default function EquipmentScreen() {
   const { t } = useTranslation();
@@ -176,14 +174,6 @@ export default function EquipmentScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
-      {/* Live Hydraulic Fluid Flow Telemetry */}
-      <LiquidFlowAnimation 
-        height={62} 
-        variant="amber" 
-        label="Hydraulic Fluid Circulation" 
-        pressureBar={210} 
-      />
-
       {/* Top Header & Metrics Dashboard */}
       <View style={styles.metricsRow}>
         <View style={styles.metricCard}>
@@ -229,19 +219,19 @@ export default function EquipmentScreen() {
           return (
             <View key={eq.id} style={styles.machineCard}>
               <View style={styles.cardHeader}>
-                <Image 
-                  source={{ uri: eq.photos[0] || 'https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?auto=format&fit=crop&w=400&q=80' }} 
-                  style={styles.thumbnail} 
-                />
+                <View style={styles.machineIconBox}>
+                  <Ionicons name="construct" size={22} color="#F59E0B" />
+                </View>
                 <View style={styles.cardHeaderInfo}>
-                  <Text style={styles.machineTitle} numberOfLines={1}>{eq.title}</Text>
+                  <View style={styles.titleRow}>
+                    <Text style={styles.machineTitle} numberOfLines={1}>{eq.title}</Text>
+                    <View style={[styles.statusBadge, { backgroundColor: badge.bg }]}>
+                      <Ionicons name={badge.icon as any} size={11} color={badge.text} />
+                      <Text style={[styles.statusText, { color: badge.text }]}>{badge.label}</Text>
+                    </View>
+                  </View>
                   <Text style={styles.machineSubtitle}>{eq.make} • {eq.model} ({eq.year})</Text>
                   <Text style={styles.regText}>Reg: {eq.registrationNumber}</Text>
-                  
-                  <View style={[styles.statusBadge, { backgroundColor: badge.bg }]}>
-                    <Ionicons name={badge.icon as any} size={12} color={badge.text} />
-                    <Text style={[styles.statusText, { color: badge.text }]}>{badge.label}</Text>
-                  </View>
                 </View>
               </View>
 
@@ -358,7 +348,7 @@ export default function EquipmentScreen() {
       </Modal>
 
       {/* MODAL 2: Service / Operator Request Modal */}
-      <Modal visible={serviceModalVisible} transparent animationType="slide">
+      <Modal visible={serviceModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
             <Text style={styles.modalTitle}>
@@ -427,112 +417,114 @@ export default function EquipmentScreen() {
       </Modal>
 
       {/* MODAL 3: Add Machine Modal */}
-      <Modal visible={addModalVisible} transparent animationType="slide">
+      <Modal visible={addModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
-          <ScrollView contentContainerStyle={styles.scrollModalContainer}>
-            <Text style={styles.modalTitle}>{t('equipment.addMachine')}</Text>
+          <View style={styles.modalScrollCard}>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollModalContent}>
+              <Text style={styles.modalTitle}>{t('equipment.addMachine')}</Text>
 
-            <Text style={styles.fieldLabel}>Machine Title</Text>
-            <TextInput 
-              style={styles.textInput}
-              placeholder="e.g. Sany 80-Ton Crawler Crane"
-              placeholderTextColor="#64748B"
-              value={newTitle}
-              onChangeText={setNewTitle}
-            />
+              <Text style={styles.fieldLabel}>Machine Title</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder="e.g. Sany 80-Ton Crawler Crane"
+                placeholderTextColor="#64748B"
+                value={newTitle}
+                onChangeText={setNewTitle}
+              />
 
-            <View style={styles.formRow}>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Make</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  placeholder="e.g. JCB / Sany"
-                  placeholderTextColor="#64748B"
-                  value={newMake}
-                  onChangeText={setNewMake}
-                />
+              <View style={styles.formRow}>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Make</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="e.g. JCB / Sany"
+                    placeholderTextColor="#64748B"
+                    value={newMake}
+                    onChangeText={setNewMake}
+                  />
+                </View>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Model</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="e.g. 3DX Super"
+                    placeholderTextColor="#64748B"
+                    value={newModel}
+                    onChangeText={setNewModel}
+                  />
+                </View>
               </View>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Model</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  placeholder="e.g. 3DX Super"
-                  placeholderTextColor="#64748B"
-                  value={newModel}
-                  onChangeText={setNewModel}
-                />
-              </View>
-            </View>
 
-            <View style={styles.formRow}>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Year</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  placeholder="2024"
-                  placeholderTextColor="#64748B"
-                  keyboardType="numeric"
-                  value={newYear}
-                  onChangeText={setNewYear}
-                />
+              <View style={styles.formRow}>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Year</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="2024"
+                    placeholderTextColor="#64748B"
+                    keyboardType="numeric"
+                    value={newYear}
+                    onChangeText={setNewYear}
+                  />
+                </View>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Reg / Serial</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="MH-12-AB-1234"
+                    placeholderTextColor="#64748B"
+                    value={newReg}
+                    onChangeText={setNewReg}
+                  />
+                </View>
               </View>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Reg / Serial</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  placeholder="MH-12-AB-1234"
-                  placeholderTextColor="#64748B"
-                  value={newReg}
-                  onChangeText={setNewReg}
-                />
-              </View>
-            </View>
 
-            <View style={styles.formRow}>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Daily Rate (₹)</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  placeholder="14000"
-                  placeholderTextColor="#64748B"
-                  keyboardType="numeric"
-                  value={newDailyRate}
-                  onChangeText={setNewDailyRate}
-                />
+              <View style={styles.formRow}>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Daily Rate (₹)</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="14000"
+                    placeholderTextColor="#64748B"
+                    keyboardType="numeric"
+                    value={newDailyRate}
+                    onChangeText={setNewDailyRate}
+                  />
+                </View>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Monthly Rate (₹)</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    placeholder="300000"
+                    placeholderTextColor="#64748B"
+                    keyboardType="numeric"
+                    value={newMonthlyRate}
+                    onChangeText={setNewMonthlyRate}
+                  />
+                </View>
               </View>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Monthly Rate (₹)</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  placeholder="300000"
-                  placeholderTextColor="#64748B"
-                  keyboardType="numeric"
-                  value={newMonthlyRate}
-                  onChangeText={setNewMonthlyRate}
-                />
-              </View>
-            </View>
 
-            <View style={styles.modalBtnRow}>
-              <TouchableOpacity 
-                style={styles.modalCancelBtn}
-                onPress={() => setAddModalVisible(false)}
-              >
-                <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity 
-                style={styles.modalSubmitBtn}
-                onPress={handleAddMachine}
-              >
-                <Text style={styles.modalSubmitText}>{t('common.save')}</Text>
-              </TouchableOpacity>
-            </View>
-          </ScrollView>
+              <View style={styles.modalBtnRow}>
+                <TouchableOpacity 
+                  style={styles.modalCancelBtn}
+                  onPress={() => setAddModalVisible(false)}
+                >
+                  <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity 
+                  style={styles.modalSubmitBtn}
+                  onPress={handleAddMachine}
+                >
+                  <Text style={styles.modalSubmitText}>{t('common.save')}</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
+          </View>
         </View>
       </Modal>
 
       {/* MODAL 4: Maintenance Logbook Modal (Feature 7) */}
-      <Modal visible={logbookModalVisible} transparent animationType="slide">
+      <Modal visible={logbookModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
             <Text style={styles.modalTitle}>Maintenance Records Logbook</Text>
@@ -693,20 +685,31 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#283548',
   },
-  thumbnail: {
-    width: 80,
-    height: 80,
-    borderRadius: 8,
-    backgroundColor: '#334155',
+  machineIconBox: {
+    width: 42,
+    height: 42,
+    borderRadius: 10,
+    backgroundColor: '#F59E0B18',
+    borderWidth: 1,
+    borderColor: '#F59E0B40',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   cardHeaderInfo: {
     flex: 1,
     justifyContent: 'center',
   },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
   machineTitle: {
     color: '#F8FAFC',
     fontSize: 15,
     fontWeight: '700',
+    flex: 1,
   },
   machineSubtitle: {
     color: '#94A3B8',
@@ -722,14 +725,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    alignSelf: 'flex-start',
-    paddingHorizontal: 8,
+    paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 6,
-    marginTop: 6,
   },
   statusText: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '700',
   },
   cardBody: {
@@ -873,21 +874,32 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
-    padding: 20,
+    alignItems: 'center',
+    padding: 16,
   },
   modalContainer: {
+    width: '100%',
+    maxWidth: 420,
     backgroundColor: '#1E293B',
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
     borderColor: '#334155',
+    alignSelf: 'center',
   },
-  scrollModalContainer: {
+  modalScrollCard: {
+    width: '100%',
+    maxWidth: 420,
+    maxHeight: '86%',
     backgroundColor: '#1E293B',
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
     borderColor: '#334155',
+    alignSelf: 'center',
+  },
+  scrollModalContent: {
+    paddingBottom: 6,
   },
   modalTitle: {
     color: '#F8FAFC',

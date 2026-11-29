@@ -15,7 +15,15 @@ import { LiquidFlowAnimation } from '@/src/components/LiquidFlowAnimation';
 export default function OtherScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { user, userRewardPoints, logout, language } = useAppStore();
+  const { 
+    user, 
+    userRewardPoints, 
+    logout, 
+    language,
+    transitionAnimation,
+    setTransitionAnimation,
+    showAlert
+  } = useAppStore();
   const isHindi = language === 'hi';
 
   return (
@@ -239,6 +247,85 @@ export default function OtherScreen() {
           <Ionicons name="chevron-forward" size={16} color="#64748B" />
         </TouchableOpacity>
       </View>
+
+      {/* SECTION 5: App Experience & Transition Style */}
+      <Text style={styles.sectionHeader}>{isHindi ? 'ऐप संक्रमण शैली' : 'Screen Transition Style'}</Text>
+      <View style={styles.transitionCard}>
+        <View style={styles.transitionHeader}>
+          <Ionicons name="swap-horizontal" size={18} color="#F59E0B" />
+          <Text style={styles.transitionTitle}>
+            {isHindi ? 'सक्रिय स्क्रीन संक्रमण' : 'Active Navigation Transition'}
+          </Text>
+        </View>
+        <Text style={styles.transitionSubtitle}>
+          {isHindi 
+            ? 'पूरी ऐप में स्क्रीन बदलने का एनीमेशन चुनें:' 
+            : 'Select how screens animate when navigating across the complete app:'}
+        </Text>
+        <View style={styles.transitionGrid}>
+          {[
+            { 
+              id: 'slide_from_right', 
+              label: isHindi ? 'स्मूथ स्लाइड' : 'Slide Right', 
+              desc: isHindi ? 'मानक स्लाइड' : 'Native Push (Default)',
+              icon: 'arrow-forward-outline' 
+            },
+            { 
+              id: 'fade_from_bottom', 
+              label: isHindi ? 'मटेरियल लिफ्ट' : 'Material Lift', 
+              desc: isHindi ? 'ऊपर की ओर फेड' : 'Fade From Bottom',
+              icon: 'arrow-up-outline' 
+            },
+            { 
+              id: 'fade', 
+              label: isHindi ? 'क्रॉसफेड' : 'Crossfade', 
+              desc: isHindi ? 'शांत फेड' : 'Subtle Dissolve',
+              icon: 'aperture-outline' 
+            },
+            { 
+              id: 'slide_from_bottom', 
+              label: isHindi ? 'बॉटम स्लाइड' : 'Bottom Slide', 
+              desc: isHindi ? 'नीचे से ऊपर' : 'Fluid Sheet Rise',
+              icon: 'chevron-up-circle-outline' 
+            },
+          ].map((item) => {
+            const isSelected = transitionAnimation === item.id;
+            return (
+              <TouchableOpacity
+                key={item.id}
+                style={[
+                  styles.transitionOption,
+                  isSelected && styles.transitionOptionActive,
+                ]}
+                onPress={() => {
+                  setTransitionAnimation(item.id as any);
+                  showAlert(
+                    'Transition Style Updated',
+                    `App transition style is now set to ${item.label}. Test it by opening any section.`,
+                    'success'
+                  );
+                }}
+                activeOpacity={0.7}
+              >
+                <View style={styles.optionTopRow}>
+                  <Ionicons 
+                    name={item.icon as any} 
+                    size={16} 
+                    color={isSelected ? '#F59E0B' : '#64748B'} 
+                  />
+                  {isSelected && (
+                    <Ionicons name="checkmark-circle" size={14} color="#F59E0B" />
+                  )}
+                </View>
+                <Text style={[styles.optionLabel, isSelected && styles.optionLabelActive]}>
+                  {item.label}
+                </Text>
+                <Text style={styles.optionDesc}>{item.desc}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      </View>
     </ScrollView>
   );
 }
@@ -390,5 +477,67 @@ const styles = StyleSheet.create({
     height: 1,
     backgroundColor: '#283548',
     marginLeft: 60,
-  }
+  },
+  transitionCard: {
+    backgroundColor: '#1E293B',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#334155',
+    padding: 14,
+    marginBottom: 16,
+  },
+  transitionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 4,
+  },
+  transitionTitle: {
+    color: '#F8FAFC',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  transitionSubtitle: {
+    color: '#94A3B8',
+    fontSize: 11,
+    marginBottom: 12,
+    lineHeight: 15,
+  },
+  transitionGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  transitionOption: {
+    flex: 1,
+    minWidth: '47%',
+    backgroundColor: '#0F172A',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#283548',
+    padding: 10,
+  },
+  transitionOptionActive: {
+    borderColor: '#F59E0B',
+    backgroundColor: '#78350F25',
+  },
+  optionTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  optionLabel: {
+    color: '#CBD5E1',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  optionLabelActive: {
+    color: '#F59E0B',
+  },
+  optionDesc: {
+    color: '#64748B',
+    fontSize: 10,
+    marginTop: 2,
+  },
 });

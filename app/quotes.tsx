@@ -244,90 +244,92 @@ export default function QuotesScreen() {
       )}
 
       {/* SUBMIT QUOTE MODAL */}
-      <Modal visible={quoteModalVisible} transparent animationType="slide">
+      <Modal visible={quoteModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('services.submitQuote')}</Text>
-            <Text style={styles.modalSubtitle}>{selectedReq?.clientName} ({selectedReq?.city})</Text>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 6 }}>
+              <Text style={styles.modalTitle}>{t('services.submitQuote')}</Text>
+              <Text style={styles.modalSubtitle}>{selectedReq?.clientName} ({selectedReq?.city})</Text>
 
-            {/* Equipment Selector */}
-            <Text style={styles.fieldLabel}>Select Machine from Fleet</Text>
-            {equipmentList.map(eq => (
+              {/* Equipment Selector */}
+              <Text style={styles.fieldLabel}>Select Machine from Fleet</Text>
+              {equipmentList.map(eq => (
+                <TouchableOpacity 
+                  key={eq.id}
+                  style={[styles.eqChoice, selectedEqId === eq.id && styles.eqChoiceActive]}
+                  onPress={() => setSelectedEqId(eq.id)}
+                >
+                  <Ionicons 
+                    name={selectedEqId === eq.id ? "radio-button-on" : "radio-button-off"} 
+                    size={15} 
+                    color={selectedEqId === eq.id ? "#F59E0B" : "#64748B"} 
+                  />
+                  <Text style={[styles.eqChoiceText, selectedEqId === eq.id && styles.eqChoiceTextActive]}>
+                    {eq.title} ({eq.registrationNumber})
+                  </Text>
+                </TouchableOpacity>
+              ))}
+
+              <View style={styles.formRow}>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Monthly Rate (₹)</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    keyboardType="numeric"
+                    value={bidRate}
+                    onChangeText={setBidRate}
+                  />
+                </View>
+                <View style={styles.formCol}>
+                  <Text style={styles.fieldLabel}>Lead Days to Site</Text>
+                  <TextInput 
+                    style={styles.textInput}
+                    keyboardType="numeric"
+                    value={leadDays}
+                    onChangeText={setLeadDays}
+                  />
+                </View>
+              </View>
+
+              {/* Operator Included Toggle */}
               <TouchableOpacity 
-                key={eq.id}
-                style={[styles.eqChoice, selectedEqId === eq.id && styles.eqChoiceActive]}
-                onPress={() => setSelectedEqId(eq.id)}
+                style={styles.toggleRow}
+                onPress={() => setIncludeOperator(!includeOperator)}
               >
                 <Ionicons 
-                  name={selectedEqId === eq.id ? "radio-button-on" : "radio-button-off"} 
-                  size={15} 
-                  color={selectedEqId === eq.id ? "#F59E0B" : "#64748B"} 
+                  name={includeOperator ? "checkbox" : "square-outline"} 
+                  size={18} 
+                  color={includeOperator ? "#F59E0B" : "#64748B"} 
                 />
-                <Text style={[styles.eqChoiceText, selectedEqId === eq.id && styles.eqChoiceTextActive]}>
-                  {eq.title} ({eq.registrationNumber})
-                </Text>
+                <Text style={styles.toggleText}>Include Certified Machine Operator</Text>
               </TouchableOpacity>
-            ))}
 
-            <View style={styles.formRow}>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Monthly Rate (₹)</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  keyboardType="numeric"
-                  value={bidRate}
-                  onChangeText={setBidRate}
-                />
-              </View>
-              <View style={styles.formCol}>
-                <Text style={styles.fieldLabel}>Lead Days to Site</Text>
-                <TextInput 
-                  style={styles.textInput}
-                  keyboardType="numeric"
-                  value={leadDays}
-                  onChangeText={setLeadDays}
-                />
-              </View>
-            </View>
-
-            {/* Operator Included Toggle */}
-            <TouchableOpacity 
-              style={styles.toggleRow}
-              onPress={() => setIncludeOperator(!includeOperator)}
-            >
-              <Ionicons 
-                name={includeOperator ? "checkbox" : "square-outline"} 
-                size={18} 
-                color={includeOperator ? "#F59E0B" : "#64748B"} 
+              <Text style={styles.fieldLabel}>Bid Terms / Notes</Text>
+              <TextInput 
+                style={[styles.textInput, styles.textArea]}
+                placeholder="e.g. Rate valid for 180 days; maintenance team stationed nearby."
+                placeholderTextColor="#64748B"
+                multiline
+                numberOfLines={3}
+                value={quoteNotes}
+                onChangeText={setQuoteNotes}
               />
-              <Text style={styles.toggleText}>Include Certified Machine Operator</Text>
-            </TouchableOpacity>
 
-            <Text style={styles.fieldLabel}>Bid Terms / Notes</Text>
-            <TextInput 
-              style={[styles.textInput, styles.textArea]}
-              placeholder="e.g. Rate valid for 180 days; maintenance team stationed nearby."
-              placeholderTextColor="#64748B"
-              multiline
-              numberOfLines={3}
-              value={quoteNotes}
-              onChangeText={setQuoteNotes}
-            />
-
-            <View style={styles.modalBtnRow}>
-              <TouchableOpacity 
-                style={styles.modalCancelBtn}
-                onPress={() => setQuoteModalVisible(false)}
-              >
-                <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity 
-                style={styles.modalSubmitBtn}
-                onPress={handleConfirmQuote}
-              >
-                <Text style={styles.modalSubmitText}>{t('common.confirm')}</Text>
-              </TouchableOpacity>
-            </View>
+              <View style={styles.modalBtnRow}>
+                <TouchableOpacity 
+                  style={styles.modalCancelBtn}
+                  onPress={() => setQuoteModalVisible(false)}
+                >
+                  <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity 
+                  style={styles.modalSubmitBtn}
+                  onPress={handleConfirmQuote}
+                >
+                  <Text style={styles.modalSubmitText}>{t('common.confirm')}</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -590,14 +592,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
-    padding: 20,
+    alignItems: 'center',
+    padding: 16,
   },
   modalContainer: {
+    width: '100%',
+    maxWidth: 420,
+    maxHeight: '86%',
     backgroundColor: '#1E293B',
     borderRadius: 16,
     padding: 18,
     borderWidth: 1,
     borderColor: '#334155',
+    alignSelf: 'center',
   },
   modalTitle: {
     color: '#F8FAFC',

@@ -37,6 +37,22 @@ const STAGING_YARDS = [
     capacity: '60 Slots (22 Available)',
     security: 'Perimeter Fence, Hydraulic Service Bay',
     ratePerDay: 300
+  },
+  {
+    id: 'yard-4',
+    name: 'Nelamangala Heavy Equipment Hub',
+    city: 'Bangalore, Karnataka',
+    capacity: '90 Slots (41 Available)',
+    security: '24/7 CCTV, High-Capacity Low-Bed Trailer Ramp',
+    ratePerDay: 380
+  },
+  {
+    id: 'yard-5',
+    name: 'Sanand GIDC Machinery Staging Depot',
+    city: 'Ahmedabad, Gujarat',
+    capacity: '75 Slots (29 Available)',
+    security: 'Armed Perimeter Security, High-Pressure Wash Bay',
+    ratePerDay: 320
   }
 ];
 
@@ -185,71 +201,73 @@ export default function ParkingScreen() {
       ))}
 
       {/* CHECK-IN MODAL */}
-      <Modal visible={checkInModalVisible} transparent animationType="slide">
+      <Modal visible={checkInModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('parking.checkInNew')}</Text>
-            <Text style={styles.modalSubtitle}>Stage your idle equipment safely between contracts</Text>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 6 }}>
+              <Text style={styles.modalTitle}>{t('parking.checkInNew')}</Text>
+              <Text style={styles.modalSubtitle}>Stage your idle equipment safely between contracts</Text>
 
-            {/* Select Equipment */}
-            <Text style={styles.fieldLabel}>Select Equipment to Park</Text>
-            {availableMachines.length === 0 ? (
-              <Text style={styles.noEqWarning}>All your equipment is currently listed as Parked or in use.</Text>
-            ) : (
-              availableMachines.map(eq => (
+              {/* Select Equipment */}
+              <Text style={styles.fieldLabel}>Select Equipment to Park</Text>
+              {availableMachines.length === 0 ? (
+                <Text style={styles.noEqWarning}>All your equipment is currently listed as Parked or in use.</Text>
+              ) : (
+                availableMachines.map(eq => (
+                  <TouchableOpacity 
+                    key={eq.id}
+                    style={[styles.eqChoice, selectedEqId === eq.id && styles.eqChoiceActive]}
+                    onPress={() => setSelectedEqId(eq.id)}
+                  >
+                    <Ionicons 
+                      name={selectedEqId === eq.id ? "radio-button-on" : "radio-button-off"} 
+                      size={16} 
+                      color={selectedEqId === eq.id ? "#F59E0B" : "#64748B"} 
+                    />
+                    <Text style={[styles.eqChoiceText, selectedEqId === eq.id && styles.eqChoiceTextActive]}>
+                      {eq.title} ({eq.registrationNumber})
+                    </Text>
+                  </TouchableOpacity>
+                ))
+              )}
+
+              {/* Select Staging Yard */}
+              <Text style={[styles.fieldLabel, { marginTop: 14 }]}>Select Staging Yard</Text>
+              {STAGING_YARDS.map(y => (
                 <TouchableOpacity 
-                  key={eq.id}
-                  style={[styles.eqChoice, selectedEqId === eq.id && styles.eqChoiceActive]}
-                  onPress={() => setSelectedEqId(eq.id)}
+                  key={y.id}
+                  style={[styles.yardChoice, selectedYard.id === y.id && styles.yardChoiceActive]}
+                  onPress={() => setSelectedYard(y)}
                 >
                   <Ionicons 
-                    name={selectedEqId === eq.id ? "radio-button-on" : "radio-button-off"} 
+                    name={selectedYard.id === y.id ? "checkmark-circle" : "ellipse-outline"} 
                     size={16} 
-                    color={selectedEqId === eq.id ? "#F59E0B" : "#64748B"} 
+                    color={selectedYard.id === y.id ? "#38BDF8" : "#64748B"} 
                   />
-                  <Text style={[styles.eqChoiceText, selectedEqId === eq.id && styles.eqChoiceTextActive]}>
-                    {eq.title} ({eq.registrationNumber})
-                  </Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={[styles.yardChoiceName, selectedYard.id === y.id && { color: '#F8FAFC' }]}>
+                      {y.name}
+                    </Text>
+                    <Text style={styles.yardChoiceCity}>{y.city} • ₹{y.ratePerDay}/day</Text>
+                  </View>
                 </TouchableOpacity>
-              ))
-            )}
+              ))}
 
-            {/* Select Staging Yard */}
-            <Text style={[styles.fieldLabel, { marginTop: 14 }]}>Select Staging Yard</Text>
-            {STAGING_YARDS.map(y => (
-              <TouchableOpacity 
-                key={y.id}
-                style={[styles.yardChoice, selectedYard.id === y.id && styles.yardChoiceActive]}
-                onPress={() => setSelectedYard(y)}
-              >
-                <Ionicons 
-                  name={selectedYard.id === y.id ? "checkmark-circle" : "ellipse-outline"} 
-                  size={16} 
-                  color={selectedYard.id === y.id ? "#38BDF8" : "#64748B"} 
-                />
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.yardChoiceName, selectedYard.id === y.id && { color: '#F8FAFC' }]}>
-                    {y.name}
-                  </Text>
-                  <Text style={styles.yardChoiceCity}>{y.city} • ₹{y.ratePerDay}/day</Text>
-                </View>
-              </TouchableOpacity>
-            ))}
-
-            <View style={styles.modalBtnRow}>
-              <TouchableOpacity 
-                style={styles.modalCancelBtn}
-                onPress={() => setCheckInModalVisible(false)}
-              >
-                <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity 
-                style={styles.modalSubmitBtn}
-                onPress={handleConfirmCheckIn}
-              >
-                <Text style={styles.modalSubmitText}>{t('common.confirm')}</Text>
-              </TouchableOpacity>
-            </View>
+              <View style={styles.modalBtnRow}>
+                <TouchableOpacity 
+                  style={styles.modalCancelBtn}
+                  onPress={() => setCheckInModalVisible(false)}
+                >
+                  <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity 
+                  style={styles.modalSubmitBtn}
+                  onPress={handleConfirmCheckIn}
+                >
+                  <Text style={styles.modalSubmitText}>{t('common.confirm')}</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -446,14 +464,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
-    padding: 20,
+    alignItems: 'center',
+    padding: 16,
   },
   modalContainer: {
+    width: '100%',
+    maxWidth: 420,
+    maxHeight: '86%',
     backgroundColor: '#1E293B',
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
     borderColor: '#334155',
+    alignSelf: 'center',
   },
   modalTitle: {
     color: '#F8FAFC',

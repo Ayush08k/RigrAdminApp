@@ -234,78 +234,80 @@ export default function CommunityScreen() {
       })}
 
       {/* CREATE POST MODAL */}
-      <Modal visible={createModalVisible} transparent animationType="slide">
+      <Modal visible={createModalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>{t('community.newPost')}</Text>
-            <Text style={styles.modalSubtitle}>
-              Posting anonymously as: <Text style={{ color: '#F59E0B', fontWeight: '700' }}>{user?.aliasName}</Text>
-            </Text>
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 6 }}>
+              <Text style={styles.modalTitle}>{t('community.newPost')}</Text>
+              <Text style={styles.modalSubtitle}>
+                Posting anonymously as: <Text style={{ color: '#F59E0B', fontWeight: '700' }}>{user?.aliasName}</Text>
+              </Text>
 
-            {/* Live Warning if Phone Detected */}
-            {isPhoneDetectedLive && (
-              <View style={styles.liveWarningBox}>
-                <Ionicons name="warning" size={16} color="#F59E0B" />
-                <Text style={styles.liveWarningText}>
-                  Phone pattern detected. It will be replaced with [Contact Number Removed] upon saving.
-                </Text>
-              </View>
-            )}
-
-            {/* Category Selector */}
-            <Text style={styles.fieldLabel}>Category</Text>
-            <View style={styles.categoryPickerRow}>
-              {[
-                { id: 'troubleshooting', label: 'Troubleshooting' },
-                { id: 'market_rates', label: 'Rates & Pricing' },
-                { id: 'operators', label: 'Operator Leads' }
-              ].map(cat => (
-                <TouchableOpacity 
-                  key={cat.id}
-                  style={[styles.pickerBtn, postCategory === cat.id && styles.pickerBtnActive]}
-                  onPress={() => setPostCategory(cat.id as any)}
-                >
-                  <Text style={[styles.pickerBtnText, postCategory === cat.id && styles.pickerBtnTextActive]}>
-                    {cat.label}
+              {/* Live Warning if Phone Detected */}
+              {isPhoneDetectedLive && (
+                <View style={styles.liveWarningBox}>
+                  <Ionicons name="warning" size={16} color="#F59E0B" />
+                  <Text style={styles.liveWarningText}>
+                    Phone pattern detected. It will be replaced with [Contact Number Removed] upon saving.
                   </Text>
+                </View>
+              )}
+
+              {/* Category Selector */}
+              <Text style={styles.fieldLabel}>Category</Text>
+              <View style={styles.categoryPickerRow}>
+                {[
+                  { id: 'troubleshooting', label: 'Troubleshooting' },
+                  { id: 'market_rates', label: 'Rates & Pricing' },
+                  { id: 'operators', label: 'Operator Leads' }
+                ].map(cat => (
+                  <TouchableOpacity 
+                    key={cat.id}
+                    style={[styles.pickerBtn, postCategory === cat.id && styles.pickerBtnActive]}
+                    onPress={() => setPostCategory(cat.id as any)}
+                  >
+                    <Text style={[styles.pickerBtnText, postCategory === cat.id && styles.pickerBtnTextActive]}>
+                      {cat.label}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
+              <Text style={styles.fieldLabel}>{t('community.postTitle')}</Text>
+              <TextInput 
+                style={styles.textInput}
+                placeholder={t('community.postTitlePlaceholder')}
+                placeholderTextColor="#64748B"
+                value={postTitle}
+                onChangeText={setPostTitle}
+              />
+
+              <Text style={styles.fieldLabel}>{t('community.postContent')}</Text>
+              <TextInput 
+                style={[styles.textInput, styles.textArea]}
+                placeholder={t('community.postContentPlaceholder')}
+                placeholderTextColor="#64748B"
+                multiline
+                numberOfLines={4}
+                value={postContent}
+                onChangeText={setPostContent}
+              />
+
+              <View style={styles.modalBtnRow}>
+                <TouchableOpacity 
+                  style={styles.modalCancelBtn}
+                  onPress={() => setCreateModalVisible(false)}
+                >
+                  <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
                 </TouchableOpacity>
-              ))}
-            </View>
-
-            <Text style={styles.fieldLabel}>{t('community.postTitle')}</Text>
-            <TextInput 
-              style={styles.textInput}
-              placeholder={t('community.postTitlePlaceholder')}
-              placeholderTextColor="#64748B"
-              value={postTitle}
-              onChangeText={setPostTitle}
-            />
-
-            <Text style={styles.fieldLabel}>{t('community.postContent')}</Text>
-            <TextInput 
-              style={[styles.textInput, styles.textArea]}
-              placeholder={t('community.postContentPlaceholder')}
-              placeholderTextColor="#64748B"
-              multiline
-              numberOfLines={4}
-              value={postContent}
-              onChangeText={setPostContent}
-            />
-
-            <View style={styles.modalBtnRow}>
-              <TouchableOpacity 
-                style={styles.modalCancelBtn}
-                onPress={() => setCreateModalVisible(false)}
-              >
-                <Text style={styles.modalCancelText}>{t('common.cancel')}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity 
-                style={styles.modalSubmitBtn}
-                onPress={handleCreatePost}
-              >
-                <Text style={styles.modalSubmitText}>{t('community.publishPost')}</Text>
-              </TouchableOpacity>
-            </View>
+                <TouchableOpacity 
+                  style={styles.modalSubmitBtn}
+                  onPress={handleCreatePost}
+                >
+                  <Text style={styles.modalSubmitText}>{t('community.publishPost')}</Text>
+                </TouchableOpacity>
+              </View>
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -553,14 +555,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'rgba(5, 8, 15, 0.85)',
     justifyContent: 'center',
-    padding: 20,
+    alignItems: 'center',
+    padding: 16,
   },
   modalContainer: {
+    width: '100%',
+    maxWidth: 420,
+    maxHeight: '86%',
     backgroundColor: '#1E293B',
     borderRadius: 16,
     padding: 20,
     borderWidth: 1,
     borderColor: '#334155',
+    alignSelf: 'center',
   },
   modalTitle: {
     color: '#F8FAFC',
